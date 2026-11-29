@@ -947,6 +947,7 @@ textarea{width:100%;font-size:13px}
 .hab2 .hdec.hang .dsh,.hab2 .hdec.hang .dbury{display:none}
 .hab2 .hdec.hang .pimg{-webkit-mask-image:none;mask-image:none}
 .hab2 .hdec.hang.sway{animation:sway2 6.5s ease-in-out infinite alternate}
+.dtool .dhelp{flex-basis:100%;font-size:13px;color:#7a6a55}
 
 /* ===== 아빠 화면: 마스터 기능 ===== */
 .mtag{font-size:13px;font-weight:800;color:#fff;background:#e8590c;border-radius:999px;padding:2px 10px;vertical-align:middle;margin-left:4px}
@@ -6605,6 +6606,22 @@ function decEl(d, h) {
   decStyle(e, d, h); return e;
 }
 
+/* ---------- 끌기 ---------- */
+/* 마우스 · 펜 · 손가락 어디서나 끌기가 되게 한다. 손가락은 touch 이벤트로 직접 듣는다(화면이 대신 밀리거나 끌기가 끊기지 않게). */
+function dragBind(e, h) {
+  let on = false, tid = null; const touchy = 'ontouchstart' in window;
+  const st = (x, y) => { on = true; h.start(x, y); }, mv = (x, y) => { if (on) h.move(x, y); }, en = (x, y) => { if (!on) return; on = false; h.end(x, y); };
+  const skip = ev => touchy && ev.pointerType === 'touch';
+  e.addEventListener('pointerdown', ev => { if (skip(ev)) return; st(ev.clientX, ev.clientY); try { e.setPointerCapture(ev.pointerId); } catch (x) {} ev.preventDefault(); });
+  e.addEventListener('pointermove', ev => { if (!skip(ev)) mv(ev.clientX, ev.clientY); });
+  const pup = ev => { if (!skip(ev)) en(ev.clientX, ev.clientY); };
+  e.addEventListener('pointerup', pup); e.addEventListener('pointercancel', pup);
+  e.addEventListener('touchstart', ev => { if (tid != null) return; const t = ev.changedTouches[0]; tid = t.identifier; st(t.clientX, t.clientY); ev.preventDefault(); }, { passive: false });
+  e.addEventListener('touchmove', ev => { for (let i = 0; i < ev.changedTouches.length; i++) { const t = ev.changedTouches[i]; if (t.identifier === tid) { mv(t.clientX, t.clientY); ev.preventDefault(); } } }, { passive: false });
+  const tend = ev => { for (let i = 0; i < ev.changedTouches.length; i++) { const t = ev.changedTouches[i]; if (t.identifier === tid) { tid = null; en(t.clientX, t.clientY); } } };
+  e.addEventListener('touchend', tend); e.addEventListener('touchcancel', tend);
+}
+
 /* ---------- 말풍선 ---------- */
 function bubble(host, text, ms, onTap) {
   const box = host.closest('.hab') || host; box.querySelectorAll('.bub').forEach(b => b.remove());
@@ -6704,30 +6721,38 @@ function sceneRun(box, onTap) {
 
   /* 끌어서 옮기기: 짧게 누르면 고르기, 누른 채 끌면 옮기기 */
   actors.forEach(a => {
-    const e = a.el; let sx = 0, sy = 0, down = false, moved = false;
-    e.addEventListener('pointerdown', ev => { down = true; moved = false; sx = ev.clientX; sy = ev.clientY; try { e.setPointerCapture(ev.pointerId); } catch (x) {} });
-    e.addEventListener('pointermove', ev => {
-      if (!down) return; if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 9) return;
-      if (!moved) { moved = true; a.drag = true; e.classList.add('drag'); e.classList.remove('perched', 'inside', 'moving'); box.querySelectorAll('.bub').forEach(b => b.remove()); document.querySelectorAll('.htabs [data-hab]').forEach(t => t.classList.add('drop')); }
-      const R = box.getBoundingClientRect();
-      a.x = (ev.clientX - R.left) / R.width * 100; a.y = (R.bottom - ev.clientY - e.offsetHeight / 2) / R.height * 100; a.mode = 'idle'; place(a, 0); e.style.zIndex = 45;
-      document.querySelectorAll('.htabs [data-hab]').forEach(t => { const r = t.getBoundingClientRect(); t.classList.toggle('over', ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom); });
+    const e = a.el; let sx = 0, sy = 0, moved = false;
+    dragBind(e, {
+      start(x, y) { moved = false; sx = x; sy = y; },
+      move(x, y) {
+        if (!moved && Math.hypot(x - sx, y - sy) < 9) return;
+        if (!moved) { moved = true; a.drag = true; e.classList.add('drag'); e.classList.remove('perched', 'inside', 'moving'); box.querySelectorAll('.bub').forEach(b => b.remove()); document.querySelectorAll('.htabs [data-hab]').forEach(t => t.classList.add('drop')); }
+        const R = box.getBoundingClientRect();
+        a.x = (x - R.left) / R.width * 100; a.y = (R.bottom - y - e.offsetHeight / 2) / R.height * 100; a.mode = 'idle'; place(a, 0); e.style.zIndex = 45;
+        document.querySelectorAll('.htabs [data-hab]').forEach(t => { const r = t.getBoundingClientRect(); t.classList.toggle('over', x >= r.left && x <= r.right && y >= r.top && y <= r.bottom); });
+      },
+      end() {
+        document.querySelectorAll('.htabs [data-hab]').forEach(t => t.classList.remove('drop'));
+        if (!moved) { onTap && onTap(a); return; }
+        e.classList.remove('drag'); a.drag = false;
+        const over = document.querySelector('.htabs .over'); if (over) { over.classList.remove('over'); onTap && onTap(a, +over.dataset.hab); return; }
+        const r = zoneY(a.zone, G); a.x = clamp(a.x, 5, 95);
+        const pcs = box._decs.map(d => perchOf(a, d)).filter(pc => pc && canPerch(a, pc)).filter(pc => Math.abs(pc.x - a.x) < 10 && Math.abs(pc.y - a.y) < 14);
+        if (a.zone === 'still') { a.y = clamp(a.y, G[0], G[1]); a.p.px = Math.round(a.x); a.p.py = Math.round(a.y); place(a, 0.3); save(); }
+        else if (pcs.length) { const pc = pcs[0]; a.x = clamp(pc.x, 6, 94); a.y = pc.y; a.mode = pc.kind === 'in' ? 'in' : 'perch'; place(a, 0.35); a.arrive = Date.now() + 350; a.until = a.arrive + 7000; a.hold = 0; }
+        else { a.y = clamp(a.y, r[0], r[1]); place(a, 0.45); a.hold = Date.now() + 5500; a.until = a.hold; }       // 놓은 자리에 잠깐 머문다
+        onTap && onTap(a, null, true);
+      }
     });
-    const up = ev => {
-      if (!down) return; down = false; document.querySelectorAll('.htabs [data-hab]').forEach(t => t.classList.remove('drop'));
-      if (!moved) { onTap && onTap(a); return; }
-      e.classList.remove('drag'); a.drag = false;
-      const over = document.querySelector('.htabs .over'); if (over) { over.classList.remove('over'); onTap && onTap(a, +over.dataset.hab); return; }
-      const r = zoneY(a.zone, G); a.x = clamp(a.x, 5, 95);
-      const pcs = box._decs.map(d => perchOf(a, d)).filter(pc => pc && canPerch(a, pc)).filter(pc => Math.abs(pc.x - a.x) < 10 && Math.abs(pc.y - a.y) < 14);
-      if (a.zone === 'still') { a.y = clamp(a.y, G[0], G[1]); a.p.px = Math.round(a.x); a.p.py = Math.round(a.y); place(a, 0.3); save(); }
-      else if (pcs.length) { const pc = pcs[0]; a.x = clamp(pc.x, 6, 94); a.y = pc.y; a.mode = pc.kind === 'in' ? 'in' : 'perch'; place(a, 0.35); a.arrive = Date.now() + 350; a.until = a.arrive + 7000; a.hold = 0; }
-      else { a.y = clamp(a.y, r[0], r[1]); place(a, 0.45); a.hold = Date.now() + 5500; a.until = a.hold; }       // 놓은 자리에 잠깐 머문다
-      onTap && onTap(a, null, true);
-    };
-    e.addEventListener('pointerup', up); e.addEventListener('pointercancel', () => { down = false; if (moved) { e.classList.remove('drag'); a.drag = false; } });
   });
-  return { stop() { clearInterval(tick); }, actors, box, hold(pid, ms) { const a = actors.filter(x => x.p.id === pid)[0]; if (a) { a.hold = Date.now() + ms; a.until = Math.max(a.until, a.hold); } return a; } };
+  /* 고른 친구는 빈 곳을 누르면 그리로 간다 (끌기가 어려운 아이도 옮길 수 있게) */
+  const walk = (pid, cx, cy) => {
+    const a = actors.filter(x => x.p.id === pid)[0]; if (!a) return false; const R = box.getBoundingClientRect(), r = zoneY(a.zone, G);
+    const x = clamp((cx - R.left) / R.width * 100, 5, 95), y = (R.bottom - cy) / R.height * 100;
+    if (a.zone === 'still') { a.x = x; a.y = clamp(y, G[0], G[1]); a.p.px = Math.round(a.x); a.p.py = Math.round(a.y); place(a, 0.3); save(); return true; }
+    a.hold = 0; go(a, x, clamp(y - 4, r[0], r[1]), 5000); return true;
+  };
+  return { stop() { clearInterval(tick); }, actors, box, walk, hold(pid, ms) { const a = actors.filter(x => x.p.id === pid)[0]; if (a) { a.hold = Date.now() + ms; a.until = Math.max(a.until, a.hold); } return a; } };
 }
 
 /* ---------- 화면: 곤충관 · 수중관 ---------- */
@@ -6757,7 +6782,7 @@ function Zoo(opt) {
   function drawBar() {
     bar.innerHTML = ''; scene.querySelectorAll('.pet.sel').forEach(x => x.classList.remove('sel'));
     const p = S.pets.filter(x => x.id === ZSEL && x.hab === hi)[0];
-    if (!p) { ZSEL = null; bar.append(el('div', 'mhint', mine.length ? '친구를 누르면 돌봐 줄 수 있어요. 누른 채 끌면 자리를 옮겨요.' : (S.pets.some(x => spOf(x.sp).w === w) ? '이 ' + W.home + '은 비어 있어요. 상점에서 알을 데려와요.' : W.intro))); return; }
+    if (!p) { ZSEL = null; bar.append(el('div', 'mhint', mine.length ? '친구를 누르면 돌봐 줄 수 있어요. 누른 채 끌거나, 친구를 누른 뒤 가고 싶은 곳을 누르면 자리를 옮겨요.' : (S.pets.some(x => spOf(x.sp).w === w) ? '이 ' + W.home + '은 비어 있어요. 상점에서 알을 데려와요.' : W.intro))); return; }
     const i = petInfo(p), sp = i.sp, e = elOf(p); if (e) e.classList.add('sel');
     const head = el('div', 'chead', '<span class="cpic' + (w === 'sea' ? ' aq' : '') + '">' + petPic(p) + '</span><span class="cinfo"><b>' + (p.nm || sp.n) + '</b><small>' + i.stage + ' · ' + mmLabel(sp) + ' ' + fmtMM(i.mm) + '</small><small class="hearts">' + '❤️'.repeat(i.love) + '<em>' + '🤍'.repeat(5 - i.love) + '</em></small></span>');
     const x = el('button', 'cx', '✕'); x.onclick = () => { ZSEL = null; drawBar(); }; head.append(x); bar.append(head);
@@ -6798,6 +6823,10 @@ function Zoo(opt) {
     if (a.zone === 'still') talk(p, idleStill(p)); else speak(p, 'tap');
   });
   drawBar();
+  scene.addEventListener('click', ev => {                                   // 친구를 고른 뒤 빈 곳을 누르면 그리로 간다
+    if (ZSEL == null || (ev.target.closest && ev.target.closest('.pet,.bub'))) return;
+    if (SCENE && SCENE.walk(ZSEL, ev.clientX, ev.clientY)) SFX.tap();
+  });
   /* 들어오면 반기고, 자란 친구는 먼저 알린다. 그 뒤로는 가끔 말을 건다. */
   const grew = (opt.grew || []).concat(ev.filter(e => e.p.hab === hi)), q = [];
   grew.forEach(g => q.push(() => { const e = elOf(g.p); if (e) { e.classList.add('grewup'); setTimeout(() => e.classList.remove('grewup'), 2400); } speak(g.p, 'grew', { how: g.how }); }));
@@ -6898,25 +6927,33 @@ function Decorate() {
   const redraw = keep => { Decorate._sel = keep ? h.dec.indexOf(keep) : null; if (Decorate._sel < 0) Decorate._sel = null; save(); Decorate(); };
   function drawTool() {
     tool.innerHTML = ''; scene.querySelectorAll('.hdec.sel').forEach(e => e.classList.remove('sel'));
-    if (!sel) { tool.append(el('div', 'mhint', h.dec.length ? '소품을 끌어서 옮겨요. 뒤쪽에 놓으면 작게, 앞쪽에 놓으면 크게 보여요.' : '아래에서 소품을 눌러 놓아 보세요.')); return; }
+    if (!sel) { tool.append(el('div', 'mhint', h.dec.length ? '소품을 누른 채 끌어서 옮겨요. 소품을 누른 뒤 놓고 싶은 곳을 눌러도 돼요.' : '아래에서 소품을 눌러 놓아 보세요.')); return; }
     const e = scene._decs.filter(x => x._d === sel)[0]; if (e) e.classList.add('sel');
     const b = (t, fn) => { const x = el('button', 'dchip', t); x.onclick = fn; tool.append(x); };
     tool.append(el('b', '', pic(sel.k) + DECO[sel.k].n));
     b('좌우 뒤집기', () => { sel.f = sel.f ? 0 : 1; if (e) decStyle(e, sel, h), e.classList.add('sel'); save(); });
     b('크기 ' + ['작게', '보통', '크게'][sel.s == null ? 1 : sel.s], () => { sel.s = ((sel.s == null ? 1 : sel.s) + 1) % 3; if (e) decStyle(e, sel, h), e.classList.add('sel'); save(); drawTool(); });
+    const nud = (dx, dy) => { sel.x = clamp(sel.x + dx, 4, 96); sel.y = clamp(sel.y + dy, 0, 100); if (e) decStyle(e, sel, h), e.classList.add('sel'); save(); };
+    b('왼쪽', () => nud(-6, 0)); b('오른쪽', () => nud(6, 0));
+    if (!decHang(sel)) { b('뒤로', () => nud(0, 18)); b('앞으로', () => nud(0, -18)); }
     b('치우기', () => { h.dec.splice(h.dec.indexOf(sel), 1); sel = null; redraw(); });
+    tool.append(el('small', 'dhelp', '누른 채 끌거나, 놓고 싶은 곳을 눌러도 옮겨져요.'));
   }
-  scene._decs.forEach(e => {
-    let down = false;
-    e.addEventListener('pointerdown', ev => { down = true; sel = e._d; drawTool(); try { e.setPointerCapture(ev.pointerId); } catch (x) {} ev.preventDefault(); });
-    e.addEventListener('pointermove', ev => {
-      if (!down) return; const R = scene.getBoundingClientRect(), d = e._d;
-      d.x = Math.round(clamp((ev.clientX - R.left) / R.width * 100, 4, 96));
-      const by = (R.bottom - ev.clientY) / R.height * 100 - 4;                          // 손가락 높이를 앞뒤 깊이로 바꾼다
-      d.y = Math.round(clamp((by - G[0]) / (G[1] - G[0]) * 100, 0, 100)); decStyle(e, d, h); e.classList.add('sel', 'dragging');
-    });
-    const up = () => { if (!down) return; down = false; e.classList.remove('dragging'); save(); };
-    e.addEventListener('pointerup', up); e.addEventListener('pointercancel', up);
+  const moveTo = (e, cx, cy) => {
+    const R = scene.getBoundingClientRect(), d = e._d;
+    d.x = Math.round(clamp((cx - R.left) / R.width * 100, 4, 96));
+    const by = (R.bottom - cy) / R.height * 100 - 4;                                    // 손가락 높이를 앞뒤 깊이로 바꾼다
+    d.y = Math.round(clamp((by - G[0]) / (G[1] - G[0]) * 100, 0, 100)); decStyle(e, d, h); e.classList.add('sel');
+  };
+  scene._decs.forEach(e => dragBind(e, {
+    start() { sel = e._d; drawTool(); },
+    move(x, y) { moveTo(e, x, y); e.classList.add('dragging'); },
+    end() { e.classList.remove('dragging'); save(); }
+  }));
+  /* 소품을 고른 뒤 빈 곳을 누르면 그리로 옮겨진다 (끌기가 어려울 때) */
+  scene.addEventListener('click', ev => {
+    if (!sel || (ev.target.closest && ev.target.closest('.hdec'))) return;
+    const e = scene._decs.filter(q => q._d === sel)[0]; if (!e) return; moveTo(e, ev.clientX, ev.clientY); SFX.tap(); save();
   });
   drawTool();
   const used = k => S.habs.reduce((a, x) => a + (x.dec || []).filter(d => decKey(d) === k).length, 0);
