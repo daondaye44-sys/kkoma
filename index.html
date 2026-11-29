@@ -1292,6 +1292,16 @@ input.num,input[type=number],input[type=date]{font:inherit;font-size:18px;paddin
 .mlvrow{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;margin:6px 0}
 .mlvrow>b{font-size:16px}.mlvrow small{grid-column:1 / -1;color:#8a7a66;font-size:12.5px}
 .mseg{flex-wrap:wrap}
+/* 찍기 막기 (11/29): 틀리면 정답을 보여 주고 넘어가고, 마구 누르면 잠깐 멈춘다 */
+.garena{position:relative}
+.gthink{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(255,248,232,.72);border-radius:18px;touch-action:none}
+.gthink div{background:#fff;border:4px solid #fab005;border-radius:22px;padding:16px 22px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 6px 0 #f59f00;animation:pop .25s}
+.gthink b{font-size:26px;color:#e8590c}.gthink span{font-size:18px;font-weight:700}
+.bal2.right{filter:drop-shadow(0 0 10px #37b24d);transform:scale(1.12)}.bal2.right span{background:#37b24d;color:#fff;border-radius:12px;padding:0 8px}
+.bal2.wrong{opacity:.3}
+.prey.right,.wfish.right{filter:drop-shadow(0 0 10px #37b24d);z-index:5}.prey.right span,.wfish.right span{background:#37b24d!important;color:#fff!important}
+.prey.gone,.wfish.gone{opacity:.25}
+.gacc b{color:#2b8a3e}.gacc.low b{color:#c92a2a}
 
 </style>
 </head>
@@ -5408,10 +5418,11 @@ function gSeen(key, id, ok) {
 }
 
 /* ---------- 단계 제안 (바꾸지는 않고 아빠 화면에 알리기만 한다) ---------- */
-function gSuggest(g, score) {
+function gSuggest(g, score, acc) {
   const rec = S.game[g.id]; if (!rec || gSet(g.id).lv != null) return;           // 게임별로 단계를 따로 정한 게임은 빼고 본다
   const tg = gTarget(g), lv = gSubLv(g.k); let to = 0, why = '';
-  if (score >= tg) { rec.up = (rec.up || 0) + 1; rec.dn = 0; } else if (score < tg * 0.5) { rec.dn = (rec.dn || 0) + 1; rec.up = 0; } else { rec.up = 0; rec.dn = 0; }
+  if (score >= tg && (acc == null || acc >= 0.8)) { rec.up = (rec.up || 0) + 1; rec.dn = 0; }             // 올리기 제안은 정확하게 풀었을 때만 센다
+  else if (score >= tg) { rec.up = 0; rec.dn = 0; } else if (score < tg * 0.5) { rec.dn = (rec.dn || 0) + 1; rec.up = 0; } else { rec.up = 0; rec.dn = 0; }
   if (rec.up >= 3 && lv < 5) { to = lv + 1; why = g.n + '에서 목표 점수를 세 번 이어서 넘겼어요.'; rec.up = 0; }
   if (rec.dn >= 3 && lv > 1) { to = lv - 1; why = g.n + '에서 세 번 이어서 목표의 절반에 못 미쳤어요.'; rec.dn = 0; }
   if (!to) return;
@@ -5639,12 +5650,13 @@ const GAMES = [
         if (api.over()) return;
         const m = GQ.balloon(L), gold = api.gold(), col = shuffle([0, 1, 2, 3]); sign.innerHTML = '<b>' + m.t + ' = ?</b>'; row.innerHTML = ''; row.className = 'balrow' + (gold ? ' gold' : '');
         if (gold) api.note('황금 풍선! 2점');
+        let ended = false;                                                   // 첫 번에 맞혀야 점수: 한 번 누르면 그 문제는 끝난다
         m.opts.forEach((n, i) => {
-          const b = el('button', 'bal2 c' + col[i], '<i>' + pic('balloon') + '</i><span>' + n + '</span>'); b.style.setProperty('--d', (-i * 0.7) + 's');
+          const b = el('button', 'bal2 c' + col[i], '<i>' + pic('balloon') + '</i><span>' + n + '</span>'); b.style.setProperty('--d', (-i * 0.7) + 's'); if (n === m.ans) b.dataset.r = 1;
           b.addEventListener('pointerdown', e => {
-            e.preventDefault(); if (api.over() || b.classList.contains('popped')) return;
+            e.preventDefault(); if (api.over() || ended) return; ended = true;
             if (n === m.ans) { api.score(gold ? 2 : 1); SFX.pop(); b.classList.add('popped'); setTimeout(next, 430); }
-            else { api.miss(); again(b, 'wob'); }
+            else { api.miss(); b.classList.add('wrong'); row.querySelectorAll('.bal2').forEach(x => { if (x.dataset.r) x.classList.add('right'); }); api.note('정답은 ' + m.ans); setTimeout(next, 1400); }
           });
           row.append(b);
         });
@@ -5769,7 +5781,7 @@ const GAMES = [
       const fit = () => { wrap.style.transform = 'translateX(' + Math.min(0, st.clientWidth - train.scrollWidth - 16) + 'px)'; };   // 기차가 길어지면 마지막 칸이 보이게 따라간다
       (function next() {
         if (api.over()) return;
-        const sent = bank[n % bank.length], words = sent.split(' '); n++; let pos = 0, lock = L >= 4;
+        const sent = bank[n % bank.length], words = sent.split(' '); n++; let pos = 0, lock = L >= 4, bad = 0;
         const guide = () => { say.innerHTML = L <= 2 ? '<u>' + sent + '</u>' : '<em>낱말을 차례대로 눌러 문장을 만들어요</em>'; };
         train.className = 'train'; train.innerHTML = '<span class="tloco">' + pic('loco') + '<i class="puff"></i><i class="puff p2"></i><i class="puff p3"></i></span>'; pool.innerHTML = ''; fit();
         if (lock) { say.innerHTML = '<b class="peek">' + sent + '</b><em> 잘 보고 기억해요</em>'; setTimeout(() => { if (api.over()) return; lock = false; guide(); pool.classList.remove('wait'); }, 2600 + words.length * 250); pool.classList.add('wait'); }   // 4 · 5단계: 문장을 잠깐 보여 준 뒤 가린다
@@ -5780,8 +5792,8 @@ const GAMES = [
             if (api.over() || b.disabled || lock) return;
             if (o.w === words[pos]) {
               b.disabled = true; b.classList.add('used'); train.append(el('span', 'wag' + (o.w.length >= 5 ? ' long' : ''), pic('wagon') + '<b>' + o.w + '</b>')); pos++; SFX.tap(); say.textContent = words.slice(0, pos).join(' '); fit();
-              if (pos === words.length) { api.score(1); gSeen('train', sent, true); SFX.ok(); say.textContent = sent + '.'; say.classList.add('done'); setTimeout(() => train.classList.add('go'), 450); setTimeout(() => { say.classList.remove('done'); next(); }, 2000); }
-            } else { api.miss(); shake(b); }
+              if (pos === words.length) { if (bad < 2) api.score(1); else api.note('문장을 보고 맞췄어요. 다음엔 혼자 해 봐요'); gSeen('train', sent, bad < 2); SFX.ok(); say.textContent = sent + '.'; say.classList.add('done'); setTimeout(() => train.classList.add('go'), 450); setTimeout(() => { say.classList.remove('done'); next(); }, 2000); }
+            } else { api.miss(); shake(b); if (++bad === 2) say.innerHTML = '<b class="peek">' + sent + '</b>'; }   // 두 번 틀리면 문장을 보여 준다
           };
           pool.append(b);
         });
@@ -5839,7 +5851,7 @@ function GameMenu(k) {
 
 function playGame(g) {
   if (gLeft() <= 0) { GameMenu(g.k); return; }
-  let score = 0, over = false, leave = null, tick = 0, left = 0, billed = false, streak = 0; const g0 = Date.now(), star = gToday(g.k).star === g.id;
+  let score = 0, over = false, leave = null, tick = 0, left = 0, billed = false, streak = 0, hit = 0, missN = 0, run = 0, lastMiss = 0, thinking = false; const g0 = Date.now(), star = gToday(g.k).star === g.id;
   const r = screen('game s-' + g.k + (star ? ' gstar' : ''));
   const bar = el('div', 'bar'), x = el('button', 'x', '✕'), nm = el('b', 'gnm', vis(g.e) + ' ' + g.n), sc = el('span', 'gsc', '⭐ 0'), tm = el('span', 'gtm', '');
   bar.append(x, nm, tm, sc);
@@ -5853,31 +5865,42 @@ function playGame(g) {
   const api = {
     score(n) {
       score = Math.max(0, score + n);
-      if (n > 0) { streak++; if (streak % 5 === 0) { score++; api.note('연속 ' + streak + '번! 덤 1점'); } else if (streak % 3 === 0) api.note('연속 ' + streak + '번!'); }   // 이어서 맞히면 덤 점수
+      if (n > 0) { hit++; run = 0; streak++; if (streak % 5 === 0) { score++; api.note('연속 ' + streak + '번! 덤 1점'); } else if (streak % 3 === 0) api.note('연속 ' + streak + '번!'); }   // 이어서 맞히면 덤 점수
       sc.textContent = '⭐ ' + score; again(sc, 'bump');
     },
-    miss() { streak = 0; SFX.no(); },
+    miss() {                                                 // 빨리 이어서 틀리거나 세 번 이어 틀리면 "생각 시간"
+      streak = 0; missN++; run++; SFX.no(); const now = Date.now(), fast = now - lastMiss < 1500; lastMiss = now;
+      if (!thinking && !over && g.id !== 'tug' && g.id !== 'frog' && (fast || run >= 3)) api.think();
+    },
+    think() {
+      thinking = true; run = 0; const v = el('div', 'gthink', '<div><b>잠깐!</b><span>천천히 생각하고 눌러요</span></div>'); arena.append(v);
+      setTimeout(() => { v.remove(); thinking = false; }, 2200);
+    },
     note(t) { r.querySelectorAll('.gflash').forEach(e => e.remove()); const f = el('div', 'gflash', t); r.append(f); setTimeout(() => f.remove(), 1300); },
     gold: () => Math.random() < (star ? 0.28 : 0.13),
     lv: gLv(g), sp: gSpd(), star,
     over: () => over,
     onLeave(fn) { leave = fn; },
     timer(s) { left = s; tm.textContent = '⏱ ' + left; tick = setInterval(() => { left--; tm.textContent = '⏱ ' + Math.max(0, left); if (left === 10) { tm.classList.add('hurry'); api.note('마지막 10초!'); } if (left <= 0) api.end(true); }, 1000); },
-    end(win) { if (over) return; cleanup(); leaveSession = null; setTimeout(() => GameResult(g, score, win), 600); }
+    end(win) { if (over) return; cleanup(); leaveSession = null; setTimeout(() => GameResult(g, score, win, { hit, miss: missN }), 600); }
   };
   g.run(arena, api);
 }
 
-function GameResult(g, score, win) {
+const GACC = 0.7;                                           // 채집 기회를 받으려면 누른 것 가운데 이만큼은 맞아야 한다 (찍어서 넘기는 것을 막는다)
+function GameResult(g, score, win, stat) {
   const rec = S.game[g.id] || (S.game[g.id] = { best: 0, n: 0 }), isBest = score > rec.best, tgt = gTarget(g), day = gDay(), had = !!day[g.k];
   rec.n++; if (isBest) rec.best = score;
-  let found = null;
-  if (score >= tgt && !had) { day[g.k] = 1; found = discover(false); }      // 목표를 넘기면 채집 기회 (과목마다 하루 한 번)
-  gSuggest(g, score); save();
+  let found = null; const hit = (stat && stat.hit) || 0, tot = hit + ((stat && stat.miss) || 0), acc = tot ? hit / tot : 1, accOk = tot < 4 || acc >= GACC;
+  if (tot >= 4) rec.acc = (rec.acc || []).concat(Math.round(acc * 100)).slice(-5);   // 최근 다섯 판의 정확도
+  if (score >= tgt && !had && accOk) { day[g.k] = 1; found = discover(false); }      // 목표를 넘기면 채집 기회 (과목마다 하루 한 번)
+  gSuggest(g, score, accOk ? acc : 0); save();
   const r = screen('result s-' + g.k); if (win !== false) SFX.win();
   r.append(el('div', 'rs gcup', win === false ? vis(g.e) : pic('cup')), el('h2', '', win === false ? '아깝다! 다시 도전해요' : g.n + ' 끝!'),
     el('p', 'gscore', '<b>' + score + '</b>점' + (isBest ? ' <em>새 기록!</em>' : '')), el('p', 'sub', '최고 기록 ' + rec.best + '점 · 목표 ' + tgt + '점 · ' + GLV[gLv(g)]));
+  if (tot >= 4) r.append(el('p', 'sub gacc' + (accOk ? '' : ' low'), '누른 ' + tot + '번 가운데 <b>' + hit + '번</b>이 맞았어요.'));
   const fc = foundCard(found); if (fc) r.append(fc);
+  else if (score >= tgt && !accOk) r.append(el('p', 'sub', '목표 점수는 넘었지만 틀린 것이 많았어요. 천천히 생각해서 맞히면 채집 기회가 생겨요.'));
   else if (score >= tgt && had) r.append(el('p', 'sub', '오늘 ' + SUBJ[g.k].n + ' 게임 채집은 이미 받았어요. 내일 또 받을 수 있어요.'));
   else if (score < tgt) r.append(el('p', 'sub', '목표 ' + tgt + '점을 넘기면 채집 기회가 생겨요.'));
   const row = el('div', 'row'), again2 = el('button', 'btn', '한 번 더'), home = el('button', 'btn ghost', '그만하기');
@@ -5939,7 +5962,11 @@ GAMES.push(
               man.style.left = clamp(o.x - 20, 0, 66) + '%'; man.style.top = clamp(o.y - 4, 4, 62) + '%'; man.classList.add('strike'); o.b.classList.add('eaten');
               setTimeout(() => { man.style.left = ''; man.style.top = ''; man.classList.remove('strike'); }, 430);
               setTimeout(() => { busy = false; next(); }, 620);
-            } else { api.miss(); again(o.b, 'nope'); again(man, 'no'); }
+            } else {                                                         // 첫 번에 맞혀야 점수: 틀리면 정답을 보여 주고 다음 문제로
+              busy = true; api.miss(); again(o.b, 'nope'); again(man, 'no');
+              its.forEach(x => x.b.classList.add(x.n === m.ans ? 'right' : 'gone')); api.note('정답은 ' + m.ans);
+              setTimeout(() => { busy = false; next(); }, 1400);
+            }
           });
           st.append(o.b); its.push(o);
         });
@@ -6087,7 +6114,11 @@ GAMES.push(
               busy = true; o.dead = true; api.score(gold ? 2 : 1); gSeen('wfish', cur[1], clean); SFX.pop(); line.style.left = (o.x + 9) + '%'; line.style.height = (o.y + 6) + '%'; line.classList.add('on');
               setTimeout(() => { line.style.height = '0%'; o.b.classList.add('pulled'); }, 260);
               setTimeout(() => { line.classList.remove('on'); busy = false; next(); }, 900);
-            } else { clean = false; api.miss(); again(o.b, 'nope'); }
+            } else {                                                         // 첫 번에 맞혀야 점수: 틀리면 바른 낱말을 보여 주고 다음 문제로
+              busy = true; clean = false; api.miss(); again(o.b, 'nope'); gSeen('wfish', cur[1], false);
+              its.forEach(x => x.b.classList.add(x.w === cur[1] ? 'right' : 'gone')); api.note('바른 낱말은 "' + cur[1] + '"');
+              setTimeout(() => { busy = false; next(); }, 1600);
+            }
           });
           st.append(o.b); its.push(o);
         });
@@ -6106,7 +6137,7 @@ GAMES.push(
       const bank = gOrder('ants', GW.spell(L), w => w[1]); let n = 0, ants = [], busy = false;
       function next() {
         ants.forEach(b => b.remove()); ants = []; if (api.over()) return;
-        const cur = bank[n % bank.length], word = cur[1].split(''); n++; let pos = 0, clean = true;
+        const cur = bank[n % bank.length], word = cur[1].split(''); n++; let pos = 0, clean = true, bad = 0;
         card.innerHTML = gPic(cur[0]); slots.className = 'aslots' + (word.length >= 5 ? ' n5' : ''); slots.innerHTML = word.map(c => '<i>' + (L <= 2 ? '<u>' + c + '</u>' : '') + '</i>').join('');   // 1 · 2단계: 낱말을 흐리게 보여 준다
         const cells = shuffle(word.map((c, k) => ({ c, k })).concat(GW.decoys(cur[1], [0, 1, 1, 2, 2][L - 1]).map(c => ({ c, k: -1 }))));   // 닮은 가짜 글자가 섞인다
         const step = Math.min(14, 62 / word.length);
@@ -6118,11 +6149,14 @@ GAMES.push(
             if (o.c === word[pos]) {                                         // 맞는 글자의 개미는 위쪽 줄에 가서 선다
               b.dataset.ok = 1; SFX.tap(); slots.children[pos].innerHTML = '<b>' + o.c + '</b>'; b.classList.add('lined'); b.style.left = (22 + pos * step) + '%'; b.style.top = '27%'; pos++;
               if (pos === word.length) {
-                busy = true; api.score(1); gSeen('ants', cur[1], clean); SFX.ok(); slots.classList.add('done');
+                busy = true; if (bad < 2) api.score(1); else api.note('낱말을 보고 맞췄어요. 다음엔 혼자 해 봐요'); gSeen('ants', cur[1], clean); SFX.ok(); slots.classList.add('done');
                 setTimeout(() => ants.forEach(x => { if (x.dataset.ok) x.classList.add('march'); else x.classList.add('away'); }), 500);
                 setTimeout(() => { slots.classList.remove('done'); busy = false; next(); }, 1900);
               }
-            } else { clean = false; api.miss(); again(b, 'nope'); }
+            } else {                                                         // 두 번 틀리면 낱말을 흐리게 보여 주고, 그 낱말은 점수가 없다
+              clean = false; api.miss(); again(b, 'nope');
+              if (++bad === 2) [...slots.children].forEach((s, k) => { if (k >= pos) s.innerHTML = '<u>' + word[k] + '</u>'; });
+            }
           });
           st.append(b); ants.push(b);
         });
@@ -7292,7 +7326,8 @@ function masterGames(sec) {
     GAMES.filter(g => g.k === k[0]).forEach(g => {
       const st = gSet(g.id), rec = S.game[g.id], row = el('div', 'mgame'), set = (key, v) => { const o = S.gset[g.id] || (S.gset[g.id] = {}); if (v == null) delete o[key]; else o[key] = v; save(); re(); };
       const now = st.off ? ' <small style="display:inline;color:#c92a2a">꺼짐</small>' : T.star === g.id ? ' <small style="display:inline;color:#e67700">오늘의 게임</small>' : T.rest.indexOf(g.id) >= 0 ? ' <small style="display:inline;color:#868e96">오늘 쉬는 날</small>' : '';
-      row.append(el('div', 'mpi', vis(g.e)), el('div', 'mpt', '<b>' + g.n + now + '</b><small>' + (NOTE[g.id] || '') + ' · 지금 ' + GLV[gLv(g)] + ' · 목표 ' + gTarget(g) + '점' + (rec ? ' · 최고 ' + rec.best + '점(' + rec.n + '번)' : '') + '</small>'));
+      row.append(el('div', 'mpi', vis(g.e)), el('div', 'mpt', '<b>' + g.n + now + '</b><small>' + (NOTE[g.id] || '') + ' · 지금 ' + GLV[gLv(g)] + ' · 목표 ' + gTarget(g) + '점' + (rec ? ' · 최고 ' + rec.best + '점(' + rec.n + '번)' : '') + (rec && rec.acc && rec.acc.length ? ' · 최근 정확도 ' + rec.acc[rec.acc.length - 1] + '%' : '') + '</small>' +
+        (rec && rec.acc && rec.acc.length >= 2 && rec.acc.slice(-3).reduce((s, v) => s + v, 0) / rec.acc.slice(-3).length < 60 ? '<small style="color:#c92a2a">틀린 것이 많아요. 답을 찍고 있거나 단계가 높을 수 있어요.</small>' : '')));
       const sl = mSel([['', '과목 단계 따름'], ['1', '1단계'], ['2', '2단계'], ['3', '3단계'], ['4', '4단계'], ['5', '5단계']]); sl.value = st.lv != null ? String(st.lv) : '';
       sl.onchange = () => { alog(g.n + ' 단계를 ' + (sl.value === '' ? '과목 단계에 맞춤' : sl.value + '단계로 바꿈')); set('lv', sl.value === '' ? null : Number(sl.value)); };
       const on = el('input'); on.type = 'checkbox'; on.checked = !st.off; on.onchange = () => { alog(g.n + ' 게임을 ' + (on.checked ? '켬' : '끔')); set('off', on.checked ? null : 1); };
