@@ -961,6 +961,49 @@ textarea{width:100%;font-size:13px}
 .dchip.auto{border-color:#fab005;background:#fff9db}
 .hab2 .hdec.d-spfilter::before,.hab2 .hdec.d-spfilter::after{content:"";position:absolute;left:46%;bottom:96%;width:7px;height:7px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(255,255,255,.25);animation:bubl 3.2s linear infinite;z-index:3}
 .hab2 .hdec.d-spfilter::after{left:56%;width:5px;height:5px;animation-duration:2.4s;animation-delay:-1.1s}
+/* ================= 용돈: 기입장 · 모으기 목표 · 살 때 묻기 (11/29) ================= */
+.coinbtn{background:none;border:0;padding:0;cursor:pointer;font:inherit}
+.coinbtn:active{transform:translateY(2px)}
+.sbuy{display:flex;flex-direction:column;align-items:stretch;gap:6px;flex:none}
+.btn.goalb{min-height:34px;padding:0 10px;font-size:14px;background:#fff;color:#7a5200;border:2px solid #f0c040;box-shadow:none;white-space:nowrap}
+.btn.goalb.on{background:#fff3bf;border-color:#f08c00;color:#d9480f}
+.sbuy .lack{font-size:12px;color:#c92a2a;text-align:center;font-weight:700}
+.sitem.goal{border-color:#f08c00;box-shadow:0 4px 0 #f0c040}
+.goalbar{position:relative;display:flex;align-items:center;gap:12px;background:linear-gradient(#fffdf5,#fff3cf);border:3px solid #f0c040;border-radius:20px;padding:10px 40px 10px 12px}
+.goalbar.done{border-color:#37b24d;background:linear-gradient(#f4fce3,#d8f5a2)}
+.goalbar .goalpic{width:58px;height:58px;flex:none;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:14px;padding:4px}
+.goalbar .goalpic .pimg{width:100%;height:100%;max-height:none;object-fit:contain}
+.goalbar .goalpic .swatch{width:44px;height:44px}
+.goalbar .gtxt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;line-height:1.3}
+.goalbar .gtxt small{font-size:12px;color:#a36a00;font-weight:800}.goalbar .gtxt b{font-size:17px}
+.goalbar .gtxt em{font-style:normal;font-size:14px;color:#5c4a2a}.goalbar .gtxt em u{text-decoration:none;font-weight:800;color:#d9480f}
+.goalbar .gbar{height:12px;border-radius:999px;background:#fff;border:2px solid #f0c040;overflow:hidden}
+.goalbar .gbar i{display:block;height:100%;background:linear-gradient(#ffd43b,#fab005)}
+.goalbar.done .gbar{border-color:#37b24d}.goalbar.done .gbar i{background:#51cf66}
+.goalbar .gx{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.08);font-weight:800;font-size:13px}
+.askbuy{align-items:center}
+.askbuy .scard{border-radius:26px;max-width:420px;width:calc(100% - 32px);align-items:center;text-align:center;padding:20px 18px}
+.askbuy .abpic{width:110px;height:96px;display:flex;align-items:center;justify-content:center}
+.askbuy .abpic .pimg{width:100%;height:100%;max-height:none;object-fit:contain}
+.askbuy h3{margin:0;font-size:21px}
+.abmath{margin:0;font-size:22px;font-weight:800;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.abmath span{background:#fff;border:2px solid #eadfca;border-radius:12px;padding:2px 10px}.abmath .out{color:#c92a2a}
+.abmath b{background:#fff3bf;border:2px solid #f0c040;border-radius:12px;padding:2px 10px;color:#7a5200}
+.abline{margin:0;font-size:17px;line-height:1.5}
+.abgoal{margin:0;font-size:15px;line-height:1.5;background:#fff4e6;border:2px solid #ffd8a8;border-radius:14px;padding:8px 10px}
+.wallet .scard h3{margin:0;font-size:22px}.wallet .scard h4{margin:4px 0 -4px;font-size:16px}
+.wallet .scard>*{flex:none}
+.wnow{display:flex;align-items:center;gap:10px;background:linear-gradient(#fffdf5,#fff3cf);border:3px solid #f0c040;border-radius:20px;padding:10px 14px}
+.wnow .pimg{width:44px}.wnow span{font-size:16px;color:#7a5200;font-weight:700}.wnow b{margin-left:auto;font-size:30px;color:#7a5200}
+.wday{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wday div{display:flex;flex-direction:column;align-items:center;border-radius:16px;padding:8px;background:#fff;border:3px solid #eadfca}
+.wday small{font-size:13px;color:#7a6a55}.wday b{font-size:22px}
+.wday .in b,.wlist .in b,.wdate .in{color:#2b8a3e}.wday .out b,.wlist .out b,.wdate .out{color:#c92a2a}
+.wlist{display:flex;flex-direction:column;gap:4px;background:#fff;border:3px solid #eadfca;border-radius:18px;padding:8px 10px}
+.wdate{display:flex;gap:10px;align-items:baseline;border-bottom:2px dashed #eadfca;padding:6px 0 3px;font-size:15px}
+.wdate b{margin-right:auto}.wdate span{font-weight:800;font-size:14px}
+.wrow{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:2px 0 2px 8px}
+.wrow span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wrow b{flex:none}
 
 /* ================= 생물의 행동 (11/29) =================
    자리 옮기기는 코드가 하고(left · bottom), 여기서는 몸짓을 정한다.
@@ -6689,11 +6732,17 @@ function GameResult(g, score, win, stat) {
   let found = null; const hit = (stat && stat.hit) || 0, tot = hit + ((stat && stat.miss) || 0), acc = tot ? hit / tot : 1, accOk = tot < 4 || acc >= GACC;
   if (tot >= 4) rec.acc = (rec.acc || []).concat(Math.round(acc * 100)).slice(-5);   // 최근 다섯 판의 정확도
   if (score >= tgt && !had && accOk) { day[g.k] = 1; found = discover(false); }      // 목표를 넘기면 채집 기회 (과목마다 하루 한 번)
+  /* 게임 용돈: 목표를 넘기면 20원, 하나도 안 틀리고 넘기면 30원. 과목마다 하루 한 번(먼저 20원을 받았어도 그날 만점을 받으면 10원을 더 준다). */
+  const clear = score >= tgt && accOk, perfect = clear && tot >= 4 && hit === tot, pay = clear ? (perfect ? 30 : 20) : 0, mk = '$' + g.k, paid = day[mk] || 0, add = Math.max(0, pay - paid);
+  if (add) { day[mk] = pay; money(add, SUBJ[g.k].n + ' 게임 ' + (perfect ? '만점' : '목표 달성')); }
   gSuggest(g, score, accOk ? acc : 0); save();
   const r = screen('result s-' + g.k); if (win !== false) SFX.win();
   r.append(el('div', 'rs gcup', win === false ? vis(g.e) : pic('cup')), el('h2', '', win === false ? '아깝다! 다시 도전해요' : g.n + ' 끝!'),
     el('p', 'gscore', '<b>' + score + '</b>점' + (isBest ? ' <em>새 기록!</em>' : '')), el('p', 'sub', '최고 기록 ' + rec.best + '점 · 목표 ' + tgt + '점 · ' + GLV[gLv(g)]));
   if (tot >= 4) r.append(el('p', 'sub gacc' + (accOk ? '' : ' low'), '누른 ' + tot + '번 가운데 <b>' + hit + '번</b>이 맞았어요.'));
+  if (add) { r.append(el('p', 'mile', pic('coin') + ' 용돈 <b>+' + won(add) + '</b> ' + (perfect ? '· 하나도 안 틀렸어요!' : '· 목표 달성!') + ' (지금 ' + won(S.mile) + ')')); setTimeout(() => SFX.coin(), 700); }
+  else if (clear && paid) r.append(el('p', 'sub', '오늘 ' + SUBJ[g.k].n + ' 게임 용돈은 이미 받았어요.' + (paid < 30 ? ' 하나도 안 틀리면 10원을 더 받아요.' : '')));
+  if (clear && !perfect && add) r.append(el('p', 'sub', '하나도 안 틀리고 목표를 넘기면 30원이에요.'));
   const fc = foundCard(found); if (fc) r.append(fc);
   else if (score >= tgt && !accOk) r.append(el('p', 'sub', '목표 점수는 넘었지만 틀린 것이 많았어요. 천천히 생각해서 맞히면 채집 기회가 생겨요.'));
   else if (score >= tgt && had) r.append(el('p', 'sub', '오늘 ' + SUBJ[g.k].n + ' 게임 채집은 이미 받았어요. 내일 또 받을 수 있어요.'));
@@ -7046,7 +7095,7 @@ GAMES.push(
 
 /* ================= 나만의 박물관: 동작과 화면 =================
    곤충관(bug)과 수중관(sea) 두 세계를 같은 방식으로 다룬다.
-   학습 → 마일리지와 도감 발견 → 알 구입 → 돌보기 → 자람(탈피 · 번데기 · 다리 나기) → 어른 → 전시관 등록
+   학습 → 용돈와 도감 발견 → 알 구입 → 돌보기 → 자람(탈피 · 번데기 · 다리 나기) → 어른 → 전시관 등록
    생물은 죽지 않는다. 며칠 쉬어도 불이익이 없고, 돌보지 않으면 자라지 않을 뿐이다. */
 const dnum = s => { const p = String(s).split('-').map(Number); return Math.round(new Date(p[0], p[1] - 1, p[2]).getTime() / 864e5); };
 const dayGap = (a, b) => dnum(b) - dnum(a);
@@ -7076,8 +7125,15 @@ function musInit() {
 }
 musInit();
 
-/* ---------- 마일리지와 발견 ---------- */
-function earnMile(k) { const t = today(); if (S.mday.d !== t) S.mday = { d: t }; if (S.mday[k]) return 0; S.mday[k] = 1; S.mile += 50; return 50; }
+/* ---------- 용돈와 발견 ---------- */
+/* 용돈: 들어오고 나간 것을 모두 기입장(S.led)에 적는다. [날짜, 금액(+ 번 것, - 쓴 것), 메모]. 저장 이름은 예전대로 S.mile. */
+function money(n, memo) {
+  n = Math.round(n); if (!n) return 0; const before = S.mile || 0; S.mile = Math.max(0, before + n);
+  const L = S.led || (S.led = []); L.push([today(), S.mile - before, memo || '']); if (L.length > 300) L.splice(0, L.length - 300);
+  return S.mile - before;
+}
+const won = n => n + '원';
+function earnMile(k) { const t = today(); if (S.mday.d !== t) S.mday = { d: t }; if (S.mday[k]) return 0; S.mday[k] = 1; money(50, SUBJ[k].n + ' 공부'); return 50; }
 const allThreeToday = () => S.mday.d === today() && S.mday.m && S.mday.s && S.mday.k;
 function discover(sure) {
   const pool = SPEC.filter(s => S.dex.indexOf(s.id) < 0 && s.r < 4); let ticket = false;
@@ -7181,14 +7237,14 @@ function touchPet(p) {
   return { msg: i.egg && i.live ? '아기 물고기가 가만히 쉬고 있어요.' : say(i.sp.w, i.egg ? 'touchEgg' : i.pupa ? 'touchPupa' : 'touch') };
 }
 function buyEgg(sp) {
-  const price = RAR[sp.r].p; if (S.mile < price) return '마일리지가 모자라요.';
+  const price = RAR[sp.r].p; if (S.mile < price) return '용돈이 모자라요.';
   const fits = i => habW(S.habs[i]) === sp.w && (sp.w !== 'sea' || !!HAB[S.habs[i].t].salt === !!sp.salt);
   const cand = habsOf(sp.w).filter(fits);
   if (!cand.length) return sp.salt ? '바다 생물은 바닷물에서만 살 수 있어요. 상점에서 바닷물 수조를 먼저 사요.' : '이 친구가 살 수 있는 집이 없어요. 상점에서 집을 먼저 사요.';
   const order = [curHabOf[sp.w]].filter(i => cand.indexOf(i) >= 0).concat(cand); let h = -1;
   for (let k = 0; k < order.length; k++) if (S.pets.filter(p => p.hab === order[k]).length < HAB[S.habs[order[k]].t].cap) { h = order[k]; break; }
   if (h < 0) return '집이 꽉 찼어요. 상점에서 집을 더 사거나, 다 자란 친구를 전시관에 보내요.';
-  S.mile -= price; const t = today();
+  money(-price, sp.n + (sp.life === 'livefish' ? ' 새끼' : ' 알')); const t = today();
   const p = { id: S.pid++, sp: sp.id, born: t, st: 0, si: 0, g: 0, hab: h, log: [[t, sp.life === 'livefish' ? '갓 태어난 새끼를 데려왔어요' : '알을 데려왔어요']], nut: 0, meals: 0, love: 0 }; S.pets.push(p); markSeen(p); curHabOf[sp.w] = h; save(); return '';
 }
 function exhibit(p) {
@@ -7198,17 +7254,60 @@ function exhibit(p) {
 }
 
 /* ---------- 화면: 박물관 입구 ---------- */
-function coin() { return '<span class="coin">' + pic('coin') + '<b>' + S.mile + '</b></span>'; }
+function coin() { return '<span class="coin">' + pic('coin') + '<b>' + won(S.mile) + '</b></span>'; }
 function musBar(r, title, backTo) {
   const bar = el('div', 'mbar'), b = el('button', 'backbtn', '◀'); b.onclick = backTo || Home;
-  bar.append(b, el('h2', '', title), el('div', '', coin())); r.append(bar); return bar;
+  const cb = el('button', 'coinbtn', coin()); cb.onclick = Wallet; cb.setAttribute('aria-label', '용돈 기입장');          // 용돈을 누르면 기입장이 열린다
+  bar.append(b, el('h2', '', title), cb); r.append(bar); return bar;
+}
+/* ---------- 용돈 기입장 · 모으기 목표 · 살 때 한 번 묻기 ---------- */
+const mmdd = d => { const a = String(d).split('-'); return a[1] + '월 ' + a[2] + '일'; };
+function goalBar(redraw) {                                  // 모으는 목표가 있으면 얼마나 모았는지 보여 준다
+  const g = S.goal; if (!g) return null;
+  const left = Math.max(0, g.p - S.mile), pct = Math.min(100, Math.round(S.mile / g.p * 100)), b = el('div', 'goalbar' + (left ? '' : ' done'));
+  b.innerHTML = '<div class="goalpic">' + pic(g.img) + '</div><div class="gtxt"><small>모으는 목표</small><b>' + g.n + ' · ' + won(g.p) + '</b><div class="gbar"><i style="width:' + pct + '%"></i></div><em>' + (left ? '지금 ' + won(S.mile) + ' · <u>' + won(left) + '</u> 더 모으면 돼요' : '다 모았어요! 이제 살 수 있어요') + '</em></div>';
+  const x = el('button', 'gx', '✕'); x.setAttribute('aria-label', '목표 없애기'); x.onclick = e => { e.stopPropagation(); if (!confirm('목표를 없앨까요?')) return; S.goal = null; save(); if (redraw) redraw(); };
+  b.append(x); return b;
+}
+function askBuy(g, price, onYes) {                          // "얼마를 내면 얼마가 남아요. 살까요?"
+  document.querySelectorAll('.psheet').forEach(x => x.remove());
+  const wrap = el('div', 'psheet askbuy'), c = el('div', 'scard'), left = S.mile - price, goal = S.goal && S.goal.k !== g.k ? S.goal : null; wrap.append(c);
+  const close = () => wrap.remove(); wrap.onclick = e => { if (e.target === wrap) close(); };
+  c.append(el('div', 'abpic', pic(g.img)), el('h3', '', g.n),
+    el('p', 'abmath', '<span>' + won(S.mile) + '</span> − <span class="out">' + won(price) + '</span> = <b>' + won(left) + '</b>'),
+    el('p', 'abline', '<b>' + won(price) + '</b>을 내면 <b>' + won(left) + '</b>이 남아요. 살까요?'));
+  if (goal) { const a = Math.max(0, goal.p - S.mile), b2 = Math.max(0, goal.p - left); if (b2 > a) c.append(el('p', 'abgoal', a ? '모으는 목표 <b>' + goal.n + '</b>까지 ' + won(a) + ' 남았는데, 이것을 사면 <b>' + won(b2) + '</b>을 더 모아야 해요.' : '지금은 모으는 목표 <b>' + goal.n + '</b>을(를) 살 수 있는데, 이것을 사면 <b>' + won(b2) + '</b>이 모자라게 돼요.')); }
+  const row = el('div', 'row'), y = el('button', 'btn big', '살래요'), n = el('button', 'btn ghost', '다음에 살래요');
+  y.onclick = () => { close(); onYes(); }; n.onclick = () => { SFX.tap(); close(); }; row.append(y, n); c.append(row); app.append(wrap);
+}
+function Wallet() {
+  document.querySelectorAll('.psheet').forEach(x => x.remove());
+  const wrap = el('div', 'psheet wallet'), c = el('div', 'scard'); wrap.append(c);
+  const close = () => wrap.remove(); wrap.onclick = e => { if (e.target === wrap) close(); };
+  const L = (S.led || []).slice(), t = today(), sum = (d, sign) => L.filter(x => x[0] === d && (sign > 0 ? x[1] > 0 : x[1] < 0)).reduce((n, x) => n + Math.abs(x[1]), 0);
+  const x = el('button', 'sx', '✕'); x.onclick = close;
+  c.append(x, el('h3', '', '📒 용돈 기입장'), el('div', 'wnow', pic('coin') + '<span>지금 가진 용돈</span><b>' + won(S.mile) + '</b>'),
+    el('div', 'wday', '<div class="in"><small>오늘 번 돈</small><b>+' + won(sum(t, 1)) + '</b></div><div class="out"><small>오늘 쓴 돈</small><b>−' + won(sum(t, -1)) + '</b></div>'));
+  const gb = goalBar(Wallet);
+  if (gb) { c.append(gb); if (S.goal.p <= S.mile) { const go = el('button', 'btn', '사러 가기'); go.onclick = () => { close(); CW = S.goal.w || CW; Shop(S.goal.tab || 'egg'); }; c.append(go); } }
+  else c.append(el('p', 'sub', '갖고 싶은 것이 있으면 상점에서 <b>☆ 목표로</b>를 눌러 보세요. 얼마나 더 모으면 되는지 알려 줘요.'));
+  const days = []; L.forEach(e => { if (days.indexOf(e[0]) < 0) days.push(e[0]); });
+  const list = el('div', 'wlist');
+  days.reverse().slice(0, 14).forEach(d => {
+    list.append(el('div', 'wdate', '<b>' + mmdd(d) + (d === t ? ' (오늘)' : '') + '</b><span class="in">+' + won(sum(d, 1)) + '</span><span class="out">−' + won(sum(d, -1)) + '</span>'));
+    L.filter(e => e[0] === d).reverse().forEach(e => list.append(el('div', 'wrow ' + (e[1] > 0 ? 'in' : 'out'), '<span>' + (e[2] || (e[1] > 0 ? '받은 용돈' : '쓴 용돈')) + '</span><b>' + (e[1] > 0 ? '+' : '−') + won(Math.abs(e[1])) + '</b>')));
+  });
+  if (!days.length) list.append(el('p', 'sub', '아직 적힌 것이 없어요. 용돈을 벌거나 쓰면 여기에 적혀요.'));
+  c.append(el('h4', '', '들어오고 나간 용돈'), list,
+    el('p', 'sub', '용돈 버는 법 — 공부 한 과목 <b>50원</b> · 박물관 출석 <b>20원</b> · 게임 목표 달성 <b>20원</b>, 하나도 안 틀리면 <b>30원</b> (게임은 과목마다 하루 한 번)'));
+  app.append(wrap);
 }
 function toast(html) { const t = el('div', 'toast', html); document.body.append(t); setTimeout(() => t.remove(), 2600); }
 function stampToday() {
   const t = today(); if (S.stamps[S.stamps.length - 1] === t) return;
-  S.stamps.push(t); S.mile += 20; let extra = '';
+  S.stamps.push(t); money(20, '출석 도장'); let extra = '';
   if (S.stamps.length % 7 === 0) { S.inv.jelly = (S.inv.jelly || 0) + 1; S.inv.flake = (S.inv.flake || 0) + 2; extra = '<br>도장 ' + S.stamps.length + '개 선물: 곤충 젤리와 물고기 사료!'; }
-  save(); setTimeout(() => toast('출석 도장 꾹! ' + pic('coin') + ' +20' + extra), 300);
+  save(); setTimeout(() => toast('출석 도장 꾹! ' + pic('coin') + ' +20원' + extra), 300);
 }
 function Museum() {
   if (leaveSession) { leaveSession(); leaveSession = null; }
@@ -7216,7 +7315,7 @@ function Museum() {
   const r = screen('mus hub'); r.style.backgroundImage = 'linear-gradient(rgba(255,248,232,.5),rgba(255,248,232,.88) 50%,#fff8e8 80%),url(' + IMG.musbg + ')';
   musBar(r, '🏛️ ' + (S.name ? S.name + '의 ' : '나만의 ') + '박물관');
   const up = rankUp(); r.append(rankPlate());
-  if (up) { r.append(el('div', 'mevent', '🎉 박물관 등급이 올랐어요! <b>' + up.k.n + '</b> · ' + pic('coin', 'incoin') + ' +' + up.gift)); SFX.win(); }
+  if (up) { r.append(el('div', 'mevent', '🎉 박물관 등급이 올랐어요! <b>' + up.k.n + '</b> · ' + pic('coin', 'incoin') + ' +' + won(up.gift))); SFX.win(); }
   if (ev.length) { const box = el('div', 'mevent'); ev.forEach(e => box.append(el('div', '', '🎉 <b>' + spOf(e.p.sp).n + '</b> — ' + e.how + '!'))); r.append(box); SFX.win(); }
   ['bug', 'sea'].forEach(w => {
     const mine = S.pets.filter(p => spOf(p.sp).w === w), hungry = mine.filter(p => { const i = petInfo(p); return i.eats && !i.fed; }).length;
@@ -7236,14 +7335,25 @@ function Shop(tab) {
   const w = CW, r = screen('shop w-' + w); musBar(r, '🛒 ' + WORLD[w].n + ' 상점', Zoo);
   const tabs = el('div', 'htabs'); [['egg', '알'], ['food', '먹이'], ['home', '집 · 바닥'], ['place', '장소'], ['deco', '소품']].forEach(t => { const b = el('button', t[0] === tab ? 'on' : '', t[1]); b.onclick = () => Shop(t[0]); tabs.append(b); }); r.append(tabs);
   const list = el('div', 'slist'); r.append(list); const mine = o => Object.keys(o).filter(k => o[k].w === w || o[k].w === 'both');
-  const item = (img, name, desc, price, label, fn) => {
+  const gb = goalBar(() => Shop(tab)); if (gb) list.append(gb);
+  /* g = { k: 목표 열쇠, n: 이름, img: 그림 } 을 주면 "목표로 정하기"를 달고, 살 때 한 번 묻는다. 먹이는 주지 않는다(자주 사는 것이라 바로 산다). */
+  const item = (img, name, desc, price, label, fn, g) => {
     const b = el('div', 'sitem', '<div class="si">' + img + '</div><div class="st"><b>' + name + '</b><small>' + desc + '</small></div>');
-    const buy = el('button', 'btn buy', label || (pic('coin') + ' ' + price)); buy.disabled = !fn || (price > S.mile); buy.onclick = () => { const m = fn(); if (m) { alert(m); return; } SFX.coin(); save(); Shop(tab); };
-    b.append(buy); list.append(b); return b;
+    const buy = el('button', 'btn buy', label || (pic('coin') + ' ' + won(price))); buy.disabled = !fn || (price > S.mile);
+    const pay = () => { const m = fn(); if (m) { alert(m); return; } SFX.coin(); let hit = false; if (g && S.goal && S.goal.k === g.k) { S.goal = null; hit = true; } save(); Shop(tab); if (hit) toast('🎉 목표 달성! 모은 용돈으로 샀어요.'); };
+    buy.onclick = () => { if (g) askBuy(g, price, pay); else pay(); };
+    const side = el('div', 'sbuy'); side.append(buy);
+    if (g && fn && !label) {
+      const on = S.goal && S.goal.k === g.k, gbtn = el('button', 'btn goalb' + (on ? ' on' : ''), on ? '★ 내 목표' : '☆ 목표로');
+      gbtn.onclick = () => { S.goal = on ? null : { k: g.k, n: g.n, img: g.img, p: price, tab, w }; SFX.tap(); save(); Shop(tab); };
+      side.append(gbtn); if (on) b.classList.add('goal');
+      if (price > S.mile) side.append(el('small', 'lack', won(price - S.mile) + ' 모자라요'));
+    }
+    b.append(side); list.append(b); return b;
   };
   if (tab === 'egg') {
     const all = SPEC.filter(s => s.w === w);
-    all.filter(s => S.dex.indexOf(s.id) >= 0).sort((a, b) => a.r - b.r).forEach(s => item(pic(s.egg) + pic(s.img || s.id, 'mini'), s.n + (s.life === 'livefish' ? ' 새끼' : ' 알') + ' <span style="color:' + RAR[s.r].c + '">' + RAR[s.r].s + '</span>', (s.salt ? '바닷물 수조에서 살아요 · ' : '') + '어른까지 약 ' + GDAYS[s.r] + '일 · 키우는 중 ' + S.pets.filter(p => p.sp === s.id).length + '마리', RAR[s.r].p, null, () => buyEgg(s)));
+    all.filter(s => S.dex.indexOf(s.id) >= 0).sort((a, b) => a.r - b.r).forEach(s => item(pic(s.egg) + pic(s.img || s.id, 'mini'), s.n + (s.life === 'livefish' ? ' 새끼' : ' 알') + ' <span style="color:' + RAR[s.r].c + '">' + RAR[s.r].s + '</span>', (s.salt ? '바닷물 수조에서 살아요 · ' : '') + '어른까지 약 ' + GDAYS[s.r] + '일 · 키우는 중 ' + S.pets.filter(p => p.sp === s.id).length + '마리', RAR[s.r].p, null, () => buyEgg(s), { k: 'egg:' + s.id, n: s.n + (s.life === 'livefish' ? ' 새끼' : ' 알'), img: s.img || s.id }));
     const lock = all.filter(s => S.dex.indexOf(s.id) < 0).sort((a, b) => a.r - b.r);
     if (lock.length) {                                                       // 아직 못 만난 친구는 그림자로 보여 주고, 누르면 만나는 방법을 알려 준다
       list.append(el('div', 'mw', '아직 못 만난 친구 ' + lock.length + '종'));
@@ -7251,7 +7361,7 @@ function Shop(tab) {
       const g = el('div', 'dexgrid lockgrid');
       lock.forEach(s => {
         const b = el('button', 'dc', pic(s.img || s.id, 'shadow') + '<b>???</b><em style="color:' + RAR[s.r].c + '">' + RAR[s.r].s + '</em>');
-        b.onclick = () => { g.querySelectorAll('.on').forEach(x => x.classList.remove('on')); b.classList.add('on'); info.innerHTML = '<b style="color:' + RAR[s.r].c + '">' + RAR[s.r].s + ' ' + RAR[s.r].n + '</b> · ' + MHALL[s.hall].n + '의 친구 · 알 값 ' + RAR[s.r].p + '<br>' + howToMeet(s); info.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+        b.onclick = () => { g.querySelectorAll('.on').forEach(x => x.classList.remove('on')); b.classList.add('on'); info.innerHTML = '<b style="color:' + RAR[s.r].c + '">' + RAR[s.r].s + ' ' + RAR[s.r].n + '</b> · ' + MHALL[s.hall].n + '의 친구 · 알 값 ' + won(RAR[s.r].p) + '<br>' + howToMeet(s); info.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
         g.append(b);
       });
       list.append(g);
@@ -7264,7 +7374,7 @@ function Shop(tab) {
     if (myPets.length) list.append(el('div', 'recnote', '<b>추천</b> 표시는 지금 키우는 친구가 먹는 먹이예요. ' + myPets.map(p => petPic(p)).join('')));
     mine(FOOD).sort((a, b) => (users(b).length ? 1 : 0) - (users(a).length ? 1 : 0)).forEach(f => {
       const us = users(f), es = eaters(f);
-      const card = item(pic(f), FOOD[f].n + ' <em class="have">가진 것 ' + (S.inv[f] || 0) + '</em>', FOOD[f].d, FOOD[f].p, null, () => { S.mile -= FOOD[f].p; S.inv[f] = (S.inv[f] || 0) + 1; });
+      const card = item(pic(f), FOOD[f].n + ' <em class="have">가진 것 ' + (S.inv[f] || 0) + '</em>', FOOD[f].d, FOOD[f].p, null, () => { money(-FOOD[f].p, FOOD[f].n + ' (먹이)'); S.inv[f] = (S.inv[f] || 0) + 1; });
       card.querySelector('.st').append(el('div', 'eaters', es.length ? '<span>먹는 친구</span>' + es.slice(0, 7).map(s => '<i' + (us.some(p => p.sp === s.id) ? ' class="cur"' : '') + '>' + pic(s.img || s.id) + '</i>').join('') + (es.length > 7 ? '<span>+' + (es.length - 7) + '</span>' : '') : '<span>도감에 있는 친구 가운데에는 먹는 친구가 없어요</span>'));
       if (us.length) {
         const fav = us.some(p => (S.know[p.sp] || {})[(p.st >= 4 ? 'a' : 'y') + f] === 3), names = us.map(p => p.nm || spOf(p.sp).n).filter((x, i, arr) => arr.indexOf(x) === i);
@@ -7274,13 +7384,13 @@ function Shop(tab) {
     list.append(el('p', 'sub', '얼마나 좋아하는지는 생물마다 달라요. 친구가 말해 주는 힌트를 듣거나 먹여 보면 "★ 가장 좋아해요"가 표시돼요.'));
   } else if (tab === 'home') {
     const full = habsOf(w).length >= 5;
-    mine(HAB).filter(k => HAB[k].p).forEach(k => item(pic(HAB[k].v), HAB[k].n, '새 집이 한 채 늘어요. ' + HAB[k].cap + '마리까지 살 수 있어요.' + (w === 'sea' ? (HAB[k].salt ? ' 바다 생물이 살아요.' : ' 민물 생물이 살아요.') : ''), HAB[k].p, full ? '집이 다 찼어요' : null, full ? null : () => { S.mile -= HAB[k].p; S.habs.push({ t: k, sub: null, dec: [] }); curHabOf[w] = S.habs.length - 1; }));
-    mine(SUBS).forEach(k => item(swatch(k), SUBS[k].n + ' (바닥재)', '한 번 사면 이 관의 모든 집에 깔 수 있어요.', SUBS[k].p, S.own.sub[k] ? '가지고 있어요' : null, S.own.sub[k] ? null : () => { S.mile -= SUBS[k].p; S.own.sub[k] = 1; }));
+    mine(HAB).filter(k => HAB[k].p).forEach(k => item(pic(HAB[k].v), HAB[k].n, '새 집이 한 채 늘어요. ' + HAB[k].cap + '마리까지 살 수 있어요.' + (w === 'sea' ? (HAB[k].salt ? ' 바다 생물이 살아요.' : ' 민물 생물이 살아요.') : ''), HAB[k].p, full ? '집이 다 찼어요' : null, full ? null : () => { money(-HAB[k].p, HAB[k].n); S.habs.push({ t: k, sub: null, dec: [] }); curHabOf[w] = S.habs.length - 1; }, { k: 'hab:' + k, n: HAB[k].n, img: HAB[k].v }));
+    mine(SUBS).forEach(k => item(swatch(k), SUBS[k].n + ' (바닥재)', '한 번 사면 이 관의 모든 집에 깔 수 있어요.', SUBS[k].p, S.own.sub[k] ? '가지고 있어요' : null, S.own.sub[k] ? null : () => { money(-SUBS[k].p, SUBS[k].n + ' (바닥재)'); S.own.sub[k] = 1; }, { k: 'sub:' + k, n: SUBS[k].n + ' (바닥재)', img: 'sb_' + k }));
   } else if (tab === 'place') {
-    mine(PLACE).forEach(k => { const P = PLACE[k], has = !P.p || S.own.bg[k]; item(pthumb(k), P.n + (w === 'sea' ? ' <em class="have">' + (P.salt ? '바닷물' : '민물') + '</em>' : ''), P.d, P.p, has ? '가지고 있어요' : null, has ? null : () => { S.mile -= P.p; S.own.bg[k] = 1; }); });
+    mine(PLACE).forEach(k => { const P = PLACE[k], has = !P.p || S.own.bg[k]; item(pthumb(k), P.n + (w === 'sea' ? ' <em class="have">' + (P.salt ? '바닷물' : '민물') + '</em>' : ''), P.d, P.p, has ? '가지고 있어요' : null, has ? null : () => { money(-P.p, P.n + ' (장소)'); S.own.bg[k] = 1; }, { k: 'bg:' + k, n: P.n + ' (장소)', img: P.img }); });
     list.append(el('p', 'sub', '장소는 한 번 사면 이 관의 모든 집에서 쓸 수 있어요. "꾸미기"에서 집마다 골라 바꿔요. 생물마다 좋아하는 장소가 있어요.'));
   } else {
-    mine(DECO).forEach(k => item(pic(k), DECO[k].n + ' <em class="have">가진 것 ' + (S.own.dec[k] || 0) + '</em>', WORLD[w].home + '에 놓는 소품이에요.', DECO[k].p, null, () => { S.mile -= DECO[k].p; S.own.dec[k] = (S.own.dec[k] || 0) + 1; }));
+    mine(DECO).forEach(k => item(pic(k), DECO[k].n + ' <em class="have">가진 것 ' + (S.own.dec[k] || 0) + '</em>', WORLD[w].home + '에 놓는 소품이에요.', DECO[k].p, null, () => { money(-DECO[k].p, DECO[k].n); S.own.dec[k] = (S.own.dec[k] || 0) + 1; }, { k: 'dec:' + k, n: DECO[k].n, img: k }));
     list.append(el('p', 'sub', '생물마다 좋아하는 바닥재와 소품이 있어요. 좋아하는 집에서는 더 잘 자라요.'));
   }
 }
@@ -7288,7 +7398,7 @@ function Shop(tab) {
 
 /* ---------- 전시관 ---------- */
 /* ---------- 박물관 등급 ----------
-   도감을 채우고, 어른까지 키우고, 전시하고, 금메달을 따면 점수가 오른다. 등급이 오르면 마일리지 선물을 받는다. */
+   도감을 채우고, 어른까지 키우고, 전시하고, 금메달을 따면 점수가 오른다. 등급이 오르면 용돈 선물을 받는다. */
 const RANKS = [[0, '새내기 탐험가', 'bronze'], [12, '꼬마 사육사', 'bronze'], [30, '곤충 박사 조수', 'silver'], [55, '박물관 지킴이', 'silver'], [85, '꼬마 박물관장', 'gold'], [125, '자연사 박사', 'gold'], [175, '전설의 박물관장', 'cup']];
 function rankInfo() {
   const raised = Object.keys(S.rec).filter(k => S.rec[k].n).length, golds = Object.keys(S.rec).filter(k => S.rec[k].medal === 3).length;
@@ -7298,7 +7408,7 @@ function rankInfo() {
 }
 function rankUp() {                                       // 등급이 올랐으면 선물을 주고 알린다
   const k = rankInfo(); if (S.rank == null) { S.rank = k.lv; return null; }
-  if (k.lv <= S.rank) return null; const gift = (k.lv - S.rank) * 40; S.rank = k.lv; S.mile += gift; save(); return { k, gift };
+  if (k.lv <= S.rank) return null; const gift = (k.lv - S.rank) * 40; S.rank = k.lv; money(gift, '박물관 등급 선물'); save(); return { k, gift };
 }
 function rankPlate() {
   const k = rankInfo(), b = el('button', 'rankp');
@@ -7307,7 +7417,7 @@ function rankPlate() {
   b.onclick = () => {
     const w = el('div', 'psheet'), c = el('div', 'scard'); w.append(c); w.onclick = e => { if (e.target === w) w.remove(); };
     const x = el('button', 'sx', '✕'); x.onclick = () => w.remove();
-    c.append(x, el('h3', '', '🏛️ 박물관 등급'), el('p', 'sub', '박물관을 가꿀수록 점수가 올라요. 등급이 오르면 마일리지 선물을 받아요.'));
+    c.append(x, el('h3', '', '🏛️ 박물관 등급'), el('p', 'sub', '박물관을 가꿀수록 점수가 올라요. 등급이 오르면 용돈 선물을 받아요.'));
     const t = el('div', 'rktab');
     [['도감에 올린 친구', S.dex.length, 2], ['어른까지 키운 종류', k.raised, 4], ['전시관에 올린 친구', S.hall.length, 2], ['금메달을 딴 종류', k.golds, 3]].forEach(r => t.append(el('span', '', r[0]), el('b', '', r[1] + ' × ' + r[2] + '점'), el('em', '', '= ' + r[1] * r[2])));
     c.append(t); const l = el('div', 'rklist');
@@ -7364,7 +7474,7 @@ function Stamps() {
   const cal = el('div', 'cal'); '일월화수목금토'.split('').forEach(wd => cal.append(el('b', '', wd)));
   for (let i = 0; i < first; i++) cal.append(el('span', 'e', ''));
   for (let i = 1; i <= days; i++) { const on = S.stamps.indexOf(y + '-' + (m + 1) + '-' + i) >= 0; cal.append(el('span', (on ? 'on' : '') + (i === d.getDate() ? ' today' : ''), on ? pic('coin') : String(i))); }
-  r.append(el('h3', '', y + '년 ' + (m + 1) + '월'), cal, el('p', 'sub', '박물관에 들어오면 하루에 한 번 도장이 찍히고 마일리지 20을 받아요. 지금까지 도장 <b>' + S.stamps.length + '</b>개 · 도장 7개마다 먹이 선물이 있어요.'));
+  r.append(el('h3', '', y + '년 ' + (m + 1) + '월'), cal, el('p', 'sub', '박물관에 들어오면 하루에 한 번 도장이 찍히고 용돈 20원을 받아요. 지금까지 도장 <b>' + S.stamps.length + '</b>개 · 도장 7개마다 먹이 선물이 있어요.'));
 }
 
 /* ---------- 도감 ---------- */
@@ -8896,7 +9006,7 @@ function masterInk(sec) {
 const alog = t => { const a = S.alog || (S.alog = []); a.unshift([today(), t]); if (a.length > 40) a.length = 40; };
 const UNDO = KK + '.undo';
 const keepUndo = () => { try { localStorage.setItem(UNDO, JSON.stringify({ d: today(), s: JSON.stringify(S) })); } catch (e) {} };
-const stateLine = o => '마친 과목 ' + Object.keys(o.done || {}).reduce((n, d) => n + Object.keys(o.done[d]).length, 0) + ' · 마일리지 ' + (o.mile || 0) + ' · 도감 ' + (o.dex || []).length + ' · 키우는 중 ' + (o.pets || []).length + ' · 전시 ' + (o.hall || []).length;
+const stateLine = o => '마친 과목 ' + Object.keys(o.done || {}).reduce((n, d) => n + Object.keys(o.done[d]).length, 0) + ' · 용돈 ' + (o.mile || 0) + '원 · 도감 ' + (o.dex || []).length + ' · 키우는 중 ' + (o.pets || []).length + ' · 전시 ' + (o.hall || []).length;
 function applyState(o) {
   if (o && o.app === 'kkoma' && o.state) o = o.state;
   if (!o || typeof o !== 'object' || !o.done) return false;
@@ -9049,7 +9159,7 @@ function masterStudy(sec) {
             delete rec[k[0]]; S.stars = Math.max(0, S.stars - v); delete S.doneDate[d]; alog(d + '일째 ' + k[1] + ' 완료를 취소함');
           } else {
             rec[k[0]] = 3; S.stars += 3; if (dayDone(d) && !S.doneDate[d]) S.doneDate[d] = today();
-            if (mGive) S.mile += 50; alog(d + '일째 ' + josa(k[1], '을', '를') + ' 완료로 처리함' + (mGive ? ' (마일리지 +50)' : ''));
+            if (mGive) money(50, k[1] + ' 공부 (어른이 완료로 처리)'); alog(d + '일째 ' + josa(k[1], '을', '를') + ' 완료로 처리함' + (mGive ? ' (용돈 +50)' : ''));
           }
           save(); drawTb();
         };
@@ -9058,13 +9168,13 @@ function masterStudy(sec) {
     }
   };
   wsel.onchange = drawTb; drawTb();
-  const gl = el('label', 'mline'); gl.append(give, el('span', '', '완료로 바꿀 때 마일리지 50도 함께 주기'));
+  const gl = el('label', 'mline'); gl.append(give, el('span', '', '완료로 바꿀 때 용돈 50원도 함께 주기'));
   s2.append(mLine('볼 주', wsel), el('p', 'sub', '칸을 누르면 "완료(별 3개)"와 "안 함"이 바뀝니다. 종이로 대신 풀었거나, 기록이 지워졌거나, 다시 풀게 하고 싶을 때 씁니다.'), tb, gl);
   sec('일차별 완료표', s2);
 
   const s3 = el('div', '');
   s3.append(mLine(mBtn('1일째부터 한 바퀴 다시', () => {
-    if (!confirm('학습 완료표를 비우고 1일째부터 다시 시작할까요?\n박물관, 마일리지, 모은 별, 가장 빠른 기록은 그대로 둡니다.')) return;
+    if (!confirm('학습 완료표를 비우고 1일째부터 다시 시작할까요?\n박물관, 용돈, 모은 별, 가장 빠른 기록은 그대로 둡니다.')) return;
     keepUndo(); S.done = {}; S.doneDate = {}; S.cur = 1; alog('학습을 1일째부터 다시 시작하게 함'); save(); re();
   }), mBtn('맞힘 기록 지우기', () => { if (!confirm('종류별 "한 번에 맞힌 비율" 기록을 지울까요?')) return; keepUndo(); S.stats = {}; alog('맞힘 기록을 지움'); save(); re(); }),
     mBtn('낸 문제 기억 지우기', () => { if (!confirm('"이미 읽은 글, 이미 낸 낱말" 기억을 지울까요?\n처음부터 다시 골고루 나옵니다.')) return; keepUndo(); S.seenq = {}; S.lastp = []; S.rev = []; alog('낸 문제 기억을 지움'); save(); re(); })),
@@ -9134,24 +9244,24 @@ function forceGrow(p) {                                                      // 
 }
 function masterMuseum(sec) {
   const re = () => Parent('mus');
-  // 1) 마일리지
+  // 1) 용돈
   const m = el('div', ''), amt = mNum(50, 110), memo = el('input'); memo.type = 'text'; memo.placeholder = '까닭 (적지 않아도 돼요)'; memo.maxLength = 20; memo.style.flex = '1';
-  const add = n => { n = Math.round(n); if (!n) return; const before = S.mile; S.mile = Math.max(0, S.mile + n); alog('마일리지 ' + (n > 0 ? '+' : '') + (S.mile - before) + (memo.value.trim() ? ' · ' + memo.value.trim() : '')); save(); re(); };
-  m.append(el('p', 'mnow', pic('coin') + ' 지금 <b>' + S.mile + '</b>'),
+  const add = n => { n = Math.round(n); if (!n) return; const d = money(n, memo.value.trim() || (n > 0 ? '어른이 준 용돈' : '어른이 가져간 용돈')); alog('용돈 ' + (d > 0 ? '+' : '') + d + (memo.value.trim() ? ' · ' + memo.value.trim() : '')); save(); re(); };
+  m.append(el('p', 'mnow', pic('coin') + ' 지금 <b>' + won(S.mile) + '</b>'),
     mLine(mBtn('+50', () => add(50)), mBtn('+100', () => add(100)), mBtn('+500', () => add(500)), mBtn('+1000', () => add(1000))),
     mLine(amt, mBtn('넣기', () => add(Math.abs(Number(amt.value) || 0)), 'pri'), mBtn('빼기', () => add(-Math.abs(Number(amt.value) || 0)))), mLine(memo),
-    el('p', 'sub', '심부름이나 약속을 지킨 보상으로 더 주거나, 잘못 들어간 값을 바로잡을 때 씁니다. 학습으로는 하루에 150(과목마다 50), 출석으로 20이 들어옵니다.'));
-  sec('마일리지', m);
+    el('p', 'sub', '심부름이나 약속을 지킨 보상으로 더 주거나, 잘못 들어간 값을 바로잡을 때 씁니다. 하루에 학습으로 150원(과목마다 50원), 출석으로 20원, 게임으로 90원까지(과목마다 목표 달성 20원 · 만점 30원) 들어옵니다. 넣거나 뺀 것은 아이의 용돈 기입장에도 적힙니다(까닭을 적으면 그 글이 적힙니다).'));
+  sec('용돈', m);
   // 살림 미리 보기: 수입과 값의 균형을 어른이 가늠할 수 있게 보여 준다
   const ec = el('div', ''), ownHab = {}; S.habs.forEach(h => { ownHab[h.t] = 1; });
   const sum = (o, has) => Object.keys(o).filter(k => o[k].p && !has(k)).reduce((n, k) => n + o[k].p, 0);
   const leftShop = sum(HAB, k => ownHab[k]) + sum(PLACE, k => S.own.bg[k]) + sum(SUBS, k => S.own.sub[k]) + sum(DECO, k => S.own.dec[k]);
   const raise = r => RAR[r].p + Math.round(GDAYS[r] * 0.85) * 2 * 14;                  // 알 값 + 어른이 될 때까지 먹이 값(좋아하는 먹이 기준, 대략)
   const leftEgg = SPEC.filter(s => !(S.rec[s.id] && S.rec[s.id].n)).reduce((n, s) => n + raise(s.r), 0);
-  ec.append(el('p', '', '하루 수입은 최대 <b>170</b> (과목 50 × 3 + 출석 20)이고, 박물관 등급이 오를 때마다 40을 더 받습니다.'),
+  ec.append(el('p', '', '하루 수입은 최대 <b>260원</b> (과목 50 × 3 + 출석 20 + 게임 만점 30 × 3)이고, 박물관 등급이 오를 때마다 40원을 더 받습니다. 게임을 하지 않는 날은 170원입니다.'),
     el('p', '', '한 마리를 어른까지 키우는 값(알 + 먹이, 대략): 흔함 <b>' + raise(1) + '</b> · 드묾 <b>' + raise(2) + '</b> · 희귀 <b>' + raise(3) + '</b> · 전설 <b>' + raise(4) + '</b>'),
     el('p', '', '아직 사지 않은 집 · 장소 · 바닥재 · 소품 값의 합: <b>' + leftShop + '</b> · 아직 키워 보지 않은 종류를 모두 키우는 값: <b>' + leftEgg + '</b>'),
-    el('p', 'sub', '날마다 세 과목을 다 하면 남은 것을 모두 채우는 데 약 <b>' + Math.ceil((leftShop + leftEgg) / 170) + '일</b>이 걸립니다. 너무 빠르거나 느리다고 느끼면 위에서 마일리지를 더하거나 빼서 맞춰 주세요. 어른이 낳은 알(세대 잇기)은 값이 들지 않습니다.'));
+    el('p', 'sub', '날마다 세 과목을 다 하면 남은 것을 모두 채우는 데 약 <b>' + Math.ceil((leftShop + leftEgg) / 260) + '일</b>(게임을 하지 않으면 ' + Math.ceil((leftShop + leftEgg) / 170) + '일)이 걸립니다. 너무 빠르거나 느리다고 느끼면 위에서 용돈을 더하거나 빼서 맞춰 주세요. 어른이 낳은 알(세대 잇기)은 값이 들지 않습니다.'));
   sec('살림 미리 보기', ec);
   // 실제 크기 맞추기: "자세히" 창의 "실제 크기로 보기"가 이 기기에서 정확하게 나오게 한다
   const cz = el('div', ''), bar = el('div', 'calbar'), setBar = () => { bar.style.width = (85.6 * (S.ppm || 3.78)) + 'px'; };
@@ -9172,7 +9282,7 @@ function masterMuseum(sec) {
     const v = gs.value.split(':'); if (!v[1]) return;
     if (v[0] === 'bg') S.own.bg[v[1]] = 1; else if (v[0] === 'sub') S.own.sub[v[1]] = 1; else S.own.dec[v[1]] = (S.own.dec[v[1]] || 0) + 1;
     alog('꾸미기 물건 ' + itemN(v[1]) + ' 넣음'); save(); re();
-  }, 'pri')), el('p', 'sub', '상점에서 사는 장소(배경), 바닥재, 소품을 마일리지 없이 바로 넣어 줍니다.'));
+  }, 'pri')), el('p', 'sub', '상점에서 사는 장소(배경), 바닥재, 소품을 용돈 없이 바로 넣어 줍니다.'));
   sec('장소 · 바닥재 · 소품 넣어 주기', gv);
   // 3) 도감
   const dx = el('div', ''), lock = SPEC.filter(s => S.dex.indexOf(s.id) < 0);
@@ -9195,7 +9305,7 @@ function masterMuseum(sec) {
     if (!i.adult) bs.append(mBtn('한 단계 자라게', () => { const how = forceGrow(p); alog(i.sp.n + ' 한 단계 자라게 함' + (how ? ' (' + how + ')' : '')); save(); re(); }));
     else if (dayGap(p.chg, today()) < 2) bs.append(mBtn('지금 전시 가능하게', () => { p.chg = '2000-1-1'; alog(i.sp.n + ' 바로 전시할 수 있게 함'); save(); re(); }));
     bs.append(mBtn('오늘 돌봄 다시', () => { p.fd = null; p.fn = 0; p.wd = null; p.td = null; p.tn = 0; alog(i.sp.n + ' 오늘 먹이·물 횟수를 되돌림'); save(); re(); }),
-      mBtn('돌려보내기', () => { if (!confirm(josa(p.nm || i.sp.n, '을', '를') + ' 돌려보낼까요?\n알 값 ' + RAR[i.sp.r].p + ' 마일리지를 돌려받습니다.')) return; keepUndo(); S.pets = S.pets.filter(x => x !== p); S.mile += RAR[i.sp.r].p; alog(i.sp.n + ' 돌려보냄 (마일리지 +' + RAR[i.sp.r].p + ')'); save(); re(); }, 'danger'));
+      mBtn('돌려보내기', () => { if (!confirm(josa(p.nm || i.sp.n, '을', '를') + ' 돌려보낼까요?\n알 값 ' + RAR[i.sp.r].p + '원을 돌려받습니다.')) return; keepUndo(); S.pets = S.pets.filter(x => x !== p); money(RAR[i.sp.r].p, i.sp.n + ' 돌려보냄 (알 값 돌려받음)'); alog(i.sp.n + ' 돌려보냄 (용돈 +' + RAR[i.sp.r].p + ')'); save(); re(); }, 'danger'));
     row.append(bs); pt.append(row);
   });
   pt.append(el('p', 'sub', '"한 단계 자라게"는 하루 한 단계 제한과 먹이 조건을 건너뜁니다. 여행 등으로 오래 쉬었거나, 잘못 산 알을 물릴 때 쓰세요.'));
@@ -9206,11 +9316,11 @@ function masterMuseum(sec) {
     const v = di.value.split('-').map(Number); if (v.length !== 3 || !v[0]) { alert('날짜를 골라 주세요.'); return; }
     const key = v[0] + '-' + v[1] + '-' + v[2]; if (dnum(key) > dnum(today())) { alert('오늘보다 뒤의 날짜는 넣을 수 없어요.'); return; }
     if (S.stamps.indexOf(key) >= 0) { alert('이미 도장이 있는 날이에요.'); return; }
-    S.stamps.push(key); S.stamps.sort((a, b) => dnum(a) - dnum(b)); S.mile += 20; alog(key + ' 출석 도장을 넣음 (마일리지 +20)'); save(); re();
+    S.stamps.push(key); S.stamps.sort((a, b) => dnum(a) - dnum(b)); money(20, '출석 도장 (' + key + ')'); alog(key + ' 출석 도장을 넣음 (용돈 +20)'); save(); re();
   }, 'pri')), el('p', 'sub', '도장 ' + S.stamps.length + '개. 박물관에 못 들어온 날의 도장을 채워 줄 때 씁니다.'),
     mLine(mBtn('오늘 제한 풀기', () => {
-      if (!confirm('오늘 받은 것으로 표시된 내용을 지울까요?\n· 과목별 마일리지 50 (다시 받을 수 있음)\n· 세 과목 발견 보상\n· 게임 채집 3번')) return;
-      S.mday = {}; S.gday = {}; alog('오늘의 마일리지·발견·채집 제한을 풂'); save(); re();
+      if (!confirm('오늘 받은 것으로 표시된 내용을 지울까요?\n· 과목별 용돈 50원 (다시 받을 수 있음)\n· 세 과목 발견 보상\n· 게임 채집 3번과 게임 용돈')) return;
+      S.mday = {}; S.gday = {}; alog('오늘의 용돈·발견·채집 제한을 풂'); save(); re();
     })), el('p', 'sub', '시험 삼아 눌러 본 탓에 오늘 몫이 이미 쓰였을 때 풀어 줍니다.'));
   sec('출석 · 오늘 제한', at);
   // 6) 관리 기록
@@ -9500,7 +9610,7 @@ function runSession(d, k, mode) {
     if (stars > prev) { S.stars += stars - prev; rec[k] = stars; }
     if (!pb || sec < pb) S.best[bk] = sec;
     Course.logResult(k, firsts, counted);                                   // 단계 조절 제안에 쓰는 기록
-    const earned = earnMile(k); let found = null;          // 과목마다 하루 한 번 마일리지 50
+    const earned = earnMile(k); let found = null;          // 과목마다 하루 한 번 용돈 50
     if (dayDone(d) && !S.doneDate[d]) S.doneDate[d] = today();
     if (allThreeToday() && !S.mday.f) { S.mday.f = 1; found = discover(true); }   // 하루 세 과목을 다 하면 새 친구 발견
     save(); Result(d, k, stars, counted, firsts, found, sec, pb, earned);
@@ -9520,7 +9630,7 @@ function Result(d, k, stars, counted, firsts, reward, sec, pb, earned) {
   r.append(el('div', 'rs', '<span>⭐</span>'.repeat(stars)), el('h2', '', SUBJ[k].n + ' 학습 완료!'));
   if (counted) r.append(el('p', 'sub', '한 번에 맞힌 문제  ' + firsts + ' / ' + counted));
   r.append(el('p', 'sub', '걸린 시간  ' + mmss(sec) + (pb ? (sec < pb ? '  ·  지난 기록보다 ' + (pb - sec) + '초 빨라졌어요! 🎉' : '  ·  가장 빠른 기록 ' + mmss(pb)) : '')));
-  r.append(el('p', 'mile', earned ? pic('coin') + ' 마일리지 <b>+' + earned + '</b> (지금 ' + S.mile + ')' : '오늘 이 과목의 마일리지는 이미 받았어요. (지금 ' + S.mile + ')'));
+  r.append(el('p', 'mile', earned ? pic('coin') + ' 용돈 <b>+' + won(earned) + '</b> (지금 ' + won(S.mile) + ')' : '오늘 이 과목의 용돈은 이미 받았어요. (지금 ' + won(S.mile) + ')'));
   const fc = foundCard(reward); if (fc) r.append(fc);
   const row = el('div', 'row'), b = el('button', 'btn big', '좋아요!'); b.onclick = Home; row.append(b);
   const mb = el('button', 'btn ghost', '🏛️ 박물관 가기'); mb.onclick = Museum; row.append(mb);
@@ -9578,7 +9688,7 @@ function Parent(tab) {
   const doneDays = Object.keys(S.done).filter(d => dayDone(Number(d))).length, rep = el('div', '');
   rep.append(el('p', '', '마친 날 <b>' + doneDays + ' / ' + LAST_OPEN + '</b> <small>(지금 열린 ' + OPEN_WEEKS + '주 가운데)</small> · 모은 별 <b>' + S.stars + '</b>'));
   rep.append(el('p', '', '<b>학습 단계</b> 🔢 수학 ' + lvOf('m') + ' · 🔬 과학 ' + lvOf('s') + ' · 📖 국어 ' + lvOf('k') + ' <small>(학습 관리에서 바꿉니다)</small>'));
-  rep.append(el('p', '', '<b>박물관</b> 마일리지 ' + S.mile + ' · 도감 ' + S.dex.length + ' / ' + SPEC.length + ' · 키우는 중 ' + S.pets.length + '마리 · 전시 ' + S.hall.length + '마리 · 출석 ' + S.stamps.length + '일'));
+  rep.append(el('p', '', '<b>박물관</b> 용돈 ' + won(S.mile) + ' · 도감 ' + S.dex.length + ' / ' + SPEC.length + ' · 키우는 중 ' + S.pets.length + '마리 · 전시 ' + S.hall.length + '마리 · 출석 ' + S.stamps.length + '일'));
   const tags = Object.keys(TAGN).filter(t => S.stats[t]);
   if (!tags.length) rep.append(el('p', 'sub', '아직 푼 문제가 없어요. 학습을 하면 종류별로 "한 번에 맞힌 비율"이 여기에 쌓여요.'));
   else {
