@@ -550,10 +550,10 @@ textarea{width:100%;font-size:13px}
 .mrow2{display:flex;align-items:center;gap:10px;background:#fff;border-radius:20px;padding:8px 10px}
 .mpick{flex:none;width:118px;display:flex;flex-direction:column;align-items:center;gap:2px;border:3px solid #eadfca;border-radius:16px;padding:6px 4px;box-shadow:0 4px 0 #eadfca;background:#fff}
 .mpick.pick{border-color:var(--c)}.mpick.good{background:#d3f9d8;border-color:#37b24d;box-shadow:0 4px 0 #37b24d}
-.mbar{flex:1;min-width:0;position:relative;height:44px;background:repeating-linear-gradient(90deg,#f4efe3 0 9px,#e2d5ba 9px 10px);border-radius:10px;overflow:hidden}
-.mbar i{display:block;height:100%;width:0;background:var(--c);border-radius:10px;transition:width 1.2s ease-out}
-.mbar em{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:800;font-size:17px;opacity:0;transition:opacity .4s 1s;background:rgba(255,255,255,.85);border-radius:8px;padding:1px 6px}
-.meas.run .mbar em{opacity:1}
+.measbar{flex:1;min-width:0;position:relative;height:44px;background:repeating-linear-gradient(90deg,#f4efe3 0 9px,#e2d5ba 9px 10px);border-radius:10px;overflow:hidden}
+.measbar i{display:block;height:100%;width:0;background:var(--c);border-radius:10px;transition:width 1.2s ease-out}
+.measbar em{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:800;font-size:17px;opacity:0;transition:opacity .4s 1s;background:rgba(255,255,255,.85);border-radius:8px;padding:1px 6px}
+.meas.run .measbar em{opacity:1}
 /* 관찰 일기 · 문제 내기 */
 .dpad{background:#fff;border-radius:18px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
 .dlab{display:flex;align-items:center;font-size:16px;font-weight:800;color:#6b5d4a}.dlab .wclr{display:block}
@@ -948,6 +948,9 @@ textarea{width:100%;font-size:13px}
 .hab2 .hdec.hang .pimg{-webkit-mask-image:none;mask-image:none}
 .hab2 .hdec.hang.sway{animation:sway2 6.5s ease-in-out infinite alternate}
 .dtool .dhelp{flex-basis:100%;font-size:13px;color:#7a6a55}
+/* 소품은 사육장 화면에서도 끌 수 있다 */
+.hab2 .hdec{pointer-events:auto;touch-action:none;cursor:grab}
+.hab2 .hdec .dsh,.hab2 .hdec .dbury{pointer-events:none}
 
 /* ===== 아빠 화면: 마스터 기능 ===== */
 .mtag{font-size:13px;font-weight:800;color:#fff;background:#e8590c;border-radius:999px;padding:2px 10px;vertical-align:middle;margin-left:4px}
@@ -3341,7 +3344,7 @@ Steps.measure = (st, host, ctx) => {
   promptHead(host, st);
   const wrap = el('div', 'meas'), xs = [st.a, st.b], max = Math.max(st.a.mm, st.b.mm), want = st.ask === 'short' ? (st.a.mm < st.b.mm ? 0 : 1) : (st.a.mm > st.b.mm ? 0 : 1); let picked = false, t = 0;
   const rows = xs.map((x, i) => {
-    const r = el('div', 'mrow2'), b = el('button', 'mpick', '<span class="ridp">' + vis(x.v) + '</span><small>' + x.n + '</small>'), bar = el('div', 'mbar', '<i></i><em>' + x.mm + 'mm</em>');
+    const r = el('div', 'mrow2'), b = el('button', 'mpick', '<span class="ridp">' + vis(x.v) + '</span><small>' + x.n + '</small>'), bar = el('div', 'measbar', '<i></i><em>' + x.mm + 'mm</em>');
     b.onclick = () => {
       if (picked) return; picked = true; b.classList.add('pick'); SFX.tap(); wrap.classList.add('run');
       rows.forEach((y, k) => { y.bar.firstChild.style.width = Math.max(6, xs[k].mm / max * 100) + '%'; });
@@ -6745,6 +6748,24 @@ function sceneRun(box, onTap) {
       }
     });
   });
+  /* 소품도 사육장에서 바로 끌어 놓을 수 있다. 끌지 않고 누르기만 하면 그 뒤에 있는 친구를 누른 것으로 친다. */
+  box._decs.forEach(e => {
+    let sx = 0, sy = 0, moved = false;
+    dragBind(e, {
+      start(x, y) { moved = false; sx = x; sy = y; },
+      move(x, y) {
+        if (!moved && Math.hypot(x - sx, y - sy) < 9) return; moved = true;
+        const R = box.getBoundingClientRect(), d = e._d; d.x = Math.round(clamp((x - R.left) / R.width * 100, 4, 96));
+        d.y = Math.round(clamp(((R.bottom - y) / R.height * 100 - 4 - G[0]) / (G[1] - G[0]) * 100, 0, 100)); decStyle(e, d, h); e.classList.add('dragging');
+      },
+      end(x, y) {
+        e.classList.remove('dragging'); if (moved) { save(); return; }
+        const under = (document.elementsFromPoint(x, y) || []).map(n => n.closest && n.closest('.pet')).filter(Boolean)[0], a = under && actors.filter(q => q.el === under)[0];
+        if (a) { onTap && onTap(a); return; }
+        box.dispatchEvent(new MouseEvent('click', { clientX: x, clientY: y }));
+      }
+    });
+  });
   /* 고른 친구는 빈 곳을 누르면 그리로 간다 (끌기가 어려운 아이도 옮길 수 있게) */
   const walk = (pid, cx, cy) => {
     const a = actors.filter(x => x.p.id === pid)[0]; if (!a) return false; const R = box.getBoundingClientRect(), r = zoneY(a.zone, G);
@@ -6782,7 +6803,7 @@ function Zoo(opt) {
   function drawBar() {
     bar.innerHTML = ''; scene.querySelectorAll('.pet.sel').forEach(x => x.classList.remove('sel'));
     const p = S.pets.filter(x => x.id === ZSEL && x.hab === hi)[0];
-    if (!p) { ZSEL = null; bar.append(el('div', 'mhint', mine.length ? '친구를 누르면 돌봐 줄 수 있어요. 누른 채 끌거나, 친구를 누른 뒤 가고 싶은 곳을 누르면 자리를 옮겨요.' : (S.pets.some(x => spOf(x.sp).w === w) ? '이 ' + W.home + '은 비어 있어요. 상점에서 알을 데려와요.' : W.intro))); return; }
+    if (!p) { ZSEL = null; bar.append(el('div', 'mhint', mine.length ? '친구를 누르면 돌봐 줄 수 있어요. 친구도 소품도 누른 채 끌면 자리를 옮길 수 있어요.' : (S.pets.some(x => spOf(x.sp).w === w) ? '이 ' + W.home + '은 비어 있어요. 상점에서 알을 데려와요.' : W.intro))); return; }
     const i = petInfo(p), sp = i.sp, e = elOf(p); if (e) e.classList.add('sel');
     const head = el('div', 'chead', '<span class="cpic' + (w === 'sea' ? ' aq' : '') + '">' + petPic(p) + '</span><span class="cinfo"><b>' + (p.nm || sp.n) + '</b><small>' + i.stage + ' · ' + mmLabel(sp) + ' ' + fmtMM(i.mm) + '</small><small class="hearts">' + '❤️'.repeat(i.love) + '<em>' + '🤍'.repeat(5 - i.love) + '</em></small></span>');
     const x = el('button', 'cx', '✕'); x.onclick = () => { ZSEL = null; drawBar(); }; head.append(x); bar.append(head);
@@ -6824,7 +6845,7 @@ function Zoo(opt) {
   });
   drawBar();
   scene.addEventListener('click', ev => {                                   // 친구를 고른 뒤 빈 곳을 누르면 그리로 간다
-    if (ZSEL == null || (ev.target.closest && ev.target.closest('.pet,.bub'))) return;
+    if (ZSEL == null || (ev.target.closest && ev.target.closest('.pet,.bub,.hdec'))) return;
     if (SCENE && SCENE.walk(ZSEL, ev.clientX, ev.clientY)) SFX.tap();
   });
   /* 들어오면 반기고, 자란 친구는 먼저 알린다. 그 뒤로는 가끔 말을 건다. */
