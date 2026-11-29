@@ -7112,6 +7112,7 @@ const josa = (w, a, b) => w + (jong(w) ? a : b);
 /* ---------- 백업 ---------- */
 function masterBackup(sec) {
   const re = () => Parent('bak');
+  Sync.section(sec, re);                                     // 기기 사이 이어 하기
   // 1) 파일
   const f = el('div', ''), note = el('p', 'sub', '마지막 파일 백업: <b>' + (S.bak || '아직 없음') + '</b>'), pick = el('input'); pick.type = 'file'; pick.accept = '.json,application/json,text/plain'; pick.style.display = 'none';
   pick.onchange = () => {
@@ -7398,6 +7399,119 @@ function masterMuseum(sec) {
   if (!(S.alog || []).length) lg.append(el('p', 'sub', '아직 없습니다.'));
   sec('관리 기록 (최근 40건)', lg);
 }
+
+/* ================= 기기 사이 이어 하기 (11/29) =================
+   기록을 온라인 저장소(Firebase Realtime Database)에 올려 두고, 다른 기기에서 "연결 코드"를 넣으면 같은 기록을 이어서 쓴다.
+   · 저장소 주소와 가족 코드는 이 기기 안에만 둔다(앱 파일에는 들어가지 않는다). 가족 코드를 아는 기기만 읽고 쓸 수 있다.
+   · 저장할 때마다 몇 초 뒤에 올리고, 앱을 열거나 다시 볼 때 내려받는다. 다른 기기에서 바뀐 기록은 홈 화면에 있을 때만 바꿔 넣는다(학습 중에는 건드리지 않는다).
+   · 두 기기에서 따로 바뀌었으면 더 나중에 바뀐 쪽을 쓴다. 밀려난 기록은 아빠 화면 백업 탭의 "되돌리기"에 남는다.
+   · 올리지 않는 것: 이어 하기 자리, 손글씨 검사함, 화면 크기 보정값(기기마다 다르다). */
+const Sync = (() => {
+  const MK = KK + '.sync'; let meta = null, timer = 0, busy = false, pending = null, muted = false;
+  const read = () => { try { meta = JSON.parse(localStorage.getItem(MK)) || null; } catch (e) { meta = null; } };
+  const keep = () => { try { if (meta) localStorage.setItem(MK, JSON.stringify(meta)); else localStorage.removeItem(MK); } catch (e) {} };
+  const clean = u => String(u || '').trim().replace(/\/+$/, '').replace(/\.json$/, '').replace(/\/+$/, '');
+  const okUrl = u => /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)?\.(firebaseio\.com|firebasedatabase\.app)$/.test(u);   // 구글 저장소 주소만 받는다
+  const okCode = c => /^[a-z0-9]{16,40}$/.test(c);
+  const rnd = n => { const a = new Uint8Array(n), abc = 'abcdefghijkmnpqrstuvwxyz23456789'; window.crypto.getRandomValues(a); return Array.from(a).map(x => abc[x % abc.length]).join(''); };
+  const path = sub => meta.url + '/kkoma/' + meta.code + (sub ? '/' + sub : '') + '.json';
+  const pack = () => { const o = JSON.parse(JSON.stringify(S)); delete o.ppm; return JSON.stringify(o); };
+  async function req(method, sub, body) {
+    const r = await fetch(path(sub), body == null ? { method, cache: 'no-store' } : { method, cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? '저장소가 받아 주지 않아요 (규칙을 확인해 주세요)' : '저장소 응답 ' + r.status); return r.json();
+  }
+  /* 맞추기: 저장소의 판 번호를 보고, 다른 기기가 바꿨으면 내려받고, 내 것이 바뀌었으면 올린다 */
+  async function sync(force) {
+    if (!meta || busy) return false; busy = true; let ok = true;
+    try {
+      const remoteRev = (await req('GET', 'rev')) || 0;
+      if (remoteRev !== (meta.rev || 0)) {
+        const rec = await req('GET');
+        if (rec && rec.s && (!meta.dirty || (rec.t || 0) >= (meta.lt || 0))) pending = rec;   // 저장소 것이 새것
+        else meta.rev = remoteRev;                                                            // 내 것이 새것: 아래에서 올린다
+      }
+      if (!pending && (meta.dirty || force || !remoteRev)) {
+        const rev = (meta.rev || 0) + 1, lt0 = meta.lt;
+        await req('PUT', '', { rev, t: Date.now(), dev: meta.dev, s: pack() });
+        meta.rev = rev; meta.dirty = meta.lt !== lt0;
+      }
+      meta.at = Date.now(); meta.err = '';
+    } catch (e) { meta.err = e.message || '연결하지 못했어요'; ok = false; }
+    keep(); busy = false; if (pending) tryAdopt(); return ok;
+  }
+  /* 저장소의 기록으로 바꿔 넣는다 */
+  function adopt() {
+    const rec = pending; pending = null; if (!rec) return false; let o = null; try { o = JSON.parse(rec.s); } catch (e) {}
+    if (!o || typeof o !== 'object' || !o.done) return false;
+    const ppm = S.ppm; muted = true;
+    try { applyState(o); if (ppm) S.ppm = ppm; else delete S.ppm; if (typeof gMigrate === 'function') gMigrate(); save(); } finally { muted = false; }
+    meta.rev = rec.rev || 0; meta.dirty = false; meta.at = Date.now(); keep(); return true;
+  }
+  const atHome = () => app.classList.contains('home') && !document.querySelector('.psheet,.gate');
+  function tryAdopt(anywhere) {
+    if (!pending || !(anywhere || atHome())) return false;
+    if (!adopt()) return false;
+    if (!anywhere) { Home(); if (typeof toast === 'function') toast('☁️ 다른 기기에서 한 기록을 이어받았어요'); }
+    return true;
+  }
+  function touch() {                                         // 기록이 저장될 때마다 불린다
+    if (!meta || muted) return; meta.dirty = true; meta.lt = Date.now(); keep();
+    clearTimeout(timer); timer = setTimeout(() => sync(), 5000);
+  }
+  function start() {
+    read();
+    const w0 = Store.write; Store.write = d => { w0(d); touch(); };
+    document.addEventListener('visibilitychange', () => { if (!meta) return; clearTimeout(timer); sync(); });   // 가릴 때는 올리고, 다시 볼 때는 내려받는다
+    setInterval(() => { if (pending) tryAdopt(); }, 1500);
+    if (meta) sync();
+  }
+  /* 연결 코드: 저장소 주소와 가족 코드를 한 줄로 묶은 것. 다른 기기에 붙여 넣는다. */
+  const linkCode = () => 'KK1-' + btoa(meta.url.replace('https://', '') + '|' + meta.code).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+  function parseLink(t) {
+    const m = /KK1-([A-Za-z0-9_-]+)/.exec(String(t || '').replace(/\s+/g, '')); if (!m) return null; let s = '';
+    try { s = atob(m[1].replace(/-/g, '+').replace(/_/g, '/')); } catch (e) { return null; }
+    const p = s.split('|'), url = 'https://' + p[0], code = p[1] || ''; return okUrl(url) && okCode(code) ? { url, code } : null;
+  }
+  const ago = t => { if (!t) return '아직 없음'; const m = Math.round((Date.now() - t) / 60000); return m < 1 ? '방금' : m < 60 ? m + '분 전' : m < 1440 ? Math.round(m / 60) + '시간 전' : Math.round(m / 1440) + '일 전'; };
+  /* 아빠 화면 백업 탭의 구역 */
+  function section(sec, re) {
+    const box = el('div', '');
+    if (!meta) {
+      const url = el('input'); url.type = 'url'; url.placeholder = 'https://…-default-rtdb.….firebasedatabase.app'; url.className = 'num'; url.style.cssText = 'width:100%;text-align:left';
+      const link = el('textarea'); link.placeholder = 'KK1-… 로 시작하는 연결 코드'; link.rows = 3; link.style.cssText = 'width:100%;border:3px solid #eadfca;border-radius:12px;padding:8px;font-size:14px';
+      const msg = el('p', 'sub', '');
+      const make = async () => {
+        const u = clean(url.value); if (!okUrl(u)) { msg.textContent = '주소를 다시 확인해 주세요. Firebase 의 Realtime Database 주소(https://…firebasedatabase.app 또는 …firebaseio.com)여야 해요.'; return; }
+        meta = { url: u, code: rnd(22), rev: 0, dirty: true, lt: Date.now(), dev: rnd(4) }; msg.textContent = '저장소에 올리는 중…';
+        if (await sync(true)) { alog('기기 사이 이어 하기를 시작함'); muted = true; save(); muted = false; re(); } else { msg.textContent = '올리지 못했어요: ' + meta.err; meta = null; keep(); }
+      };
+      const join = async () => {
+        const p = parseLink(link.value); if (!p) { msg.textContent = '연결 코드를 읽지 못했어요. KK1- 로 시작하는 줄을 그대로 붙여 넣어 주세요.'; return; }
+        meta = { url: p.url, code: p.code, rev: 0, dirty: false, lt: 0, dev: rnd(4) }; msg.textContent = '저장소를 확인하는 중…';
+        let rec = null; try { rec = await req('GET'); } catch (e) { msg.textContent = '연결하지 못했어요: ' + e.message; meta = null; keep(); return; }
+        if (!rec || !rec.s) { meta = null; keep(); msg.textContent = '이 연결 코드로 저장된 기록이 없어요. 처음 연결한 기기에서 코드를 다시 복사해 주세요.'; return; }
+        let o = null; try { o = JSON.parse(rec.s); } catch (e) {}
+        const mine = Object.keys(S.done).length || S.pets.length || S.hall.length;
+        if (mine && !confirm('저장소의 기록으로 이 기기의 기록을 바꿀까요?\n\n저장소: ' + stateLine(o || {}) + '\n이 기기: ' + stateLine(S) + '\n\n이 기기의 기록은 "되돌리기"로 한 번 되살릴 수 있어요.')) { meta = null; keep(); msg.textContent = '연결하지 않았어요.'; return; }
+        pending = rec; keep(); if (tryAdopt(true)) { muted = true; alog('다른 기기의 기록을 이어받음'); save(); muted = false; re(); } else { meta = null; keep(); msg.textContent = '저장소의 기록을 읽지 못했어요.'; }
+      };
+      box.append(el('p', 'sub', '휴대폰, 노트북, PC 어디서나 같은 기록으로 이어서 하려면 온라인 저장소에 연결해요. 지금은 이 기기 안에만 저장되고 있어요.'),
+        el('p', '', '<b>처음 연결하는 기기</b> — 만들어 둔 저장소 주소를 넣어요.'), mLine(url), mLine(mBtn('이 기기의 기록으로 시작하기', make, 'pri')),
+        el('p', '', '<b>두 번째부터</b> — 처음 연결한 기기에서 복사한 연결 코드를 붙여 넣어요.'), link, mLine(mBtn('연결 코드로 이어받기', join, 'pri')), msg);
+    } else {
+      const code = linkCode(), show = el('textarea'); show.readOnly = true; show.rows = 3; show.value = code; show.style.cssText = 'width:100%;border:3px solid #eadfca;border-radius:12px;padding:8px;font-size:13px;display:none';
+      const st = el('p', 'mnow', '☁️ 연결됨 · 마지막으로 맞춘 때 <b>' + ago(meta.at) + '</b>' + (meta.dirty ? ' · 올릴 것이 있어요' : '') + (meta.err ? '<br><span style="color:#c92a2a">' + meta.err + '</span>' : ''));
+      box.append(st, mLine(mBtn('지금 맞추기', async () => { st.innerHTML = '맞추는 중…'; await sync(true); if (pending) tryAdopt(true); re(); }, 'pri'),
+        mBtn('연결 코드 보기', () => { show.style.display = show.style.display === 'none' ? 'block' : 'none'; show.select(); }),
+        mBtn('연결 코드 복사', () => { const done = () => alert('연결 코드를 복사했어요. 다른 기기의 아빠 화면 백업 탭에서 붙여 넣어 주세요.'); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, () => { show.style.display = 'block'; show.select(); }); else { show.style.display = 'block'; show.select(); } })), show,
+        mLine(mBtn('연결 끊기', () => { if (!confirm('이 기기의 연결을 끊을까요?\n이 기기의 기록은 그대로 남고, 저장소의 기록도 지워지지 않아요.')) return; clearTimeout(timer); meta = null; pending = null; keep(); re(); })),
+        el('p', 'sub', '기록이 저장될 때마다 몇 초 뒤에 저장소에 올리고, 앱을 열 때 내려받아요. 연결 코드를 아는 기기는 기록을 읽고 바꿀 수 있으니 가족끼리만 나눠 주세요. 두 기기에서 동시에 하면 나중에 한 쪽이 남아요.'));
+    }
+    sec('기기 사이 이어 하기', box);
+  }
+  return { start, section, sync, get on() { return !!meta; }, get meta() { return meta; }, _parse: parseLink };
+})();
+Sync.start();
 
 /* ================= 화면 ================= */
 const app = document.getElementById('app');
