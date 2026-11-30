@@ -1327,6 +1327,10 @@ input.num,input[type=number],input[type=date]{font:inherit;font-size:18px;paddin
 .pvs i{font-style:normal;font-weight:700;display:block}.pvs em{font-style:normal;color:#8a7a66;font-weight:600}
 .pvs small{color:#6b5d4a;font-size:12.5px;line-height:1.5;display:block}
 .inkc.free{border-color:#a5d8ff;background:#f3faff}.inkc.free img{height:110px}
+/* 앱으로 설치: 브라우저마다의 길 안내 (11/30) */
+.inshow{margin:8px 0}
+.insol{margin:6px 0 8px;padding-left:22px;font-size:16px;line-height:1.6}
+.insol li{margin:3px 0}
 
 /* ===== 게임 화면 (세밀화 그림) ===== */
 .vimg{display:inline-block;width:1.4em;vertical-align:middle}
@@ -10990,8 +10994,13 @@ function Parent(tab) {
   if (APPI.alone) ins.append(el('p', 'sub', '✅ 지금 앱으로 열려 있어요. 한 번 받은 그림과 소리는 기기에 남아서 인터넷이 없어도 열립니다.'));
   else if (!APPI.on) ins.append(el('p', 'sub', '앱으로 설치하기는 인터넷 주소(https)로 열었을 때만 됩니다. 지금은 파일로 열려 있어요.'));
   else {
-    const ib = el('button', 'btn', '📲 홈 화면에 앱으로 설치'); ib.onclick = () => { if (!appInstall()) alert('이 브라우저에서는 단추로 설치할 수 없어요.\n\n브라우저 메뉴(⋮ 또는 ≡)를 열고\n"홈 화면에 추가" 또는 "앱 설치"를 눌러 주세요.'); };
-    ins.append(ib, el('p', 'sub', '설치하면 홈 화면에 아이콘이 생기고, 주소창 없이 꽉 찬 화면으로 열립니다. 한 번 받은 그림과 소리는 기기에 남아서 인터넷이 없어도 열려요. 기록은 지금 쓰는 브라우저와 같이 씁니다(다른 브라우저로 설치하면 기록이 따로이니 "기기 연결"로 맞추세요).'));
+    /* 설치 신호(beforeinstallprompt)를 보내 주는 브라우저에서는 단추로 바로 설치하고, 아니면 그 브라우저의 메뉴 길을 알려 준다 */
+    const B = appBrowser(), st = el('p', 'sub', ''), ib = el('button', 'btn', '📲 홈 화면에 앱으로 설치'), how = el('div', 'inshow', '');
+    const draw = () => { st.innerHTML = '지금 브라우저: <b>' + B.n + '</b> · ' + (APPI.ev ? '✅ 단추로 설치할 수 있어요.' : B.inapp ? '⚠️ 이 화면에서는 설치할 수 없어요. 아래대로 다른 브라우저로 열어 주세요.' : '단추가 안 되면 아래 순서대로 메뉴에서 설치해 주세요.'); };
+    const guide = () => { how.innerHTML = '<ol class="insol">' + B.steps.map(s => '<li>' + s + '</li>').join('') + '</ol>'; if (B.inapp && /Android/i.test(navigator.userAgent)) { const ob = el('a', 'btn ghost', '크롬으로 열기'); ob.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end'; how.append(ob); } };
+    ib.onclick = () => { if (!appInstall()) { guide(); how.scrollIntoView({ block: 'nearest' }); } };
+    APPI.cb = () => { if (st.isConnected) draw(); }; draw(); if (!APPI.ev) guide();
+    ins.append(st, ib, how, el('p', 'sub', '설치하면 홈 화면에 아이콘이 생기고, 주소창 없이 꽉 찬 화면으로 열립니다. 한 번 받은 그림과 소리는 기기에 남아서 인터넷이 없어도 열려요. 기록은 지금 쓰는 브라우저와 같이 씁니다(다른 브라우저로 설치하면 기록이 따로이니 "기기 연결"로 맞추세요).'));
   }
   sec('앱으로 설치', ins);
 
@@ -11023,7 +11032,7 @@ const APPI = { ev: null, on: false, alone: false };
 try { APPI.alone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; } catch (e) {}
 if (typeof SPLIT !== 'undefined' && SPLIT && location.protocol === 'https:' && 'serviceWorker' in navigator) {
   APPI.on = true;
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); APPI.ev = e; });
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); APPI.ev = e; if (APPI.cb) APPI.cb(); });
   window.addEventListener('appinstalled', () => { APPI.ev = null; APPI.alone = true; });
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(reg => {
@@ -11032,6 +11041,20 @@ if (typeof SPLIT !== 'undefined' && SPLIT && location.protocol === 'https:' && '
       try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
     }).catch(() => {});
   });
+}
+/* 어떤 브라우저로 열었는지와, 그 브라우저에서 홈 화면에 넣는 길 (메뉴 이름은 판마다 조금 다를 수 있다) */
+function appBrowser() {
+  const ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1), and = /Android/i.test(ua);
+  const other = ['오른쪽 위나 아래의 메뉴(⋮ 또는 ≡)를 엽니다.', '"다른 브라우저로 열기"를 눌러 크롬이나 삼성 인터넷으로 엽니다.', '거기서 아빠 화면 → 설정 → "앱으로 설치"를 다시 누릅니다.'];
+  if (/KAKAOTALK/i.test(ua)) return { n: '카카오톡 안의 브라우저', inapp: 1, steps: other };
+  if (/NAVER\(|NAVER\//i.test(ua)) return { n: '네이버 앱 안의 브라우저', inapp: 1, steps: other };
+  if (/Instagram|FBAN|FBAV|Line\//i.test(ua)) return { n: '다른 앱 안의 브라우저', inapp: 1, steps: other };
+  if (ios) return { n: /CriOS/i.test(ua) ? '아이폰 크롬' : '아이폰 · 아이패드 사파리', steps: ['화면 아래(또는 위)의 공유 단추(네모에서 화살표가 올라가는 모양)를 누릅니다.', '"홈 화면에 추가"를 누릅니다.', '오른쪽 위의 "추가"를 누릅니다.'] };
+  if (/SamsungBrowser/i.test(ua)) return { n: '삼성 인터넷', steps: ['주소창 오른쪽에 내려받기 모양(↓) 아이콘이 보이면 그것을 누릅니다.', '안 보이면 오른쪽 아래 메뉴(≡)를 열고 "현재 페이지 추가"(또는 "페이지 추가")를 누릅니다.', '"홈 화면"을 고르고 "추가"를 누릅니다.'] };
+  if (/Edg\//i.test(ua)) return { n: '엣지', steps: ['오른쪽 위 메뉴(⋯)를 엽니다.', '"앱" → "이 사이트를 앱으로 설치"를 누릅니다. (휴대폰에서는 "휴대폰에 추가")', '"설치"를 누릅니다.'] };
+  if (/Firefox/i.test(ua)) return { n: '파이어폭스', steps: and ? ['오른쪽 위 메뉴(⋮)를 엽니다.', '"홈 화면에 추가"를 누릅니다.'] : ['파이어폭스 PC 판은 앱 설치를 지원하지 않아요. 크롬이나 엣지로 열어 주세요.'] };
+  if (and) return { n: '크롬 (휴대폰)', steps: ['오른쪽 위 메뉴(⋮)를 엽니다.', '"홈 화면에 추가"(또는 "앱 설치")를 누릅니다.', '"설치"를 누릅니다.'] };
+  return { n: /Chrome\//i.test(ua) ? '크롬 (PC)' : '이 브라우저', steps: ['주소창 오른쪽 끝에 설치 아이콘(모니터에 화살표 ↓)이 보이면 그것을 누릅니다.', '안 보이면 오른쪽 위 메뉴(⋮) → "전송, 저장, 공유" → "페이지를 앱으로 설치"를 누릅니다.', '"설치"를 누릅니다.'] };
 }
 function appInstall() {
   if (!APPI.ev) return false;
