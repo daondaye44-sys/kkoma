@@ -6,7 +6,7 @@ const SHELL = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 
-const isAsset = u => /\/(img|audio)\/[^/]+$/.test(u.pathname) || /\/icon-\d+\.png$/.test(u.pathname) || /manifest\.webmanifest$/.test(u.pathname);
+const isAsset = u => /\/(img|audio|voice)\/[^/]+$/.test(u.pathname) || /\/icon-\d+\.png$/.test(u.pathname) || /manifest\.webmanifest$/.test(u.pathname);
 const timeout = (p, ms) => new Promise((ok, no) => { const t = setTimeout(() => no(new Error('timeout')), ms); p.then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); no(e); }); });
 
 async function page(req) {                                  // 첫 화면: 새것 먼저, 안 되면 둔 것
@@ -39,5 +39,5 @@ self.addEventListener('fetch', e => {
 self.addEventListener('message', e => {
   const d = e.data || {}; if (d.type !== 'keep' || !Array.isArray(d.urls)) return;
   const want = {}; d.urls.forEach(x => { want[new URL(x, location.href).href] = 1; });
-  e.waitUntil(caches.open(C).then(c => c.keys().then(ks => Promise.all(ks.map(k => { const u = new URL(k.url); return /\/(img|audio)\//.test(u.pathname) && !want[k.url] ? c.delete(k) : null; })))));
+  e.waitUntil(caches.open(C).then(c => c.keys().then(ks => Promise.all(ks.map(k => { const u = new URL(k.url); return /\/(img|audio|voice)\//.test(u.pathname) && !want[k.url] ? c.delete(k) : null; })))));
 });

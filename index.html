@@ -2730,6 +2730,7 @@ jump:"audio/jump.mp3?6443f9",
 lullaby:"audio/lullaby.mp3?0923e2",
 march:"audio/march.mp3?56287a",
 piano:"audio/piano.ogg?bfe47b"};
+const VOICE = {};
 'use strict';
 /* ================= 작은 도구 ================= */
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -2813,18 +2814,18 @@ const TTS = (() => {
     voice = voices.filter(v => v.name === want)[0] || voices[0] || null;
   }
   if (ss) { load(); try { ss.addEventListener('voiceschanged', load); } catch (e) { ss.onvoiceschanged = load; } }
-  const clean = t => String(t).replace(/<(u|em)\b[^>]*>.*?<\/\1>/g, ' ').replace(/<[^>]*>/g, ' ').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu, ' ').replace(/□/g, ' 빈칸 ').replace(/\s+/g, ' ').trim();
+  const clean = t => String(t).replace(/\u200b/g, '').replace(/<(u|em)\b[^>]*>.*?<\/\1>/g, ' ').replace(/<[^>]*>/g, ' ').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu, ' ').replace(/□/g, ' 빈칸 ').replace(/\s+/g, ' ').trim();
   const duck = on => { try { if (typeof BGM !== 'undefined' && BGM.duck) BGM.duck(on); } catch (e) {} };
-  function speak(t, rate, pitch, quiet) {
-    clearTimeout(timer); clearTimeout(dtimer);
+  function speak(t, rate, pitch, quiet, v, delay) {
+    clearTimeout(timer); clearTimeout(dtimer); stopClips();
     try { ss.cancel(); } catch (e) {}
     timer = setTimeout(() => {
       try {
-        const u = new SpeechSynthesisUtterance(t); u.lang = 'ko-KR'; if (voice) u.voice = voice; u.rate = rate; u.pitch = pitch;
+        const u = new SpeechSynthesisUtterance(t); u.lang = 'ko-KR'; if (v || voice) u.voice = v || voice; u.rate = rate; u.pitch = pitch;
         if (quiet) { duck(true); u.onend = u.onerror = () => duck(false); dtimer = setTimeout(() => duck(false), 2500 + t.length * 260); }   // 말하는 동안 배경 소리를 줄인다
         ss.speak(u);
       } catch (e) { duck(false); }
-    }, 80);
+    }, 80 + (delay || 0));
   }
   function say(text, force) {
     if (!ss || (!S.tts && !force) || !text) return;
@@ -2832,13 +2833,30 @@ const TTS = (() => {
     speak(t, 0.9, 1.1);
   }
   /* 사육장 친구의 말: "읽어 주기" 설정과 따로 켜고 끈다(S.pv). 몸집이 작을수록 높은 목소리. 돌려주는 값 = 말하는 데 걸릴 듯한 시간(ms) */
-  function pet(text, o) {
-    if (!ss || S.pv === false || !text) return 0;
-    const t = clean(text); if (!t) return 0; o = o || {};
-    speak(t, o.rate || 1, Math.max(0.5, Math.min(2, (o.pitch || 1.5) + [0.2, 0, -0.25][S.pvh == null ? 1 : S.pvh])), true);
-    return 1500 + t.length * 190;
+  /* 미리 만들어 둔 목소리 파일(voice 폴더, 올리기용에만 들어간다): 이름 = 역할_글자지문.mp3. 글이 여러 도막(이름 부르기 · 입버릇 · 본문)이면 차례로 튼다. */
+  const SEP = '​', CLIPS = typeof VOICE !== 'undefined' && Object.keys(VOICE).length > 0, MALE = /injoon|hyunsu|bongjin|gookmin|male|남성/i; let clipA = null, clipQ = [];
+  const hash = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); };
+  function stopClips() { clipQ = []; if (clipA) { try { clipA.onended = clipA.onerror = null; clipA.pause(); } catch (e) {} clipA = null; } }
+  function playClips(urls) {
+    stopClips(); clipQ = urls.slice(); duck(true);
+    const next = () => { const u = clipQ.shift(); if (!u) { clipA = null; duck(false); return; } try { clipA = new Audio(u); clipA.onended = next; clipA.onerror = next; const p = clipA.play(); if (p && p.catch) p.catch(() => { clipA = null; duck(false); }); } catch (e) { clipA = null; duck(false); } };
+    next();
   }
-  return { say, pet, stop() { clearTimeout(timer); clearTimeout(dtimer); duck(false); try { if (ss) ss.cancel(); } catch (e) {} }, get has() { return !!ss; }, get ko() { return !!voice; }, get n() { return nVoices; }, reload: load,
+  /* 사육장 친구의 말: "읽어 주기" 설정과 따로 켜고 끈다(S.pv). o = { pitch, rate, role 목소리 역할, vi 기기 목소리 차례, low 낮은 목소리, delay }. 돌려주는 값 = 말하는 데 걸릴 듯한 시간(ms) */
+  function pet(text, o) {
+    if (S.pv === false || !text) return 0; o = o || {};
+    const segs = String(text).split(SEP).map(clean).filter(Boolean); if (!segs.length) return 0; const t = segs.join(' ');
+    if (typeof VOICE !== 'undefined' && CLIPS) {              // 성우 목소리 파일이 있는 판: 본문 도막의 파일이 있으면 그것을 튼다(앞의 이름 · 입버릇 도막은 파일이 있는 것만)
+      const urls = o.role ? segs.map(s => VOICE[o.role + '_' + hash(s)]) : [];
+      if (urls.length && urls[urls.length - 1]) { const u = urls.filter(Boolean); clearTimeout(timer); clearTimeout(dtimer); try { if (ss) ss.cancel(); } catch (e) {} timer = setTimeout(() => playClips(u), o.delay || 0); return 1700 + t.length * 200; }
+      if (!S.pvx) return 0;                                    // 파일이 없는 말은 소리 없이 말풍선만 (기계 목소리가 섞이지 않게). 설정에서 기기 목소리로 읽게 할 수 있다
+    }
+    if (!ss) return 0;
+    const v = S.pvm !== false && voices.length > 1 && o.vi != null ? ((o.low && voices.filter(x => MALE.test(x.name))[0]) || voices[o.vi % voices.length]) : null;
+    speak(t, o.rate || 1, Math.max(0.3, Math.min(2, (o.pitch || 1.5) + [0.15, 0, -0.2][S.pvh == null ? 1 : S.pvh])), true, v, o.delay);
+    return 1500 + t.length * 190 / Math.max(0.6, o.rate || 1);
+  }
+  return { say, pet, hash, clean, get clips() { return CLIPS; }, stop() { clearTimeout(timer); clearTimeout(dtimer); stopClips(); duck(false); try { if (ss) ss.cancel(); } catch (e) {} }, get has() { return !!ss; }, get ko() { return !!voice; }, get n() { return nVoices; }, reload: load,
     get voices() { return voices.map(v => v.name); }, get voice() { return voice ? voice.name : ''; },
     pickVoice(name) { try { if (name) localStorage.setItem(VK, name); else localStorage.removeItem(VK); } catch (e) {} load(); } };
 })();
@@ -2889,6 +2907,20 @@ const SFX = (() => {
     tap() { tone(520, 0, 0.07, 'sine', 0.1); },
     pop() { tone(900, 0, 0.06, 'square', 0.06); tone(1200, 0.05, 0.08, 'sine', 0.1); },
     win() { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.13, 0.28)); },
+    /* 생물마다의 소리 신호: 말하기 바로 앞에 짧게 난다 (만든 소리이고, 진짜 울음소리는 아니다) */
+    sig(k) {
+      const rep = (n, gap, fn) => { for (let i = 0; i < n; i++) fn(i * gap); };
+      const M = {
+        swish: () => hiss(0, 0.12, 2600, 0.06), click2: () => { tone(190, 0, 0.05, 'square', 0.1); tone(165, 0.11, 0.05, 'square', 0.1); }, thump: () => glide(150, 60, 0, 0.2, 'triangle', 0.18),
+        hum: () => tone(120, 0, 0.2, 'sawtooth', 0.04), pip: () => { tone(1500, 0, 0.06, 'sine', 0.08); tone(1850, 0.08, 0.06, 'sine', 0.07); }, twinkle: () => { tone(1320, 0, 0.25, 'sine', 0.06); tone(1760, 0.12, 0.3, 'sine', 0.045); },
+        patter: () => rep(4, 0.05, t => tone(720, t, 0.03, 'square', 0.04)), flutter: () => { hiss(0, 0.08, 1800, 0.045); hiss(0.1, 0.08, 2300, 0.045); }, chirp: () => rep(6, 0.045, t => tone(4200, t, 0.03, 'sine', 0.05)),
+        cicada: () => rep(8, 0.05, t => tone(3000, t, 0.04, 'sawtooth', 0.022)), boing: () => glide(260, 640, 0, 0.14, 'sine', 0.1), blub: () => { glide(300, 560, 0, 0.1, 'sine', 0.09); glide(380, 700, 0.12, 0.09, 'sine', 0.07); },
+        tick3: () => rep(3, 0.07, t => tone(2200, t, 0.025, 'square', 0.04)), croak: () => { glide(180, 260, 0, 0.12, 'square', 0.05); glide(180, 290, 0.16, 0.14, 'square', 0.05); }, slow: () => glide(170, 120, 0, 0.42, 'sine', 0.1),
+        whoosh: () => hiss(0, 0.2, 1200, 0.07), soft: () => tone(880, 0, 0.22, 'sine', 0.05), dig: () => { hiss(0, 0.07, 500, 0.08); hiss(0.1, 0.07, 450, 0.08); }
+      };
+      if (M[k]) M[k]();
+    },
+
     get has() { return !!(window.AudioContext || window.webkitAudioContext); }
   };
 })();
@@ -3792,7 +3824,7 @@ function tkFresh(list) {                                    // 최근에 하지 
 function petLine(p, kind, ctx) {
   const i = petInfo(p), sp = i.sp, w = sp.w, a = stagesOf(sp), nx = a[p.si + 1], grp = TKG[tkGroup(sp)] || {}, hr = new Date().getHours(), still = i.egg || i.pupa;
   const fill = t => t.replace('{nm}', p.nm || sp.n).replace('{stageE}', josa(i.stage, '이야', '야')).replace('{stageG}', josa(i.stage, '이', '가')).replace('{stage}', i.stage).replace('{next}', nx ? josa(nx.n, '이', '가') : '').replace('{mm}', fmtMM(i.mm)).replace('{lab}', josa(mmLabel(sp), '은', '는')).replace('{days}', i.days);
-  const out = (t, o) => { let s = fill(t); const n = tkName(); if (n && kind !== 'grew' && Math.random() < 0.3 && s.indexOf(n) < 0) s = n + ', ' + s; return Object.assign({ t: s }, o || {}); };
+  const out = (t, o) => { let s = fill(t); const n = tkName(); if (n && kind !== 'grew' && Math.random() < 0.3 && s.indexOf(n) < 0) s = n + ', \u200b' + s; return Object.assign({ t: s }, o || {}); };
   if (kind === 'grew') {
     if (still) return { t: (ctx && ctx.how) + '!', ms: 4200 };
     const first = a[p.si - 1] && a[p.si - 1].ph === 'egg';
@@ -7801,7 +7833,7 @@ function Museum() {
   const up = rankUp(); r.append(rankPlate());
   if (up) { r.append(el('div', 'mevent', '🎉 박물관 등급이 올랐어요! <b>' + up.k.n + '</b> · ' + pic('coin', 'incoin') + ' +' + won(up.gift))); SFX.win(); }
   { const live = S.pets.filter(p => { const i = petInfo(p); return !i.egg && !i.pupa; }), t = live.length && tkCallLine('helloName');   // 박물관에 들어오면 키우는 친구가 이름을 부르며 반긴다
-    if (t) { const p = pick(live), sp = spOf(p.sp), g = el('div', 'mgreet', '<span class="mgpic">' + petPic(p) + '</span><span class="mgbub">' + t + '</span>'); r.append(g); setTimeout(() => { if (g.isConnected) TTS.pet(t, petVoice(p)); }, 500); } }
+    if (t) { const p = pick(live), sp = spOf(p.sp), g = el('div', 'mgreet', '<span class="mgpic">' + petPic(p) + '</span><span class="mgbub">' + t + '</span>'); r.append(g); setTimeout(() => { if (g.isConnected) { const V = petVoice(p); SFX.sig(V.sig); TTS.pet(t, Object.assign({ delay: 260 }, V)); } }, 500); } }
   if (ev.length) { const box = el('div', 'mevent'); ev.forEach(e => box.append(el('div', '', '🎉 <b>' + spOf(e.p.sp).n + '</b> — ' + e.how + '!'))); r.append(box); SFX.win(); }
   ['bug', 'sea'].forEach(w => {
     const mine = S.pets.filter(p => spOf(p.sp).w === w), hungry = mine.filter(p => { const i = petInfo(p); return i.eats && !i.fed; }).length;
@@ -8243,11 +8275,38 @@ function poseSync(a) {
 function posePreload(sp) { const P = POSE[sp]; if (!P || P._ok) return; P._ok = 1; Object.keys(P).forEach(k => Array.isArray(P[k]) && P[k].forEach(f => { if (f[0] && IMG[f[0]]) { const im = new Image(); im.src = IMG[f[0]]; } })); }
 
 /* 목소리: 몸집이 작을수록 높다. 같은 종이라도 개체마다 조금씩 다르다. 알과 번데기는 해설하는 목소리. */
+/* 무리마다의 목소리: p 높낮이(0.5 낮음 ~ 2 높음) · r 빠르기 · s 말하기 앞의 소리 신호 · c 입버릇 · v 목소리 역할
+   역할: 0 차분한 아이 · 1 씩씩하고 낮은 목소리 · 2 밝은 아이 · 3 장난꾸러기 · 4 느긋한 아이 · 5 아기
+   (성우 목소리 파일이 있으면 역할마다 다른 목소리로 나오고, 없으면 기기 목소리의 높낮이 · 빠르기를 바꿔 낸다) */
+const VOX = {
+  mantis: { p: 1.2, r: 0.9, s: 'swish', v: 0, c: ['흠, ', '쉿! '] }, stick: { p: 1.05, r: 0.76, s: 'swish', v: 4, c: ['가만가만… '] }, dragon: { p: 1.45, r: 1.2, s: 'whoosh', v: 0, c: ['쌩~ ', '휘익~ '] },
+  stag: { p: 0.72, r: 0.9, s: 'click2', v: 1, c: ['딱딱! ', '어흠! '] }, rhino: { p: 0.66, r: 0.86, s: 'thump', v: 1, c: ['으랏차! ', '영차! '] }, chafer: { p: 0.95, r: 1, s: 'hum', v: 1, c: ['붕붕~ '] },
+  digger: { p: 1, r: 1.05, s: 'dig', v: 3, c: ['영차영차! '] }, waterbug: { p: 0.8, r: 0.9, s: 'blub', v: 1, c: ['스윽… '] }, dbeetle: { p: 1.2, r: 1.12, s: 'blub', v: 3, c: ['첨벙! '] },
+  ladybug: { p: 1.9, r: 1.12, s: 'pip', v: 2, c: ['뽈뽈뽈~ ', '콩콩! '] }, firefly: { p: 1.7, r: 0.94, s: 'twinkle', v: 2, c: ['깜빡깜빡~ '] }, bfly: { p: 1.8, r: 1, s: 'flutter', v: 2, c: ['팔랑팔랑~ ', '사뿐~ '] },
+  moth: { p: 1.5, r: 0.94, s: 'flutter', v: 2, c: ['파르르~ '] }, bug: { p: 1.4, r: 1, s: 'pip', v: 2, c: ['반짝반짝~ '] }, strider: { p: 1.6, r: 1.15, s: 'tick3', v: 3, c: ['스르륵~ '] },
+  tiger: { p: 1.5, r: 1.3, s: 'patter', v: 3, c: ['다다다! '] }, hopper: { p: 1.55, r: 1.25, s: 'boing', v: 3, c: ['폴짝! ', '통통! '] }, katydid: { p: 1.45, r: 1.2, s: 'chirp', v: 3, c: ['찌르르~ '] }, cicada: { p: 1.3, r: 1.15, s: 'cicada', v: 3, c: ['맴맴! '] },
+  cater: { p: 1.75, r: 0.84, s: 'soft', v: 5, c: ['꼬물꼬물~ ', '냠냠~ '] }, grub: { p: 1.6, r: 0.82, s: 'soft', v: 5, c: ['꼬물꼬물~ '] }, naiad: { p: 1.6, r: 0.95, s: 'blub', v: 5, c: ['꼬르륵~ '] }, tadpole: { p: 1.95, r: 1.1, s: 'blub', v: 5, c: ['꼬물꼬물~ '] },
+  fish: { p: 1.7, r: 1.06, s: 'blub', v: 2, c: ['뻐끔뻐끔~ ', '살랑살랑~ '] }, school: { p: 1.8, r: 1.12, s: 'blub', v: 2, c: ['뻐끔뻐끔~ ', '졸졸~ '] }, clown: { p: 1.75, r: 1.1, s: 'blub', v: 3, c: ['살랑살랑~ '] }, betta: { p: 1.5, r: 0.95, s: 'blub', v: 0, c: ['하늘하늘~ '] },
+  loach: { p: 1.1, r: 0.92, s: 'blub', v: 4, c: ['꾸물꾸물~ '] }, catfish: { p: 0.85, r: 0.86, s: 'blub', v: 1, c: ['어슬렁~ '] }, axo: { p: 1.8, r: 0.9, s: 'soft', v: 5, c: ['방긋~ '] }, puffer: { p: 1.5, r: 0.95, s: 'blub', v: 3, c: ['뽀옹~ ', '통통~ '] },
+  seahorse: { p: 1.65, r: 0.88, s: 'soft', v: 5, c: ['둥실둥실~ '] }, flat: { p: 1, r: 0.84, s: 'whoosh', v: 4, c: ['스르르~ '] }, mudskip: { p: 1.5, r: 1.2, s: 'boing', v: 3, c: ['폴짝폴짝! '] }, shark: { p: 0.7, r: 0.9, s: 'whoosh', v: 1, c: ['스윽… '] }, lion: { p: 1.2, r: 0.9, s: 'whoosh', v: 0, c: ['하늘하늘~ '] },
+  shrimp: { p: 1.85, r: 1.2, s: 'tick3', v: 3, c: ['톡톡! '] }, cray: { p: 1.05, r: 1.08, s: 'tick3', v: 1, c: ['척척! '] }, crab: { p: 1.15, r: 1.12, s: 'tick3', v: 3, c: ['딱딱! ', '옆으로 옆으로~ '] }, hermit: { p: 1.4, r: 1, s: 'tick3', v: 0, c: ['쏙! ', '달그락~ '] },
+  octopus: { p: 1.15, r: 0.95, s: 'blub', v: 4, c: ['꾸물꾸물~ '] }, cuttle: { p: 1.3, r: 0.95, s: 'whoosh', v: 0, c: ['스르륵~ '] }, jelly: { p: 1.9, r: 0.76, s: 'soft', v: 5, c: ['둥실둥실~ '] }, star: { p: 1.25, r: 0.72, s: 'slow', v: 4, c: ['느릿느릿… '] }, snail: { p: 1.4, r: 0.7, s: 'slow', v: 4, c: ['꾸물꾸물… '] },
+  frog: { p: 1.35, r: 1.1, s: 'croak', v: 3, c: ['개굴! ', '폴짝! '] }, softturtle: { p: 0.7, r: 0.72, s: 'slow', v: 4, c: ['느릿느릿… ', '엉금엉금… '] }, pondturtle: { p: 0.75, r: 0.72, s: 'slow', v: 4, c: ['엉금엉금… ', '느릿느릿… '] }, seaturtle: { p: 0.65, r: 0.7, s: 'slow', v: 4, c: ['느릿느릿… '] }
+};
+const voxOf = p => { const i = petInfo(p); return VOX[bhvKey(i.sp, i)] || VOX.bug; };
+/* 말풍선을 읽는 목소리: 무리마다 다르고, 어릴수록 조금 높고, 같은 무리 안에서도 한 마리 한 마리가 조금씩 다르다 */
 function petVoice(p) {
-  const i = petInfo(p), mm = i.mm, n = String(p.id).split('').reduce((s, c) => s + c.charCodeAt(0), 0) % 5;
+  const i = petInfo(p), n = String(p.id).split('').reduce((s, c) => s + c.charCodeAt(0), 0) % 5;
   if (i.egg || i.pupa) return { pitch: 1.15, rate: 0.95 };
-  const slow = growKind(i.sp).key === 'turtle' || ['marsh', 'turban', 'starfish', 'urchin'].indexOf(i.sp.id) >= 0;
-  return { pitch: (mm < 15 ? 1.75 : mm < 40 ? 1.62 : mm < 100 ? 1.5 : mm < 300 ? 1.36 : 1.22) + (n - 2) * 0.04, rate: slow ? 0.86 : 1.02 };
+  const V = voxOf(p);
+  return { pitch: Math.min(2, V.p + (i.adult ? 0 : 0.14) + (n - 2) * 0.05), rate: V.r * (1 + (n - 2) * 0.02), vi: V.v, low: V.v === 1, sig: V.s, role: 'r' + V.v };
+}
+/* 입버릇을 가끔 붙인다. 이름 부르기 · 입버릇 · 본문은 보이지 않는 칸막이(​)로 나눠 둔다(목소리 파일을 도막마다 찾으려고). */
+function tkTone(p, t) {
+  if (!t || /^[<(🎁🌧]/.test(t)) return t; const i = petInfo(p); if (i.egg || i.pupa) return t;
+  const V = voxOf(p); if (!V.c || Math.random() > 0.4) return t;
+  const c = pick(V.c), core = c.replace(/[^가-힣]/g, '').slice(0, 2); if (core && t.indexOf(core) >= 0) return t;          // 이미 같은 소리말이 들어 있으면 붙이지 않는다
+  const k = t.indexOf('​'); return k >= 0 ? t.slice(0, k + 1) + c + '​' + t.slice(k + 1) : c + '​' + t;
 }
 
 /* 알에서 깨어나는 장면: 알이 흔들리다가 톡 깨지고 아기가 나온다 */
@@ -9716,7 +9775,8 @@ function Zoo(opt) {
   const elOf = p => scene.querySelector('[data-pid="' + p.id + '"]');
   const talk = (p, text, ms, onTap, free) => {              // free: 말하는 동안에도 하던 일을 계속한다
     const e = elOf(p); if (!e || !text) return; ZTALK = Date.now();
-    ms = Math.max(ms || 3600, TTS.pet(text, petVoice(p))); if (!free) SCENE.hold(p.id, ms + 400); return bubble(e, text, ms, onTap);
+    const V = petVoice(p); if (V.sig) { text = tkTone(p, text); SFX.sig(V.sig); }                       // 무리마다의 입버릇과 소리 신호
+    ms = Math.max(ms || 3600, TTS.pet(text, Object.assign({ delay: V.sig ? 260 : 0 }, V))); if (!free) SCENE.hold(p.id, ms + 400); return bubble(e, text, ms, onTap);
   };
   const sayLine = (p, l) => { if (!l) return; talk(p, l.t, l.ms, l.tap ? b => { if (l.tap === 'deco') { Decorate(); return; } if (l.fn) l.fn(); talk(p, l.a, 5200); } : null); };
   const speak = (p, kind, ctx) => sayLine(p, petLine(p, kind, ctx));
@@ -10052,7 +10112,7 @@ function xArea() {
         const c = s.c;
         if (c.t === 'food') { S.inv[c.id] = (S.inv[c.id] || 0) + 1; save(); SFX.ok(); xPop(b, c.id); X.found.push(c); say('🎁 ' + FOOD[c.id].n + josaX(FOOD[c.id].n) + ' 찾았어요! 박물관 가방에 넣어 두었어요.'); return; }
         const sp = spOf(c.id); xPop(b, sp.img || sp.id); X.found.push(c);
-        if (c.t === 'old') { SFX.pop(); const f = (sp.facts && sp.facts.length) ? pick(sp.facts) : ''; say('<b>' + sp.n + '</b>' + josaX2(sp.n) + ' 여기 있었어요! ' + (f ? '“' + f + '”' : '')); if (f) TTS.pet('안녕! 나는 ' + sp.n + (jong(sp.n) ? '이야. ' : '야. ') + f, { pitch: 1.5 }); return; }
+        if (c.t === 'old') { SFX.pop(); const f = (sp.facts && sp.facts.length) ? pick(sp.facts) : ''; say('<b>' + sp.n + '</b>' + josaX2(sp.n) + ' 여기 있었어요! ' + (f ? '“' + f + '”' : '')); if (f) { const V = VOX[bhvKey(sp, { adult: true })] || VOX.bug; SFX.sig(V.s); TTS.pet('안녕! 나는 ' + sp.n + (jong(sp.n) ? '이야.' : '야.') + '\u200b ' + f, { pitch: V.p, rate: V.r, vi: V.v, low: V.v === 1, role: 'r' + V.v, delay: 260 }); } return; }
         SFX.win(); setTimeout(() => xObserve(c.id, s.k), 900);
       }, 520);
     };
@@ -10109,7 +10169,7 @@ function xObserve(id, spotK) {
     if (XPROT[id]) card.append(el('p', 'xp-prot', '🛡️ ' + sp.n + josaX3(sp.n) + ' 나라에서 보호하는 친구예요 (' + XPROT[id] + '). 자연에서는 눈으로만 보고 그대로 두어요. 박물관에서는 허가받은 곳에서 태어난 친구만 데려와요.'));
     else card.append(el('p', 'sub', '이제 ' + WORLD[sp.w].n + ' 상점에서 데려올 수 있어요.'));
     const nb = el('button', 'btn', '좋아요!'); nb.onclick = () => { sh.remove(); const t = document.querySelector('.xp-tip'); if (t) t.innerHTML = '<b>' + sp.n + '</b>' + josaX(sp.n) + ' 도감에 올렸어요. 더 살펴봐도 좋아요.'; }; card.append(nb);
-    TTS.pet('안녕! 나는 ' + sp.n + (jong(sp.n) ? '이야.' : '야.') + ' 만나서 반가워!', { pitch: 1.5 });
+    { const V = VOX[bhvKey(sp, { adult: true })] || VOX.bug; SFX.sig(V.s); TTS.pet('안녕! 나는 ' + sp.n + (jong(sp.n) ? '이야.' : '야.') + '\u200b 만나서 반가워!', { pitch: V.p, rate: V.r, vi: V.v, low: V.v === 1, role: 'r' + V.v, delay: 260 }); }
   };
   draw();
 }
@@ -10701,6 +10761,11 @@ function Home() {
   const d = S.cur, r = screen('home');
   const top = el('header', 'top');
   top.append(el('div', '', '<h1>🧭 꼬마 탐험대</h1><p>' + (S.name ? S.name + ' ' : '') + '탐험대원, 안녕!</p>'), el('div', 'stars', '⭐ ' + S.stars));
+  /* 기록이 하나도 없는 새 브라우저: 다른 브라우저 · 기기에서 하던 기록이 있으면 이어받게 알려 준다 (기록은 브라우저마다 따로 저장된다) */
+  if (!Object.keys(S.done).length && !(S.pets || []).length && !(S.led || []).length && !S.xfer) {
+    const w = el('div', 'bakwarn xferw', '<span>📦 <b>다른 브라우저나 기기에서 하던 기록이 있나요?</b><br>기록은 브라우저마다 따로 저장돼요. 예전 기록을 여기로 옮겨 올 수 있어요.</span>'), b1 = el('button', 'btn sm', '기록 이어받기'), b2 = el('button', 'btn ghost sm', '처음이에요');
+    b1.onclick = () => Parent('bak'); b2.onclick = () => { S.xfer = 1; save(); w.remove(); }; w.append(b1, b2); setTimeout(() => { if (r.isConnected && app.classList.contains('home')) r.insertBefore(w, r.children[1] || null); }, 0);
+  }
   const dc = el('section', 'daycard');
   dc.innerHTML = '<div class="wk">' + MONTHS[monthOf(weekOf(d))].e + ' ' + monthOf(weekOf(d)) + '달 ' + MONTHS[monthOf(weekOf(d))].t + ' · ' + weekOf(d) + '주 ' + WEEKS[weekOf(d)].t + '</div><div class="dn">' + d + '일째' + (dayKind(d) ? ' <small>' + dayKind(d) + '</small>' : '') + '</div>';
   const subs = el('div', 'subs');
@@ -10956,8 +11021,10 @@ function Parent(tab) {
   TTS.reload();
   { const vs = TTS.voices, box = el('span', 'pinrow');
     const vsel = sel((vs.length ? vs : ['']).map(n => [n, n ? n.replace(/Microsoft |Google |\(.*?\)| - Korean.*$/g, '').trim() || n : '기기 기본 목소리']), TTS.voice, v => TTS.pickVoice(v));
-    const hear = el('button', 'btn ghost sm', '🔊 들어 보기'); hear.onclick = e => { e.preventDefault(); TTS.pet('안녕! 나는 사마귀야. 오늘도 와 줘서 고마워!', { pitch: 1.5, rate: 1 }); };
+    const hear = el('button', 'btn ghost sm', '🔊 들어 보기'); hear.onclick = e => { e.preventDefault(); SFX.sig('click2'); TTS.pet('딱딱! 나는 사슴벌레야.', { pitch: 0.72, rate: 0.9, delay: 260 }); setTimeout(() => { SFX.sig('pip'); TTS.pet('뽈뽈뽈~ 나는 무당벌레야. 오늘도 와 줘서 고마워!', { pitch: 1.9, rate: 1.12, delay: 260 }); }, 3200); };
     box.append(vsel, hear); row('친구 목소리 (이 기기)', box); }
+  if (TTS.clips) row('성우 목소리가 없는 말은 기기 목소리로 읽기', chk(!!S.pvx, v => { S.pvx = v; save(); }));
+  row('친구마다 다른 목소리 쓰기 (기기에 한국어 목소리가 여러 개일 때)', chk(S.pvm !== false, v => { S.pvm = v; save(); }));
   row('친구 목소리 높이', sel([[0, '높게 (아기처럼)'], [1, '보통'], [2, '낮게']], S.pvh == null ? 1 : S.pvh, v => { S.pvh = Number(v); save(); }));
 
   row('배경 소리 (홈 · 박물관 · 게임 음악과 자연 소리)', chk(S.bgm !== false, v => { S.bgm = v; save(); if (!v) BGM.stop(); }));
@@ -11000,7 +11067,7 @@ function Parent(tab) {
     const guide = () => { how.innerHTML = '<ol class="insol">' + B.steps.map(s => '<li>' + s + '</li>').join('') + '</ol>'; if (B.inapp && /Android/i.test(navigator.userAgent)) { const ob = el('a', 'btn ghost', '크롬으로 열기'); ob.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end'; how.append(ob); } };
     ib.onclick = () => { if (!appInstall()) { guide(); how.scrollIntoView({ block: 'nearest' }); } };
     APPI.cb = () => { if (st.isConnected) draw(); }; draw(); if (!APPI.ev) guide();
-    ins.append(st, ib, how, el('p', 'sub', '설치하면 홈 화면에 아이콘이 생기고, 주소창 없이 꽉 찬 화면으로 열립니다. 한 번 받은 그림과 소리는 기기에 남아서 인터넷이 없어도 열려요. 기록은 지금 쓰는 브라우저와 같이 씁니다(다른 브라우저로 설치하면 기록이 따로이니 "기기 연결"로 맞추세요).'));
+    ins.append(st, ib, how, el('p', 'sub', '설치하면 홈 화면에 아이콘이 생기고, 주소창 없이 꽉 찬 화면으로 열립니다. 한 번 받은 그림과 소리는 기기에 남아서 인터넷이 없어도 열려요. <b>기록은 브라우저마다 따로 저장됩니다.</b> 지금까지 쓰던 브라우저가 아닌 다른 브라우저로 설치하면 처음부터인 것처럼 보이는데, 지워진 것이 아니에요. 예전 브라우저의 아빠 화면 → 백업에서 "연결 코드 복사"(또는 "파일로 백업")를 한 뒤, 새 앱의 아빠 화면 → 백업에서 이어받으면 됩니다.'));
   }
   sec('앱으로 설치', ins);
 
@@ -11036,7 +11103,7 @@ if (typeof SPLIT !== 'undefined' && SPLIT && location.protocol === 'https:' && '
   window.addEventListener('appinstalled', () => { APPI.ev = null; APPI.alone = true; });
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(reg => {
-      const urls = Object.keys(IMG).map(k => IMG[k]).concat(Object.keys(AUD).map(k => AUD[k]));
+      const urls = Object.keys(IMG).map(k => IMG[k]).concat(Object.keys(AUD).map(k => AUD[k]), Object.keys(VOICE).map(k => VOICE[k]));
       setTimeout(() => { try { reg.active && reg.active.postMessage({ type: 'keep', urls }); } catch (e) {} }, 20000);
       try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
     }).catch(() => {});
