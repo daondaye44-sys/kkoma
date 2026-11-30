@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#fff8e8">
 <meta name="mobile-web-app-capable" content="yes">
 <title>꼬마 탐험대</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%2337b24d'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle'%3E%F0%9F%90%9E%3C/text%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1005,6 +1008,14 @@ textarea{width:100%;font-size:13px}
 .wrow{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:2px 0 2px 8px}
 .wrow span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wrow b{flex:none}
 
+/* 박물관 첫 화면: 키우는 친구가 이름을 부르며 반긴다 (11/30) */
+.mgreet{display:flex;align-items:center;gap:10px;animation:pop .4s}
+.mgreet .mgpic{flex:none;width:74px;height:60px;display:flex;align-items:center;justify-content:center;animation:mgbob 2.4s ease-in-out infinite}
+.mgreet .mgpic img,.mgreet .mgpic .pimg{max-width:100%;max-height:100%;object-fit:contain}
+.mgreet .mgbub{position:relative;background:#fff;border:3px solid #ffd43b;border-radius:18px;padding:9px 14px;font-size:18px;font-weight:700;line-height:1.4;color:#5c3d00;box-shadow:0 3px 0 rgba(0,0,0,.06)}
+.mgreet .mgbub:before{content:'';position:absolute;left:-11px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:#ffd43b;border-left:0}
+@keyframes mgbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
 /* ================= 생물의 행동 (11/29) =================
    자리 옮기기는 코드가 하고(left · bottom), 여기서는 몸짓을 정한다.
    .pm = 보는 방향과 몸 기울기(코드가 정함) · .pf = 걸음과 버릇 · .pimg = 그림(꼬리 · 날개 · 빛) */
@@ -1156,6 +1167,109 @@ textarea{width:100%;font-size:13px}
 .hab2 .pet.act.posed.pstill .pf{animation:none}
 .hab2 .pet.act.posed.pstill .pimg{animation:none}
 .hab2 .pet.act.a-eatm .pf{animation:a-strike .5s ease-out 1,a-nod .42s ease-in-out .5s 5}
+
+/* ---- 11/30: 사마귀의 새 버릇 (자세 그림이 없는 단계에서는 몸짓으로 대신한다), 살아 있는 먹이, 허물 벗기 ---- */
+.hab2 .pet.act.a-antenna .pf,.hab2 .pet.act.a-foot .pf{animation:a-nod .65s ease-in-out infinite}
+.hab2 .pet.act.a-ambush .pf{animation:a-ambush .5s ease-out forwards;transform-origin:50% 100%}
+@keyframes a-ambush{to{transform:scaleY(.86) translateY(2%)}}
+.hab2 .pet.act.a-lookup .pf{animation:a-lookup .5s ease-out forwards;transform-origin:70% 100%}
+@keyframes a-lookup{to{transform:rotate(9deg)}}
+.hab2 .pet.act.a-jump:not(.pstill) .pf{animation:a-jumparc .75s ease-out 1}
+@keyframes a-jumparc{0%,100%{transform:translateY(0)}45%{transform:translateY(-60%)}}
+.hab2 .pet.molting .pf{animation:a-molt .5s ease-in-out infinite alternate}
+@keyframes a-molt{from{transform:rotate(-5deg) scaleY(1)}to{transform:rotate(5deg) scaleY(1.06)}}
+.hab2 .hprey{position:absolute;width:calc(15px * var(--k,1));transform:translateX(-50%);z-index:42;pointer-events:none;transition:left .6s ease-in-out,bottom .6s ease-in-out;animation:hpreyhop .5s ease-in-out infinite alternate}
+.hab2 .hprey .pimg{width:100%;display:block}
+.hab2 .hprey.fly{animation:hpreybuzz .28s linear infinite alternate}
+.hab2 .hprey.caught{transition:transform .2s,opacity .2s;transform:translateX(-50%) scale(.3);opacity:0}
+@keyframes hpreyhop{from{margin-bottom:0}to{margin-bottom:calc(4px * var(--k,1))}}
+@keyframes hpreybuzz{from{margin-left:calc(-5px * var(--k,1));margin-bottom:0}to{margin-left:calc(5px * var(--k,1));margin-bottom:calc(6px * var(--k,1))}}
+.hab2 .pet.act.a-pound .pf{animation:a-pound .46s ease-in-out 5;transform-origin:72% 100%}
+@keyframes a-pound{0%,100%{transform:rotate(0)}50%{transform:rotate(-13deg)}}
+.hab2 .pet.act.a-rest .pf{animation:a-ambush .6s ease-out forwards;transform-origin:50% 100%}
+.hab2 .pet.act.a-playdead .pf{animation:a-playdead .35s ease-out forwards}
+@keyframes a-playdead{to{transform:rotate(180deg) translateY(-30%)}}
+
+/* 박물관: 날씨 (11/30) — 구름 · 햇살 · 비 · 눈 · 물웅덩이 · 물방울 · 무지개. 모두 눌러지지 않는 겹이다. */
+.wth{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit}
+.wth-back{z-index:1}
+.wth-front{z-index:45}
+.wth i,.wth span,.wth canvas{position:absolute;display:block}
+.wth-sun{inset:0;background:linear-gradient(118deg,rgba(255,250,205,.38) 0,rgba(255,250,205,.16) 22%,rgba(255,250,205,0) 46%);transition:opacity 3s linear;mix-blend-mode:screen}
+.wth-clouds{position:absolute;inset:0;filter:brightness(calc(1 - .3 * var(--g,0))) saturate(calc(1 - .5 * var(--g,0)))}
+.wth-c{left:-46%;width:44%;height:19%;transform:scale(var(--s,1));animation:wthdrift 80s linear infinite;filter:blur(1px) drop-shadow(0 4px 3px rgba(50,70,105,.4));opacity:0;transition:opacity 5s linear;
+  background:radial-gradient(ellipse 9% 38% at 22% 60%,#fff 0,rgba(255,255,255,.97) 70%,rgba(255,255,255,0) 100%),radial-gradient(ellipse 11% 46% at 36% 48%,#fff 0,rgba(255,255,255,.97) 70%,rgba(255,255,255,0) 100%),radial-gradient(ellipse 12% 50% at 52% 44%,#fff 0,rgba(255,255,255,.97) 70%,rgba(255,255,255,0) 100%),radial-gradient(ellipse 10% 42% at 67% 52%,#fff 0,rgba(255,255,255,.97) 70%,rgba(255,255,255,0) 100%),radial-gradient(ellipse 8% 32% at 80% 62%,#fff 0,rgba(255,255,255,.97) 70%,rgba(255,255,255,0) 100%),radial-gradient(ellipse 36% 20% at 51% 74%,rgba(214,224,238,.98) 0,rgba(214,224,238,.94) 70%,rgba(214,224,238,0) 100%)}
+.wth-c.c1{height:13%;width:36%}.wth-c.c2{height:20%;width:52%}
+@keyframes wthdrift{from{left:-56%}to{left:108%}}
+.wth-windy .wth-c{animation-duration:34s!important}
+.wth-bow{left:8%;right:8%;top:5%;height:60%;border-radius:50% 50% 0 0/100% 100% 0 0;transition:opacity 5s linear;opacity:0;
+  background:radial-gradient(ellipse 50% 100% at 50% 100%,rgba(255,255,255,0) 0 70%,rgba(140,90,220,.5) 72%,rgba(70,130,240,.5) 75%,rgba(70,200,120,.5) 78.5%,rgba(250,225,70,.52) 82%,rgba(250,150,50,.52) 85.5%,rgba(240,70,70,.5) 89%,rgba(255,255,255,0) 91.5%)}
+.wth-pud{width:22%;height:5%;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(225,240,255,.75),rgba(150,190,225,.55) 60%,rgba(120,160,200,.2) 100%);box-shadow:inset 0 2px 3px rgba(255,255,255,.6);transform:translateX(-50%) scale(0);transition:transform 6s ease,opacity 6s ease;opacity:0}
+.wth-cv{inset:0;width:100%;height:100%}
+.wth-dim{inset:0;background:linear-gradient(rgba(34,46,78,.95),rgba(26,36,60,.9));opacity:0;transition:opacity 1.2s linear}
+.wth-tint{inset:0;opacity:0;transition:opacity 4s linear}
+.wth-tint.dawn{background:linear-gradient(rgba(255,196,170,.34),rgba(255,236,200,.1))}
+.wth-tint.dusk{background:linear-gradient(rgba(255,150,70,.36),rgba(255,120,90,.12))}
+.wth-badge{right:8px;top:8px;background:rgba(255,255,255,.86);border:2px solid rgba(60,50,30,.35);border-radius:999px;padding:3px 10px;font-size:calc(11px + 2px * var(--k,1));font-weight:700;color:#3b2f20;line-height:1.3;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.wth-dew{position:absolute;width:7%;min-width:5px;max-width:10px;aspect-ratio:1/1.25;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.95) 0 18%,rgba(190,225,255,.75) 45%,rgba(120,180,235,.55) 100%);box-shadow:0 1px 1px rgba(0,40,80,.25);pointer-events:none;animation:wthdew 3.4s ease-in-out infinite alternate}
+@keyframes wthdew{from{transform:scale(.9)}to{transform:scale(1.08) translateY(1px)}}
+.wth-surf{position:absolute;left:0;right:0;top:0;height:9%}
+.wth-rip{bottom:0;width:9%;aspect-ratio:3/1;border:2px solid rgba(255,255,255,.75);border-radius:50%;transform:translateX(-50%) scale(.2);animation:wthrip 1.6s ease-out forwards}
+@keyframes wthrip{to{transform:translateX(-50%) scale(1.5);opacity:0}}
+/* 바람이 불면 풀과 덩굴이 더 크게, 빨리 흔들린다 */
+.hab2.wth-windy .hdec.sway{animation-duration:1.5s}
+.hab2.wth-windy .hdec.hang.sway{animation-duration:2s}
+/* 비를 피해 흙 속으로 파고든 친구: 아래쪽 반이 흙에 묻힌다 */
+.hab2 .pet.dug .pm{clip-path:inset(0 0 46% 0);transform-origin:50% 100%}
+.hab2 .pet.dug{margin-bottom:calc(var(--w) * -.16)}
+.hab2 .pet.huddle .pf{transform:scale(.9) translateY(4%);transition:transform .5s}
+.hab2 .pet.act.a-shake .pf{animation:wthshake .22s linear 6}
+@keyframes wthshake{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.hab2 .pet.act.a-drink .pf{animation:wthdrink 1.1s ease-in-out 2}
+@keyframes wthdrink{0%,100%{transform:rotate(0)}40%,70%{transform:rotate(-13deg) translateY(4%)}}
+
+/* 박물관: 탐험 나가기 (11/30) */
+.xgate{display:flex;align-items:center;gap:12px;text-align:left;border-radius:22px;padding:12px 16px;background:linear-gradient(120deg,#e6fcf5,#d3f9d8);border:4px solid #2f9e44;box-shadow:0 5px 0 #237032;position:relative;font:inherit;color:#1b4d24}
+.xgate:active{transform:translateY(3px);box-shadow:0 2px 0 #237032}
+.xgate .xg-i{font-size:38px;line-height:1}
+.xgate .xg-t{display:flex;flex-direction:column;gap:2px}.xgate .xg-t b{font-size:20px}.xgate .xg-t small{font-size:14px;opacity:.85}
+.xgate em{margin-left:auto;font-style:normal;background:#f03e3e;color:#fff;border-radius:999px;min-width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;padding:0 8px}
+.xp-tic .xp-ticico{font-size:54px;line-height:1.1}
+.xp-head{display:flex;flex-direction:column;gap:2px;background:linear-gradient(#fff9db,#fff3bf);border:3px solid #fcc419;border-radius:16px;padding:9px 14px}
+.xp-head b{font-size:19px;color:#5c3d00}.xp-head span{font-size:14px;color:#6b5a2e}.xp-head em{font-style:normal;font-weight:800;color:#e03131;font-size:17px}
+.xp-places{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;overflow:auto;padding-bottom:4px}
+@media (min-width:700px){.xp-places{grid-template-columns:repeat(4,1fr)}}
+.xp-place{position:relative;min-height:104px;border-radius:18px;border:4px solid #8a5a2b;box-shadow:0 5px 0 #6b431d;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:1px;padding:8px 10px;color:#fff;text-align:left;font:inherit;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.xp-place:active{transform:translateY(3px);box-shadow:0 2px 0 #6b431d}
+.xp-place b{font-size:18px}.xp-place small{font-size:12.5px}
+.xp-place.done{filter:saturate(.55);border-color:#998}
+#app.xrun{display:flex;flex-direction:column}
+.xp-box{flex:1;min-height:240px}
+.xp-spot{position:absolute;transform:translateX(-50%);background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 100%}
+.xp-spot>.pimg{width:100%;display:block;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35));pointer-events:none}
+.xp-spot.has{animation:xprustle 2.6s ease-in-out infinite}
+.wth-rain:not(.aqua) .xp-spot.has{animation:none}
+@keyframes xprustle{0%,62%,100%{transform:translateX(-50%) rotate(0)}68%{transform:translateX(-50%) rotate(-4deg)}76%{transform:translateX(-50%) rotate(4deg)}84%{transform:translateX(-50%) rotate(-3deg)}92%{transform:translateX(-50%) rotate(2deg)}}
+.xp-spot.shake{animation:xpshake .5s ease-in-out}
+@keyframes xpshake{0%,100%{transform:translateX(-50%) rotate(0)}20%{transform:translateX(-50%) rotate(-8deg)}50%{transform:translateX(-50%) rotate(8deg)}80%{transform:translateX(-50%) rotate(-5deg)}}
+.xp-spot.open>.pimg{opacity:.8}
+.xp-pop{position:absolute;left:50%;bottom:55%;width:calc(54px * var(--k,1));transform:translate(-50%,40%) scale(.2);opacity:0;transition:transform .45s cubic-bezier(.2,1.5,.5,1),opacity .2s;pointer-events:none;z-index:3}
+.xp-pop.up{transform:translate(-50%,0) scale(1);opacity:1}
+.xp-pop .pimg{width:100%;display:block;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.xp-nav{margin-top:8px}
+.xp-obs{position:fixed;inset:0;z-index:60;background:rgba(30,25,15,.55);display:flex;align-items:center;justify-content:center;padding:14px}
+.xp-card{background:#fffdf5;border:4px solid #3b2f20;border-radius:24px;padding:16px 18px;max-width:440px;width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;animation:pop .3s}
+.xp-card h3{margin:0;font-size:19px}.xp-card .xp-q{font-size:20px;font-weight:800;margin:2px 0}
+.xp-lens{position:relative;width:170px;height:150px;border-radius:50%;background:radial-gradient(circle,#fff 55%,#e7f5ff);border:6px solid #74c0fc;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 14px rgba(0,80,160,.2)}
+.xp-lens .pimg{max-width:78%;max-height:78%;object-fit:contain}.xp-lens i{position:absolute;right:-8px;bottom:-10px;font-size:34px;font-style:normal}
+.xp-ans{display:flex;flex-direction:column;gap:7px;width:100%}
+.xp-ans .btn{font-size:18px;min-height:46px}.xp-ans .btn.ok{background:#d3f9d8;border-color:#2f9e44;color:#1b4d24}.xp-ans .btn.ng{background:#ffe3e3;border-color:#e03131;color:#7a1414}
+.xp-exp{font-size:16px;line-height:1.5;margin:2px 0}.xp-name{font-size:22px;margin:0}
+.xp-prot{font-size:14.5px;line-height:1.5;background:#e7f5ff;border:2px solid #74c0fc;border-radius:12px;padding:8px 10px;text-align:left;margin:2px 0}
+.xp-log{display:flex;flex-direction:column;gap:7px;overflow:auto}
+.xp-row{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid #e2d5ba;border-radius:14px;padding:7px 10px}
+.xp-row .xp-rp{flex:none;width:58px;height:48px;display:flex;align-items:center;justify-content:center}.xp-row .xp-rp .pimg{max-width:100%;max-height:100%;object-fit:contain}
+.xp-row b{font-size:17px}.xp-row small{display:block;font-size:13px;color:#6b5a2e;line-height:1.45}
 
 /* ===== 아빠 화면: 마스터 기능 ===== */
 .mtag{font-size:13px;font-weight:800;color:#fff;background:#e8590c;border-radius:999px;padding:2px 10px;vertical-align:middle;margin-left:4px}
@@ -1548,6 +1662,14 @@ baby_p5:"img/baby_p5.webp?acad54",
 baby_p6:"img/baby_p6.webp?1d823b",
 baby_p7:"img/baby_p7.webp?394cc5",
 baby_p8:"img/baby_p8.webp?cac197",
+baby_q1:"img/baby_q1.webp?53297a",
+baby_q2:"img/baby_q2.webp?dcd920",
+baby_q3:"img/baby_q3.webp?116ec6",
+baby_q4:"img/baby_q4.webp?c4f4f7",
+baby_q5:"img/baby_q5.webp?968dfb",
+baby_q6:"img/baby_q6.webp?c11361",
+baby_q7:"img/baby_q7.webp?e8cbd6",
+baby_q8:"img/baby_q8.webp?0aa30a",
 balloon:"img/balloon.webp?7a683e",
 banana:"img/banana.webp?2faa84",
 bark:"img/bark.webp?392c19",
@@ -1598,9 +1720,11 @@ bowl:"img/bowl.webp?ccb06d",
 box:"img/box.webp?620cba",
 bpupa:"img/bpupa.webp?d883ef",
 branch:"img/branch.webp?422f9f",
+branchbridge:"img/branchbridge.webp?812ca3",
 brine:"img/brine.webp?c6ba7a",
 bronze:"img/bronze.webp?d9a545",
 bucket:"img/bucket.webp?bedfda",
+burrowden:"img/burrowden.webp?81d28b",
 bworm:"img/bworm.webp?2682c2",
 cabbage:"img/cabbage.webp?5d5c22",
 cabwhite:"img/cabwhite.webp?0216d1",
@@ -1634,6 +1758,14 @@ cauc_p5:"img/cauc_p5.webp?2fbeb4",
 cauc_p6:"img/cauc_p6.webp?c2bc71",
 cauc_p7:"img/cauc_p7.webp?b93972",
 cauc_p8:"img/cauc_p8.webp?923264",
+cauc_q1:"img/cauc_q1.webp?e698af",
+cauc_q2:"img/cauc_q2.webp?15e8af",
+cauc_q3:"img/cauc_q3.webp?299624",
+cauc_q4:"img/cauc_q4.webp?33c231",
+cauc_q5:"img/cauc_q5.webp?b8362c",
+cauc_q6:"img/cauc_q6.webp?8c33ba",
+cauc_q7:"img/cauc_q7.webp?7917a4",
+cauc_q8:"img/cauc_q8.webp?0e90f4",
 cave:"img/cave.webp?aac0b9",
 chafer:"img/chafer.webp?dbf6c6",
 chafer_p1:"img/chafer_p1.webp?9cee8c",
@@ -1644,6 +1776,14 @@ chafer_p5:"img/chafer_p5.webp?6270e1",
 chafer_p6:"img/chafer_p6.webp?0e651d",
 chafer_p7:"img/chafer_p7.webp?5ef407",
 chafer_p8:"img/chafer_p8.webp?b55ad5",
+chafer_q1:"img/chafer_q1.webp?9689cc",
+chafer_q2:"img/chafer_q2.webp?149c2c",
+chafer_q3:"img/chafer_q3.webp?f019fe",
+chafer_q4:"img/chafer_q4.webp?c4cf61",
+chafer_q5:"img/chafer_q5.webp?319869",
+chafer_q6:"img/chafer_q6.webp?8e2bb2",
+chafer_q7:"img/chafer_q7.webp?b927da",
+chafer_q8:"img/chafer_q8.webp?511177",
 chameleon:"img/chameleon.webp?32b20e",
 chrys:"img/chrys.webp?68e596",
 cicada:"img/cicada.webp?dcabb2",
@@ -1714,6 +1854,14 @@ cuttle_p7:"img/cuttle_p7.webp?d168f7",
 cuttle_p8:"img/cuttle_p8.webp?38c7a1",
 daphnia:"img/daphnia.webp?01c02b",
 dbeetle:"img/dbeetle.webp?3ade3f",
+dbeetle_p1:"img/dbeetle_p1.webp?e8bdd7",
+dbeetle_p2:"img/dbeetle_p2.webp?e699af",
+dbeetle_p3:"img/dbeetle_p3.webp?c4a8f1",
+dbeetle_p4:"img/dbeetle_p4.webp?099fcb",
+dbeetle_p5:"img/dbeetle_p5.webp?fd1dd6",
+dbeetle_p6:"img/dbeetle_p6.webp?992d9d",
+dbeetle_p7:"img/dbeetle_p7.webp?ff6f3b",
+dbeetle_p8:"img/dbeetle_p8.webp?03b69a",
 deer:"img/deer.webp?900db7",
 deer_p1:"img/deer_p1.webp?45246a",
 deer_p2:"img/deer_p2.webp?65308b",
@@ -1723,6 +1871,14 @@ deer_p5:"img/deer_p5.webp?4d6901",
 deer_p6:"img/deer_p6.webp?ece144",
 deer_p7:"img/deer_p7.webp?cba565",
 deer_p8:"img/deer_p8.webp?683800",
+deer_q1:"img/deer_q1.webp?fa26a1",
+deer_q2:"img/deer_q2.webp?a4d5de",
+deer_q3:"img/deer_q3.webp?f67eec",
+deer_q4:"img/deer_q4.webp?250b54",
+deer_q5:"img/deer_q5.webp?57fde8",
+deer_q6:"img/deer_q6.webp?2a60be",
+deer_q7:"img/deer_q7.webp?d5a9e0",
+deer_q8:"img/deer_q8.webp?eb4ca0",
 devil:"img/devil.webp?3b852b",
 devil_p1:"img/devil_p1.webp?7507a2",
 devil_p2:"img/devil_p2.webp?26719d",
@@ -1732,6 +1888,14 @@ devil_p5:"img/devil_p5.webp?8d4abb",
 devil_p6:"img/devil_p6.webp?964177",
 devil_p7:"img/devil_p7.webp?3f6173",
 devil_p8:"img/devil_p8.webp?940ac8",
+devil_q1:"img/devil_q1.webp?b60484",
+devil_q2:"img/devil_q2.webp?d00291",
+devil_q3:"img/devil_q3.webp?c87f80",
+devil_q4:"img/devil_q4.webp?d5c9f2",
+devil_q5:"img/devil_q5.webp?0fb3ef",
+devil_q6:"img/devil_q6.webp?5bb2bd",
+devil_q7:"img/devil_q7.webp?bed6ac",
+devil_q8:"img/devil_q8.webp?244363",
 dew:"img/dew.webp?9f3c10",
 dish:"img/dish.webp?db9109",
 dlarva:"img/dlarva.webp?733723",
@@ -1776,6 +1940,14 @@ flatstag_p5:"img/flatstag_p5.webp?9047bb",
 flatstag_p6:"img/flatstag_p6.webp?c51c1e",
 flatstag_p7:"img/flatstag_p7.webp?e90486",
 flatstag_p8:"img/flatstag_p8.webp?975126",
+flatstag_q1:"img/flatstag_q1.webp?7d641d",
+flatstag_q2:"img/flatstag_q2.webp?d8b5c3",
+flatstag_q3:"img/flatstag_q3.webp?abbca2",
+flatstag_q4:"img/flatstag_q4.webp?492f26",
+flatstag_q5:"img/flatstag_q5.webp?053321",
+flatstag_q6:"img/flatstag_q6.webp?a36855",
+flatstag_q7:"img/flatstag_q7.webp?1ebf18",
+flatstag_q8:"img/flatstag_q8.webp?1a5562",
 floatplant:"img/floatplant.webp?98c819",
 flounder:"img/flounder.webp?80eaaa",
 flounder_p1:"img/flounder_p1.webp?2fe49d",
@@ -1796,9 +1968,26 @@ flower_p5:"img/flower_p5.webp?9a5ed3",
 flower_p6:"img/flower_p6.webp?dc7b24",
 flower_p7:"img/flower_p7.webp?4a2ff7",
 flower_p8:"img/flower_p8.webp?41c313",
+flower_q1:"img/flower_q1.webp?7b1eec",
+flower_q2:"img/flower_q2.webp?515b5a",
+flower_q3:"img/flower_q3.webp?5852dd",
+flower_q4:"img/flower_q4.webp?96c98a",
+flower_q5:"img/flower_q5.webp?59f673",
+flower_q6:"img/flower_q6.webp?ebbee5",
+flower_q7:"img/flower_q7.webp?390acb",
+flower_q8:"img/flower_q8.webp?cc08eb",
 fly:"img/fly.webp?aee84d",
+foxtail:"img/foxtail.webp?124984",
 frame:"img/frame.webp?19bedb",
 frog:"img/frog.webp?8e7054",
+frog_p1:"img/frog_p1.webp?019b65",
+frog_p2:"img/frog_p2.webp?86c78d",
+frog_p3:"img/frog_p3.webp?97af4e",
+frog_p4:"img/frog_p4.webp?e7c3af",
+frog_p5:"img/frog_p5.webp?006e9b",
+frog_p6:"img/frog_p6.webp?b2c7e4",
+frog_p7:"img/frog_p7.webp?7d1b31",
+frog_p8:"img/frog_p8.webp?250451",
 froglet:"img/froglet.webp?75b874",
 fruit:"img/fruit.webp?9e235f",
 fry:"img/fry.webp?b3cd0f",
@@ -1817,6 +2006,14 @@ ghost_p5:"img/ghost_p5.webp?f501d2",
 ghost_p6:"img/ghost_p6.webp?ddec3e",
 ghost_p7:"img/ghost_p7.webp?8dca19",
 ghost_p8:"img/ghost_p8.webp?aeb40e",
+ghost_q1:"img/ghost_q1.webp?51f2ce",
+ghost_q2:"img/ghost_q2.webp?4459d5",
+ghost_q3:"img/ghost_q3.webp?dddd54",
+ghost_q4:"img/ghost_q4.webp?cb0d82",
+ghost_q5:"img/ghost_q5.webp?1b1fc0",
+ghost_q6:"img/ghost_q6.webp?d5968f",
+ghost_q7:"img/ghost_q7.webp?327e7f",
+ghost_q8:"img/ghost_q8.webp?72c1a5",
 giraffa:"img/giraffa.webp?4b5714",
 giraffa_p1:"img/giraffa_p1.webp?e36658",
 giraffa_p2:"img/giraffa_p2.webp?509984",
@@ -1826,6 +2023,14 @@ giraffa_p5:"img/giraffa_p5.webp?174060",
 giraffa_p6:"img/giraffa_p6.webp?81eac2",
 giraffa_p7:"img/giraffa_p7.webp?269225",
 giraffa_p8:"img/giraffa_p8.webp?dd7d34",
+giraffa_q1:"img/giraffa_q1.webp?b77920",
+giraffa_q2:"img/giraffa_q2.webp?87ebff",
+giraffa_q3:"img/giraffa_q3.webp?4edf2e",
+giraffa_q4:"img/giraffa_q4.webp?95bb41",
+giraffa_q5:"img/giraffa_q5.webp?c9e062",
+giraffa_q6:"img/giraffa_q6.webp?c715fc",
+giraffa_q7:"img/giraffa_q7.webp?9ac98e",
+giraffa_q8:"img/giraffa_q8.webp?3dc5f5",
 gold:"img/gold.webp?b1ee6b",
 goldfish:"img/goldfish.webp?6b7a4b",
 goldfish_dash:"img/goldfish_dash.webp?b0a5b4",
@@ -1861,6 +2066,14 @@ hangra_p5:"img/hangra_p5.webp?47869f",
 hangra_p6:"img/hangra_p6.webp?eb5513",
 hangra_p7:"img/hangra_p7.webp?ab098e",
 hangra_p8:"img/hangra_p8.webp?c5e671",
+hangra_q1:"img/hangra_q1.webp?26b7d5",
+hangra_q2:"img/hangra_q2.webp?1a71c5",
+hangra_q3:"img/hangra_q3.webp?de7a1b",
+hangra_q4:"img/hangra_q4.webp?3a1db8",
+hangra_q5:"img/hangra_q5.webp?566ffe",
+hangra_q6:"img/hangra_q6.webp?373096",
+hangra_q7:"img/hangra_q7.webp?5f1cea",
+hangra_q8:"img/hangra_q8.webp?5bbaba",
 hbig:"img/hbig.webp?c56235",
 herc:"img/herc.webp?d4201e",
 herc_p1:"img/herc_p1.webp?dd65dc",
@@ -1871,6 +2084,14 @@ herc_p5:"img/herc_p5.webp?63d9d0",
 herc_p6:"img/herc_p6.webp?f160f7",
 herc_p7:"img/herc_p7.webp?c542a8",
 herc_p8:"img/herc_p8.webp?b50f8e",
+herc_q1:"img/herc_q1.webp?8d013d",
+herc_q2:"img/herc_q2.webp?51e0b9",
+herc_q3:"img/herc_q3.webp?07fc4d",
+herc_q4:"img/herc_q4.webp?048972",
+herc_q5:"img/herc_q5.webp?4a5fd9",
+herc_q6:"img/herc_q6.webp?04584c",
+herc_q7:"img/herc_q7.webp?5a338f",
+herc_q8:"img/herc_q8.webp?00ab1c",
 hermit:"img/hermit.webp?8c0cc5",
 hermit_p1:"img/hermit_p1.webp?c267bd",
 hermit_p2:"img/hermit_p2.webp?187bdd",
@@ -1933,6 +2154,14 @@ king_p5:"img/king_p5.webp?d8bdb1",
 king_p6:"img/king_p6.webp?f9d05d",
 king_p7:"img/king_p7.webp?58dbe7",
 king_p8:"img/king_p8.webp?420700",
+king_q1:"img/king_q1.webp?1446fc",
+king_q2:"img/king_q2.webp?316824",
+king_q3:"img/king_q3.webp?0984a5",
+king_q4:"img/king_q4.webp?419338",
+king_q5:"img/king_q5.webp?487859",
+king_q6:"img/king_q6.webp?92c682",
+king_q7:"img/king_q7.webp?0389ea",
+king_q8:"img/king_q8.webp?33738d",
 kingdrag:"img/kingdrag.webp?ff8d60",
 kingdrag_p1:"img/kingdrag_p1.webp?12a620",
 kingdrag_p2:"img/kingdrag_p2.webp?d9aca8",
@@ -1951,6 +2180,14 @@ kingstag_p5:"img/kingstag_p5.webp?3964ab",
 kingstag_p6:"img/kingstag_p6.webp?2edf58",
 kingstag_p7:"img/kingstag_p7.webp?acc58b",
 kingstag_p8:"img/kingstag_p8.webp?a9c7dd",
+kingstag_q1:"img/kingstag_q1.webp?3b5c1b",
+kingstag_q2:"img/kingstag_q2.webp?33338f",
+kingstag_q3:"img/kingstag_q3.webp?f8a1f4",
+kingstag_q4:"img/kingstag_q4.webp?86217b",
+kingstag_q5:"img/kingstag_q5.webp?9990c1",
+kingstag_q6:"img/kingstag_q6.webp?542139",
+kingstag_q7:"img/kingstag_q7.webp?307544",
+kingstag_q8:"img/kingstag_q8.webp?7608a5",
 kinsa:"img/kinsa.webp?b124f5",
 koi:"img/koi.webp?f615d3",
 koi_p1:"img/koi_p1.webp?69d16f",
@@ -1971,6 +2208,14 @@ ladybug_p5:"img/ladybug_p5.webp?812ac6",
 ladybug_p6:"img/ladybug_p6.webp?2bc5b0",
 ladybug_p7:"img/ladybug_p7.webp?c6ff99",
 ladybug_p8:"img/ladybug_p8.webp?db2dda",
+ladybug_q1:"img/ladybug_q1.webp?43283c",
+ladybug_q2:"img/ladybug_q2.webp?8afd15",
+ladybug_q3:"img/ladybug_q3.webp?791c88",
+ladybug_q4:"img/ladybug_q4.webp?37277e",
+ladybug_q5:"img/ladybug_q5.webp?b9f5ca",
+ladybug_q6:"img/ladybug_q6.webp?a0f966",
+ladybug_q7:"img/ladybug_q7.webp?5fa4e3",
+ladybug_q8:"img/ladybug_q8.webp?b2c690",
 lblarva:"img/lblarva.webp?e87c17",
 lbpupa:"img/lbpupa.webp?ecaa95",
 leaf:"img/leaf.webp?ba26e5",
@@ -1982,6 +2227,14 @@ leaf_p5:"img/leaf_p5.webp?5afe62",
 leaf_p6:"img/leaf_p6.webp?d45309",
 leaf_p7:"img/leaf_p7.webp?7737d8",
 leaf_p8:"img/leaf_p8.webp?6b4d8f",
+leaf_q1:"img/leaf_q1.webp?3cb688",
+leaf_q2:"img/leaf_q2.webp?9337b6",
+leaf_q3:"img/leaf_q3.webp?edbeb0",
+leaf_q4:"img/leaf_q4.webp?08d7c3",
+leaf_q5:"img/leaf_q5.webp?cf595b",
+leaf_q6:"img/leaf_q6.webp?3e0dc4",
+leaf_q7:"img/leaf_q7.webp?099ad4",
+leaf_q8:"img/leaf_q8.webp?1d110e",
 leafpile:"img/leafpile.webp?0a2ca9",
 leanwood:"img/leanwood.webp?f03a7c",
 leggs:"img/leggs.webp?de0b36",
@@ -2024,6 +2277,7 @@ longhop_p5:"img/longhop_p5.webp?58d9d9",
 longhop_p6:"img/longhop_p6.webp?0f5122",
 longhop_p7:"img/longhop_p7.webp?829bf9",
 longhop_p8:"img/longhop_p8.webp?ec1b2b",
+longvine:"img/longvine.webp?317fcf",
 lotus:"img/lotus.webp?3be709",
 mainrock:"img/mainrock.webp?dd7e50",
 mandarin:"img/mandarin.webp?a0bf5e",
@@ -2040,10 +2294,26 @@ mantis_eat:"img/mantis_eat.webp?1d96ff",
 mantis_fly:"img/mantis_fly.webp?faf70a",
 mantis_groom:"img/mantis_groom.webp?fc6400",
 mantis_look:"img/mantis_look.webp?6526c3",
+mantis_q1:"img/mantis_q1.webp?c2f021",
+mantis_q2:"img/mantis_q2.webp?2bc48c",
+mantis_q3:"img/mantis_q3.webp?f08e4e",
+mantis_q4:"img/mantis_q4.webp?289730",
+mantis_q5:"img/mantis_q5.webp?79f684",
+mantis_q6:"img/mantis_q6.webp?5ad2f0",
+mantis_q7:"img/mantis_q7.webp?f63acb",
+mantis_q8:"img/mantis_q8.webp?836655",
 mantis_strike:"img/mantis_strike.webp?77481d",
 mantis_threat:"img/mantis_threat.webp?8f7e0e",
 mantis_walk1:"img/mantis_walk1.webp?70aa29",
 mantis_walk2:"img/mantis_walk2.webp?226ce1",
+marsh_p1:"img/marsh_p1.webp?d4434b",
+marsh_p2:"img/marsh_p2.webp?b0e571",
+marsh_p3:"img/marsh_p3.webp?f11f3a",
+marsh_p4:"img/marsh_p4.webp?f172a4",
+marsh_p5:"img/marsh_p5.webp?cf911d",
+marsh_p6:"img/marsh_p6.webp?4a9a26",
+marsh_p7:"img/marsh_p7.webp?ec141a",
+marsh_p8:"img/marsh_p8.webp?ba12ec",
 medaka:"img/medaka.webp?d856ce",
 medaka_p1:"img/medaka_p1.webp?746107",
 medaka_p2:"img/medaka_p2.webp?b6c700",
@@ -2053,6 +2323,7 @@ medaka_p5:"img/medaka_p5.webp?cdc86d",
 medaka_p6:"img/medaka_p6.webp?7e5358",
 medaka_p7:"img/medaka_p7.webp?2cedd4",
 medaka_p8:"img/medaka_p8.webp?950565",
+meshlid:"img/meshlid.webp?9cdc53",
 meshnet:"img/meshnet.webp?ec1b61",
 minnow:"img/minnow.webp?989809",
 minnow_p1:"img/minnow_p1.webp?ca9fda",
@@ -2071,6 +2342,14 @@ mnym4:"img/mnym4.webp?e41892",
 mnym5:"img/mnym5.webp?1493a1",
 mnym6:"img/mnym6.webp?089752",
 mnym7:"img/mnym7.webp?cf7b29",
+mnym_p1:"img/mnym_p1.webp?cb6962",
+mnym_p2:"img/mnym_p2.webp?8c947b",
+mnym_p3:"img/mnym_p3.webp?1c8894",
+mnym_p4:"img/mnym_p4.webp?e0050b",
+mnym_p5:"img/mnym_p5.webp?499442",
+mnym_p6:"img/mnym_p6.webp?fc5aae",
+mnym_p7:"img/mnym_p7.webp?15d7c1",
+mnym_p8:"img/mnym_p8.webp?a27bd7",
 mole:"img/mole.webp?451773",
 molecr:"img/molecr.webp?8f6e48",
 molecr_p1:"img/molecr_p1.webp?20ed2c",
@@ -2110,6 +2389,7 @@ octopus_p6:"img/octopus_p6.webp?f0e6ea",
 octopus_p7:"img/octopus_p7.webp?697fce",
 octopus_p8:"img/octopus_p8.webp?94f61d",
 ootheca:"img/ootheca.webp?7582fb",
+orchid:"img/orchid.webp?e67b79",
 owl:"img/owl.webp?47b67b",
 pcat1:"img/pcat1.webp?cf6da9",
 pcell:"img/pcell.webp?9c590b",
@@ -2117,6 +2397,14 @@ penguin:"img/penguin.webp?cb10a5",
 pinecone:"img/pinecone.webp?add910",
 plankton:"img/plankton.webp?cdaa3e",
 pondturtle:"img/pondturtle.webp?cccdf9",
+pondturtle_p1:"img/pondturtle_p1.webp?3a9d2b",
+pondturtle_p2:"img/pondturtle_p2.webp?c264cb",
+pondturtle_p3:"img/pondturtle_p3.webp?0b337e",
+pondturtle_p4:"img/pondturtle_p4.webp?cff0a5",
+pondturtle_p5:"img/pondturtle_p5.webp?27b783",
+pondturtle_p6:"img/pondturtle_p6.webp?d843d4",
+pondturtle_p7:"img/pondturtle_p7.webp?291b3e",
+pondturtle_p8:"img/pondturtle_p8.webp?e3f814",
 pot:"img/pot.webp?e4dae4",
 potplant:"img/potplant.webp?a110a3",
 puffer:"img/puffer.webp?0faf08",
@@ -2156,16 +2444,33 @@ rhino_p5:"img/rhino_p5.webp?aa0748",
 rhino_p6:"img/rhino_p6.webp?2b889d",
 rhino_p7:"img/rhino_p7.webp?0a276e",
 rhino_p8:"img/rhino_p8.webp?9a2c81",
+rhino_q1:"img/rhino_q1.webp?dcfb0b",
+rhino_q2:"img/rhino_q2.webp?80a5da",
+rhino_q3:"img/rhino_q3.webp?ad69c0",
+rhino_q4:"img/rhino_q4.webp?859a32",
+rhino_q5:"img/rhino_q5.webp?4c202f",
+rhino_q6:"img/rhino_q6.webp?83a3a5",
+rhino_q7:"img/rhino_q7.webp?3f1782",
+rhino_q8:"img/rhino_q8.webp?fd7a21",
 rock:"img/rock.webp?48909b",
 rplant:"img/rplant.webp?555e91",
 rpupa:"img/rpupa.webp?a61576",
 sap:"img/sap.webp?8c4ceb",
+saptree:"img/saptree.webp?8d6632",
 saw:"img/saw.webp?b59f7d",
 sawstag:"img/sawstag.webp?41ddbb",
 sawstag_flip:"img/sawstag_flip.webp?f82676",
 sawstag_fly:"img/sawstag_fly.webp?c9e21b",
 sawstag_lick:"img/sawstag_lick.webp?4f9bce",
 sawstag_open:"img/sawstag_open.webp?69aed7",
+sawstag_q1:"img/sawstag_q1.webp?e064e9",
+sawstag_q2:"img/sawstag_q2.webp?b49c00",
+sawstag_q3:"img/sawstag_q3.webp?2e1189",
+sawstag_q4:"img/sawstag_q4.webp?322cf3",
+sawstag_q5:"img/sawstag_q5.webp?5e7d32",
+sawstag_q6:"img/sawstag_q6.webp?b219ad",
+sawstag_q7:"img/sawstag_q7.webp?148e36",
+sawstag_q8:"img/sawstag_q8.webp?f7ef91",
 sawstag_rear:"img/sawstag_rear.webp?7f908f",
 sawstag_shut:"img/sawstag_shut.webp?7efb16",
 sawstag_walk1:"img/sawstag_walk1.webp?eff37d",
@@ -2192,6 +2497,14 @@ seahorse_p6:"img/seahorse_p6.webp?120042",
 seahorse_p7:"img/seahorse_p7.webp?c30f32",
 seahorse_p8:"img/seahorse_p8.webp?8ec9b4",
 seaturtle:"img/seaturtle.webp?35c0e6",
+seaturtle_p1:"img/seaturtle_p1.webp?1c4180",
+seaturtle_p2:"img/seaturtle_p2.webp?d9ea0f",
+seaturtle_p3:"img/seaturtle_p3.webp?bd7eae",
+seaturtle_p4:"img/seaturtle_p4.webp?62522b",
+seaturtle_p5:"img/seaturtle_p5.webp?08fedc",
+seaturtle_p6:"img/seaturtle_p6.webp?b9138f",
+seaturtle_p7:"img/seaturtle_p7.webp?7945e3",
+seaturtle_p8:"img/seaturtle_p8.webp?12a7c0",
 seaweed:"img/seaweed.webp?d5e87a",
 shark:"img/shark.webp?ad050e",
 shark_p1:"img/shark_p1.webp?9acc00",
@@ -2213,6 +2526,14 @@ shield_p5:"img/shield_p5.webp?7cad22",
 shield_p6:"img/shield_p6.webp?54de97",
 shield_p7:"img/shield_p7.webp?fe84f2",
 shield_p8:"img/shield_p8.webp?78d2e6",
+shield_q1:"img/shield_q1.webp?9b256e",
+shield_q2:"img/shield_q2.webp?343813",
+shield_q3:"img/shield_q3.webp?0dc7c4",
+shield_q4:"img/shield_q4.webp?57ebb9",
+shield_q5:"img/shield_q5.webp?40bde6",
+shield_q6:"img/shield_q6.webp?4cbe79",
+shield_q7:"img/shield_q7.webp?0466f5",
+shield_q8:"img/shield_q8.webp?ec2ad7",
 shrimp:"img/shrimp.webp?e116aa",
 shrimp_p1:"img/shrimp_p1.webp?4a8323",
 shrimp_p2:"img/shrimp_p2.webp?01905c",
@@ -2244,9 +2565,25 @@ small_p5:"img/small_p5.webp?29d48f",
 small_p6:"img/small_p6.webp?5a4d53",
 small_p7:"img/small_p7.webp?196e75",
 small_p8:"img/small_p8.webp?0374f0",
+small_q1:"img/small_q1.webp?3e96cc",
+small_q2:"img/small_q2.webp?37f843",
+small_q3:"img/small_q3.webp?c31090",
+small_q4:"img/small_q4.webp?5c4211",
+small_q5:"img/small_q5.webp?fdc39e",
+small_q6:"img/small_q6.webp?f45721",
+small_q7:"img/small_q7.webp?f2e5f2",
+small_q8:"img/small_q8.webp?15dcd0",
 snail:"img/snail.webp?ea4e1e",
 snailf:"img/snailf.webp?8d9ab8",
 softturtle:"img/softturtle.webp?9dcb64",
+softturtle_p1:"img/softturtle_p1.webp?a30a98",
+softturtle_p2:"img/softturtle_p2.webp?19a59e",
+softturtle_p3:"img/softturtle_p3.webp?2e5c2c",
+softturtle_p4:"img/softturtle_p4.webp?f5c96f",
+softturtle_p5:"img/softturtle_p5.webp?d3c8aa",
+softturtle_p6:"img/softturtle_p6.webp?e39593",
+softturtle_p7:"img/softturtle_p7.webp?c1df18",
+softturtle_p8:"img/softturtle_p8.webp?b64fcb",
 sparrow:"img/sparrow.webp?9feb40",
 spawn:"img/spawn.webp?0f5ad7",
 spfilter:"img/spfilter.webp?1d29dd",
@@ -2255,6 +2592,14 @@ spray:"img/spray.webp?ea40a9",
 spupa:"img/spupa.webp?ee2cbf",
 squirrel:"img/squirrel.webp?4d560e",
 starfish:"img/starfish.webp?d90741",
+starfish_p1:"img/starfish_p1.webp?844683",
+starfish_p2:"img/starfish_p2.webp?86ce76",
+starfish_p3:"img/starfish_p3.webp?e071b5",
+starfish_p4:"img/starfish_p4.webp?ce5b7e",
+starfish_p5:"img/starfish_p5.webp?5e5ab4",
+starfish_p6:"img/starfish_p6.webp?30815e",
+starfish_p7:"img/starfish_p7.webp?c984ea",
+starfish_p8:"img/starfish_p8.webp?1dd87a",
 stick:"img/stick.webp?d413d3",
 stick_p1:"img/stick_p1.webp?223ae2",
 stick_p2:"img/stick_p2.webp?dfbb88",
@@ -2291,6 +2636,7 @@ tallplant:"img/tallplant.webp?717205",
 tallwood:"img/tallwood.webp?e72ea2",
 tank:"img/tank.webp?d275e3",
 tankbg:"img/tankbg.webp?b69bf9",
+taro:"img/taro.webp?5b7bc8",
 tblarva:"img/tblarva.webp?56b87c",
 tiger:"img/tiger.webp?cb89db",
 tiger_p1:"img/tiger_p1.webp?8c60d1",
@@ -2305,9 +2651,27 @@ tleaf:"img/tleaf.webp?8434f5",
 toad:"img/toad.webp?49ebf2",
 tree:"img/tree.webp?bb54db",
 turban:"img/turban.webp?48320f",
+turban_p1:"img/turban_p1.webp?5624a9",
+turban_p2:"img/turban_p2.webp?2addaf",
+turban_p3:"img/turban_p3.webp?b17200",
+turban_p4:"img/turban_p4.webp?5f1b2a",
+turban_p5:"img/turban_p5.webp?f8fda8",
+turban_p6:"img/turban_p6.webp?c41a23",
+turban_p7:"img/turban_p7.webp?708ad4",
+turban_p8:"img/turban_p8.webp?73652c",
 twighouse:"img/twighouse.webp?dc4b2f",
+twigs:"img/twigs.webp?ca09ea",
 urchin:"img/urchin.webp?515d2a",
+urchin_p1:"img/urchin_p1.webp?806703",
+urchin_p2:"img/urchin_p2.webp?f9916d",
+urchin_p3:"img/urchin_p3.webp?bddedd",
+urchin_p4:"img/urchin_p4.webp?44dd0c",
+urchin_p5:"img/urchin_p5.webp?614601",
+urchin_p6:"img/urchin_p6.webp?7fb88f",
+urchin_p7:"img/urchin_p7.webp?6edf71",
+urchin_p8:"img/urchin_p8.webp?e24044",
 vine:"img/vine.webp?606e03",
+vinebridge:"img/vinebridge.webp?63e868",
 violin:"img/violin.webp?2811c4",
 violin_p1:"img/violin_p1.webp?dd73d7",
 violin_p2:"img/violin_p2.webp?38027c",
@@ -2317,8 +2681,24 @@ violin_p5:"img/violin_p5.webp?ce6d57",
 violin_p6:"img/violin_p6.webp?b65033",
 violin_p7:"img/violin_p7.webp?81ebc9",
 violin_p8:"img/violin_p8.webp?13bf90",
+violin_q1:"img/violin_q1.webp?d850b6",
+violin_q2:"img/violin_q2.webp?5ec5fa",
+violin_q3:"img/violin_q3.webp?1a97cf",
+violin_q4:"img/violin_q4.webp?5b9a6f",
+violin_q5:"img/violin_q5.webp?1c56c8",
+violin_q6:"img/violin_q6.webp?adbdee",
+violin_q7:"img/violin_q7.webp?7de61a",
+violin_q8:"img/violin_q8.webp?f76aba",
 wagon:"img/wagon.webp?b0bae5",
 waterbug:"img/waterbug.webp?b0a430",
+waterbug_p1:"img/waterbug_p1.webp?8af676",
+waterbug_p2:"img/waterbug_p2.webp?aac028",
+waterbug_p3:"img/waterbug_p3.webp?573fd0",
+waterbug_p4:"img/waterbug_p4.webp?b6df3c",
+waterbug_p5:"img/waterbug_p5.webp?d472e1",
+waterbug_p6:"img/waterbug_p6.webp?c771a4",
+waterbug_p7:"img/waterbug_p7.webp?11377f",
+waterbug_p8:"img/waterbug_p8.webp?fd2d70",
 whale:"img/whale.webp?e7b746",
 wide:"img/wide.webp?801a3e",
 wide_p1:"img/wide_p1.webp?d33fd1",
@@ -2329,9 +2709,18 @@ wide_p5:"img/wide_p5.webp?9dcaae",
 wide_p6:"img/wide_p6.webp?83668b",
 wide_p7:"img/wide_p7.webp?91b356",
 wide_p8:"img/wide_p8.webp?157304",
+wide_q1:"img/wide_q1.webp?a2c9fc",
+wide_q2:"img/wide_q2.webp?d156be",
+wide_q3:"img/wide_q3.webp?5ecf58",
+wide_q4:"img/wide_q4.webp?3a2291",
+wide_q5:"img/wide_q5.webp?14f5bd",
+wide_q6:"img/wide_q6.webp?bf8644",
+wide_q7:"img/wide_q7.webp?3dd894",
+wide_q8:"img/wide_q8.webp?861b9d",
 worm1:"img/worm1.webp?20941b",
 worm2:"img/worm2.webp?d6e66c",
-wplant:"img/wplant.webp?97a8a3"};
+wplant:"img/wplant.webp?97a8a3",
+ybranch:"img/ybranch.webp?9f681c"};
 const AUD = {forest:"audio/forest.mp3?d29c78",
 jump:"audio/jump.mp3?6443f9",
 lullaby:"audio/lullaby.mp3?0923e2",
@@ -2657,7 +3046,7 @@ const BGM = (() => {
     clearInterval(timer); timer = 0; mode = '';
     if (tag) { try { tag.pause(); } catch (e) {} tag = null; }
     if (bus && ctx) { const b = bus, beds = st.beds || []; try { b.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.08); } catch (e) {} setTimeout(() => { beds.forEach(s => { try { s.stop(); } catch (e) {} }); try { b.disconnect(); } catch (e) {} }, 500); }
-    bus = null; st = {};
+    bus = null; st = {}; rainS = null;
   }
   function file(id, v) {                                  // 음원 파일을 되풀이해서 튼다
     if (typeof AUD === 'undefined' || !AUD[id]) return false;
@@ -2675,6 +3064,7 @@ const BGM = (() => {
     if (kind === 'bug') { bed(420, 0.05); st.v = [{ t: t0 + 0.4, f: 4100, n: 3, gap: 1.15 }, { t: t0 + 1.1, f: 3550, n: 4, gap: 1.9 }]; }
     if (kind === 'sea') { bed(210, 0.09); bed(900, 0.012); }
     if (kind === 'game') { const x = TUNE_OF[k] || TUNE_OF.m; st.tune = TUNES[x[0]]; st.tr = x[1]; st.i = 0; }
+    if (rainLv > 0.01) rain(rainLv, rainIn);
     const fill = FILL[kind]; fill(ctx.currentTime + 1.2);
     timer = setInterval(() => { if (ctx && ctx.state === 'running') fill(ctx.currentTime + 1.2); }, 300);
   }
@@ -2693,11 +3083,36 @@ const BGM = (() => {
   document.addEventListener('visibilitychange', () => {   // 화면이 가려지면 멈추고, 돌아오면 다시 튼다
     try { if (document.hidden) { if (ctx && ctx.suspend) ctx.suspend(); if (tag) tag.pause(); } else if (mode) { if (ctx && ctx.resume) ctx.resume(); if (tag) tag.play().catch(() => {}); } } catch (e) {}
   });
+  /* 빗소리: 쏴아 하는 잡음을 날씨에 맞춰 키우고 줄인다. 실내나 물속에서는 먹먹하게 들린다. */
+  let rainS = null, rainF = null, rainG = null, rainLv = 0, rainIn = false, hissBuf = null;
+  function rain(lv, muffled) {
+    rainLv = lv || 0; rainIn = !!muffled;
+    if (!bus || !ctx || (mode !== 'bug' && mode !== 'sea')) { rainS = null; return; }
+    try {
+      if (!rainS) {
+        if (rainLv <= 0.01) return;
+        if (!hissBuf || hissBuf.sampleRate !== ctx.sampleRate) { const n = ctx.sampleRate * 2, bf = ctx.createBuffer(1, n, ctx.sampleRate), d = bf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; hissBuf = bf; }
+        rainS = ctx.createBufferSource(); rainF = ctx.createBiquadFilter(); rainG = ctx.createGain(); rainS.buffer = hissBuf; rainS.loop = true; rainG.gain.value = 0.0001;
+        rainS.connect(rainF); rainF.connect(rainG); rainG.connect(bus); rainS.start(); st.beds.push(rainS);
+      }
+      rainF.type = rainIn ? 'lowpass' : 'bandpass'; rainF.frequency.value = rainIn ? 650 : 2400; rainF.Q.value = rainIn ? 0.3 : 0.4;
+      rainG.gain.setTargetAtTime(Math.max(0.0001, rainLv * (rainIn ? 0.05 : 0.08)), ctx.currentTime, 0.9);
+    } catch (e) { rainS = null; }
+  }
+  function rumble() {                                     // 멀리서 낮게 우르릉 (번쩍임 없이, 작게)
+    if (!bus || !ctx || !on()) return;
+    try {
+      const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), t = ctx.currentTime;
+      s.buffer = noise(); s.loop = true; f.type = 'lowpass'; f.frequency.value = 95;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.5); g.gain.exponentialRampToValueAtTime(0.18, t + 1.3); g.gain.exponentialRampToValueAtTime(0.0001, t + 3.2);
+      s.connect(f); f.connect(g); g.connect(bus); s.start(t); s.stop(t + 3.4);
+    } catch (e) {}
+  }
   function duck(on) {                                     // 친구가 목소리로 말하는 동안 배경 소리를 작게 한다
     dk = on ? 0.3 : 1;
     try { if (tag) tag.volume = Math.min(1, tagV * vol() * dk); if (bus && ctx) bus.gain.setTargetAtTime(vol() * dk, ctx.currentTime, 0.15); } catch (e) {}
   }
-  return { scene, stop, duck, get mode() { return mode; }, refresh() { const m = mode; stop(); if (m) play(m); },
+  return { scene, stop, duck, rain, rumble, get mode() { return mode; }, refresh() { const m = mode; stop(); if (m) play(m); },
     _use(c) { ctx = c; noiseBuf = null; }, _fill(t) { const k = mode.split(':')[0]; if (FILL[k]) FILL[k](t); } };
 })();
 
@@ -3185,13 +3600,24 @@ Object.assign(DECO, {
   floatplant: 'betta guppy frog medaka', mainrock: 'starfish urchin turban ray'
 });
 /* 사육 도우미: 실제로 기를 때 챙기는 것들. 꾸미기 화면에서 이 집 친구에게 무엇이 있고 없는지 보여 준다. */
+/* ---------- 소품 추가 셋째 묶음 (11/30): 길게 매달리는 덩굴과 가로 다리, 망 뚜껑, 갈라진 가지, 풀 · 꽃 · 큰 잎, 수액 나무, 흙 굴 ---------- */
+Object.assign(DECO, {
+  longvine: { n: '긴 덩굴 커튼', p: 70, w: 'bug' }, vinebridge: { n: '덩굴 다리', p: 80, w: 'bug' }, branchbridge: { n: '가로 나뭇가지', p: 70, w: 'bug' }, meshlid: { n: '망 뚜껑', p: 60, w: 'bug' },
+  ybranch: { n: '갈라진 큰 가지', p: 65, w: 'bug' }, foxtail: { n: '강아지풀', p: 35, w: 'bug' }, orchid: { n: '난초 화분', p: 60, w: 'bug' }, saptree: { n: '수액 나무', p: 75, w: 'bug' },
+  burrowden: { n: '흙 굴', p: 45, w: 'bug' }, taro: { n: '토란 잎', p: 50, w: 'bug' }, twigs: { n: '마른 가지 다발', p: 40, w: 'bug' }
+});
+(o => Object.keys(o).forEach(d => o[d].split(' ').forEach(id => { const s = spOf(id); if (s && s.likes.indexOf(d) < 0) s.likes.push(d); })))({
+  longvine: 'mantis king hangra violin stick', vinebridge: 'violin ghost flower wide', branchbridge: 'wide shield devil leaf', meshlid: 'small baby mantis', ybranch: 'wide king cicada kingstag',
+  foxtail: 'hangra small hopper longhop katydid', orchid: 'flower devil swallow blackswal cabwhite', saptree: 'sawstag kingstag flatstag rhino chafer deer giraffa', burrowden: 'molecr baby tiger',
+  taro: 'leaf ghost katydid', twigs: 'stick ghost leaf'
+});
 const HNEED = [
-  { k: 'hang', say: ['매달릴 데가 없어서 허물 벗기가 걱정돼.', '나는 거꾸로 매달려서 허물을 벗어. 가지나 그물이 있으면 좋겠어.', '높은 곳에 매달리고 싶은데 잡을 게 없어.'], who: s => s.hall === 'mantis', t: '매달릴 곳', has: ['branch', 'tallwood', 'leanwood', 'vine', 'meshnet', 'ladder'], tip: '사마귀는 거꾸로 매달려서 허물을 벗어요. 높은 곳에 가지나 그물이 꼭 있어야 해요.' },
-  { k: 'wood', ad: 1, say: ['뒤집히면 잡고 일어날 나무가 있으면 좋겠어.', '나무가 없으면 뒤집혔을 때 일어나기 힘들어.'], who: s => s.w === 'bug' && growKind(s).key === 'scarab', t: '잡고 일어날 나무', has: ['log', 'branch', 'leanwood', 'tallwood', 'bark'], tip: '풍뎅이와 사슴벌레는 뒤집히면 혼자 일어나기 힘들어요. 잡고 일어날 나무를 넣어 줘요.' },
+  { k: 'hang', say: ['매달릴 데가 없어서 허물 벗기가 걱정돼.', '나는 거꾸로 매달려서 허물을 벗어. 가지나 그물이 있으면 좋겠어.', '높은 곳에 매달리고 싶은데 잡을 게 없어.'], who: s => s.hall === 'mantis', t: '매달릴 곳', has: ['longvine', 'vinebridge', 'branchbridge', 'meshlid', 'ybranch', 'twigs', 'branch', 'tallwood', 'leanwood', 'vine', 'meshnet', 'ladder'], tip: '사마귀는 거꾸로 매달려서 허물을 벗어요. 높은 곳에 가지나 그물이 꼭 있어야 해요.' },
+  { k: 'wood', ad: 1, say: ['뒤집히면 잡고 일어날 나무가 있으면 좋겠어.', '나무가 없으면 뒤집혔을 때 일어나기 힘들어.'], who: s => s.w === 'bug' && growKind(s).key === 'scarab', t: '잡고 일어날 나무', has: ['log', 'branch', 'leanwood', 'tallwood', 'bark', 'ybranch', 'saptree'], tip: '풍뎅이와 사슴벌레는 뒤집히면 혼자 일어나기 힘들어요. 잡고 일어날 나무를 넣어 줘요.' },
   { k: 'dish', ad: 1, say: ['먹이를 놓을 접시가 있으면 좋겠어.', '먹이 접시가 있으면 톱밥이 덜 더러워질 거야.'], who: s => s.w === 'bug' && growKind(s).key === 'scarab', t: '먹이 접시', has: ['jellydish'], tip: '젤리를 접시에 놓아 주면 톱밥이 덜 더러워져요.' },
-  { k: 'hide', ad: 1, say: ['낮에는 어두운 데 숨어서 쉬고 싶어.', '숨을 곳이 없어서 마음이 안 놓여.'], who: s => s.w === 'bug' && growKind(s).key === 'scarab', t: '숨을 곳', has: ['cave', 'bark', 'cocohut', 'twighouse', 'leafpile'], tip: '낮에는 어두운 곳에 숨어서 쉬어요.' },
-  { k: 'flower', say: ['꽃이 있으면 꿀을 빨 수 있을 텐데.', '꽃이나 풀이 있으면 좋겠어.'], sayY: ['붙어서 쉴 풀이 있으면 좋겠어.', '풀이나 꽃이 있으면 좋겠어.'], who: s => s.w === 'bug' && growKind(s).key === 'lepi', t: '꽃과 풀', has: ['flower2', 'potplant', 'vine', 'grass'], tip: '애벌레는 잎을 먹고, 나비는 꽃에서 꿀을 빨아요.' },
-  { k: 'grass', say: ['붙어서 쉴 풀이나 가지가 있으면 좋겠어.', '숨을 풀이 없어서 허전해.'], who: s => s.w === 'bug' && ['nymph', 'hemi5', 'cicada', 'dragon'].indexOf(growKind(s).key) >= 0, t: '풀이나 가지', has: ['grass', 'potplant', 'branch', 'tallwood', 'vine', 'leanwood'], tip: '붙어서 쉬고 숨을 풀과 가지가 있으면 좋아요.' },
+  { k: 'hide', ad: 1, say: ['낮에는 어두운 데 숨어서 쉬고 싶어.', '숨을 곳이 없어서 마음이 안 놓여.'], who: s => s.w === 'bug' && growKind(s).key === 'scarab', t: '숨을 곳', has: ['cave', 'bark', 'cocohut', 'twighouse', 'leafpile', 'burrowden'], tip: '낮에는 어두운 곳에 숨어서 쉬어요.' },
+  { k: 'flower', say: ['꽃이 있으면 꿀을 빨 수 있을 텐데.', '꽃이나 풀이 있으면 좋겠어.'], sayY: ['붙어서 쉴 풀이 있으면 좋겠어.', '풀이나 꽃이 있으면 좋겠어.'], who: s => s.w === 'bug' && growKind(s).key === 'lepi', t: '꽃과 풀', has: ['flower2', 'potplant', 'vine', 'grass', 'orchid', 'foxtail', 'longvine', 'taro'], tip: '애벌레는 잎을 먹고, 나비는 꽃에서 꿀을 빨아요.' },
+  { k: 'grass', say: ['붙어서 쉴 풀이나 가지가 있으면 좋겠어.', '숨을 풀이 없어서 허전해.'], who: s => s.w === 'bug' && ['nymph', 'hemi5', 'cicada', 'dragon'].indexOf(growKind(s).key) >= 0, t: '풀이나 가지', has: ['grass', 'potplant', 'branch', 'tallwood', 'vine', 'leanwood', 'foxtail', 'taro', 'twigs', 'longvine', 'ybranch'], tip: '붙어서 쉬고 숨을 풀과 가지가 있으면 좋아요.' },
   { k: 'plant', say: ['수초가 있으면 숨기도 좋고 물도 깨끗해질 거야.', '수초 사이에서 쉬고 싶어.'], who: s => s.w === 'sea', t: '수초', has: ['wplant', 'rplant', 'eelgrass', 'tallplant', 'carpet', 'floatplant'], tip: '수초는 숨을 곳이 되고, 물을 깨끗하게 하는 데도 도움이 돼요.' },
   { k: 'filter', say: ['여과기가 있으면 물이 오래 깨끗할 거야.', '물속 찌꺼기를 걸러 줄 여과기가 있으면 좋겠어.'], who: s => s.w === 'sea', t: '여과기', has: ['spfilter'], tip: '여과기는 물속 찌꺼기를 걸러 물을 깨끗하게 지켜 줘요.' },
   { k: 'den', say: ['바닥에 숨을 곳이 있으면 마음이 편할 거야.', '숨을 굴이 하나 있으면 좋겠어.'], sayC: ['허물을 벗으면 몸이 말랑해서 숨을 곳이 꼭 필요해.', '숨을 굴이 하나 있으면 좋겠어.'], who: s => s.w === 'sea' && (s.life === 'crust' || s.zone === 'bottom'), t: '숨을 곳', has: ['pot', 'arch', 'claypipe', 'slatecave', 'barrel', 'stones', 'bigdrift', 'drift'], tip: '가재와 게는 허물을 벗은 뒤 몸이 말랑해서, 숨을 곳이 꼭 필요해요.' }
@@ -3273,6 +3699,42 @@ const TKG = {
   turtle: { all: ['나는 천천히, 하지만 꾸준히 자라.', '등딱지는 내 몸의 한 부분이야.'] },
   squish: { all: ['나는 뼈가 없어서 몸이 말랑해.'] }
 };
+/* 종마다의 말 (11/30, 출처를 확인한 내용만 — _dev\facts_1130.md) */
+const TKS = {
+  mantis: ['앞다리 사이가 주황색이면 사마귀, 노란색이면 왕사마귀야.', '우리나라 사마귀는 알집 속의 알로 겨울을 나고 봄에 깨어나.'],
+  king: ['내 뒷날개에는 붉은 자줏빛과 짙은 갈색 무늬가 있어.', '앞다리 사이가 노란색이면 왕사마귀야.', '겁을 줄 때는 몸을 세우고 날개를 펴고 앞다리를 들어.'],
+  hangra: ['내 앞다리 안쪽에는 검은 점이 있어. 겁을 줄 때 보여 줘.', '나는 풀밭을 좋아해.'],
+  wide: ['나는 나무 위나 숲 가장자리에서 살아.', '내 앞날개에는 흰 점이 하나씩 있어. 찾아봐!'],
+  small: ['나는 풀밭이나 숲 가장자리의 낮은 곳에서 살아.', '내 앞다리 안쪽에는 검은 무늬가 있어.'],
+  baby: ['나는 그늘진 숲 바닥의 낙엽 밑에서 살아.', '나는 사마귀 가운데 몸집이 아주 작은 편이야.'],
+  flower: ['나는 꽃처럼 생겨서, 꽃인 줄 알고 날아온 곤충을 잡아.', '나는 어릴 때 꽃을 더 닮았어.', '나는 동남아시아의 더운 숲에서 왔어.'],
+  ghost: ['나는 마른 잎처럼 생겨서 가만히 있으면 잘 안 보여.', '나는 아프리카에서 왔어.'],
+  violin: ['나는 가만히 기다렸다가 날아다니는 곤충을 잡아.', '바람에 흔들리는 나뭇가지처럼 몸을 흔들어.', '나는 인도 남쪽과 스리랑카에서 왔어.'],
+  devil: ['겁을 줄 때는 앞다리를 들어서 안쪽의 빨강, 하양, 파랑, 검정 무늬를 보여 줘.', '나는 파리나 나방처럼 날아다니는 곤충을 먹어.', '나는 동아프리카에서 왔어.'],
+  leaf: ['나는 마른 잎처럼 생겼어.', '놀라면 땅에 떨어져서 가만히 죽은 척하기도 해.', '나는 동남아시아의 숲에서 왔어.'],
+  shield: ['내 앞가슴은 옆으로 넓게 퍼져서 잎처럼 보여.'],
+  ladybug: ['놀라면 다리를 오므리고 죽은 척해.', '위험하면 다리 마디에서 쓴맛 나는 노란 즙을 내.'],
+  tiger: ['나는 너무 빨리 달려서, 달리다 멈춰서 다시 보고 또 달려.', '사람이 다가오면 조금 앞으로 날아가 앉기를 되풀이해. 길을 안내하는 것 같아서 길앞잡이야.'],
+  swallow: ['애벌레 때는 건드리면 머리 뒤에서 냄새 나는 뿔을 내밀었어.', '나비는 젖은 땅에서 물을 마시기도 해.', '비가 오면 잎 아래에 날개를 접고 매달려.'],
+  blackswal: ['나비는 젖은 땅에서 물을 마시기도 해.', '비가 오면 잎 아래에 날개를 접고 매달려.'],
+  cabwhite: ['날개를 펴고 햇볕을 쬐기도 해.', '비가 오면 잎 아래에 날개를 접고 매달려.'],
+  silkmoth: ['나는 날개가 있어도 날지 못해.', '애벌레 때는 머리를 이리저리 흔들면서 실을 토해 고치를 지었어.'],
+  longhop: ['뒷다리 끝을 모아 잡으면 방아를 찧듯 몸을 끄덕끄덕해. 그래서 방아깨비야.', '수컷은 날 때 날개가 부딪쳐서 따다닥 소리가 나.'],
+  katydid: ['나는 앞날개를 서로 비벼서 울어.', '앞다리로 긴 더듬이를 끌어내려서 닦아.'],
+  stick: ['나뭇가지처럼 꼼짝 않고 굳어 있을 수 있어.', '바람에 흔들리는 가지처럼 몸을 흔들기도 해.'],
+  molecr: ['삽 같은 앞다리로 굴을 파.', '물에 빠지면 헤엄쳐서 나오고, 밤에는 날기도 해.'],
+  cicada: ['매미는 수컷만 울어.', '애벌레는 해가 진 뒤에 땅에서 나와 나무에 올라가서 날개돋이를 해.', '나는 나무즙을 빨아 먹어.'],
+  reddrag: ['더울 때는 배 끝을 해 쪽으로 세워서 햇볕을 덜 받아.', '물속에서 살던 어린 시절에는 접어 둔 아랫입술을 쭉 뻗어서 먹이를 잡았어.'],
+  kingdrag: ['더울 때는 배 끝을 해 쪽으로 세워서 햇볕을 덜 받아.', '물속에서 살던 어린 시절에는 접어 둔 아랫입술을 쭉 뻗어서 먹이를 잡았어.'],
+  sawstag: ['나는 해가 진 뒤부터 새벽까지 참나무 수액을 먹으러 다녀.'], kingstag: ['나는 해가 진 뒤부터 새벽까지 참나무 수액을 먹으러 다녀.'], flatstag: ['나는 해가 진 뒤부터 새벽까지 참나무 수액을 먹으러 다녀.'],
+  rhino: ['나는 해가 진 뒤부터 새벽까지 참나무 수액을 먹으러 다녀.'],
+  chafer: ['나는 딱지날개를 닫은 채로, 옆 틈으로 속날개만 내밀어서 날아.'], deer: ['나는 딱지날개를 닫은 채로, 옆 틈으로 속날개만 내밀어서 날아.'],
+  jewelbug: ['어릴 때는 잎 뒷면에 여럿이 모여 지냈어.', '건드리면 냄새 나는 물질을 내.'],
+  strider: ['다리로 물결을 느껴서 물에 빠진 벌레를 찾아내.', '뾰족한 입을 꽂아서 즙을 빨아 먹어.'],
+  firefly: ['애벌레 때는 물속에서 다슬기나 물달팽이를 먹고 자랐어.']
+};
+
+Object.assign(TKG.mantis, { all: TKG.mantis.all.concat(['나는 고개를 돌려서 주위를 살필 수 있어.', '사마귀는 서로 잡아먹을 수 있어서, 원래는 한 마리씩 따로 살아.', '나는 가지나 천장에 매달려서 허물을 벗어.', '나는 잎에 맺힌 물방울을 마셔.']), young: TKG.mantis.young.concat(['날개가 없는 어린 사마귀는 가고 싶은 곳을 겨냥해서 뛰어 건너.']) });
 const tkGroup = sp => {
   const id = sp.id, L = sp.life;
   if (sp.hall === 'mantis') return 'mantis';
@@ -3302,7 +3764,22 @@ function tkQuiz(p, i) {
   if (fav.length && i.eats) q.push(['내가 제일 좋아하는 먹이는 뭘까?', josa(FOOD[fav[0]].n, '이', '가') + ' 제일 좋아!', () => { fav.forEach(f => know(sp, i.adult, f, 3)); save(); }]);
   return q.length ? pick(q) : null;
 }
-const tkName = () => { const n = S.name; return n ? n + (jong(n) ? '아' : '야') : ''; };
+/* 아이를 부르는 말: 아빠 화면에서 정한 이름과 별명을 번갈아 쓴다(코드에는 이름을 넣지 않는다).
+   부를 때: 다온 → 다온아, 박사 → 박사야, 찍찍이 → 찍찍아 / 가리킬 때: 다온 → 다온이, 박사 → 박사 */
+const tkWho = () => { const a = (S.name ? [S.name, S.name] : []).concat(S.nick || []); return a.length ? pick(a) : ''; };
+const tkVoc = n => !n ? '' : (n.length > 2 && n.slice(-1) === '이' && jong(n.slice(0, -1)) ? n.slice(0, -1) + '아' : n + (jong(n) ? '아' : '야'));
+const tkName = () => tkVoc(tkWho());
+const tkFillWho = (t, n) => t.replace(/\{call\}/g, tkVoc(n)).replace(/\{whoI\}/g, n + (jong(n) ? '이' : '')).replace(/\{who\}/g, n);
+Object.assign(TK, {
+  helloName: ['{call}~~ 왔구나!', '{call}~~! 기다리고 있었어.', '우리 {whoI} 왔다! 어서 와.', '{call}~ 오늘도 보고 싶었어.', '와, {whoI}다! 나 여기 있어!', '{call}~~ 이리 와서 나 좀 봐!', '{who}! {who}! 여기야, 여기!',
+    '{call}, 오늘은 뭐 하고 놀았어?', '어, {who} 발소리다! 반가워.', '{call}~ 오늘도 같이 놀자!', '{who} 대원, 어서 와! 탐험대가 다 모였어.', '{call}! 네가 오니까 힘이 나.', '{call}~~ 나 오늘도 잘 있었어!', '우리 {whoI}, 오늘도 와 줬네. 고마워!',
+    '{call}~ 나 조금 더 큰 것 같지 않아?', '기다렸어, {call}! 오늘은 무슨 얘기 해 줄 거야?'],
+  echoName: ['{call}~~!', '{whoI}다!', '안녕, {call}!', '{call}~ 나도 여기 있어!', '{who}! {who}!', '어서 와, {call}!', '우리 {whoI} 왔다!'],
+  backName: ['{call}~~ 어디 갔다 왔어? 보고 싶었어!', '{call}! 오랜만이야. 그동안 잘 지냈어?', '우리 {whoI} 왔다! 얼마나 기다렸는데.'],
+  thanksName: ['고마워, {call}!', '{call}, 네가 최고야!', '역시 우리 {whoI}!'],
+  hatchedName: ['안녕, {call}! 나 방금 깨어났어.', '네가 {whoI}구나! 돌봐 줘서 고마워.']
+});
+const tkCallLine = key => { const n = tkWho(); return n ? tkFillWho(tkFresh(TK[key]), n) : ''; };
 function tkFresh(list) {                                    // 최근에 하지 않은 말을 고른다
   const said = S.said || (S.said = []), fresh = list.filter(t => said.indexOf(t) < 0), t = pick(fresh.length ? fresh : list);
   said.push(t); if (said.length > 60) said.splice(0, said.length - 60); return t;
@@ -3315,20 +3792,22 @@ function petLine(p, kind, ctx) {
   if (kind === 'grew') {
     if (still) return { t: (ctx && ctx.how) + '!', ms: 4200 };
     const first = a[p.si - 1] && a[p.si - 1].ph === 'egg';
+    if (first && tkWho() && Math.random() < 0.5) return { t: tkCallLine('hatchedName'), ms: 4400 };
     return out(tkFresh(first ? TK.hatched : i.adult ? TK.adult : p.shed === today() ? TK.molted : TK.grown), { ms: 4400 });
   }
   if (still) return null;
   if (kind === 'touch') return out(tkFresh(w === 'sea' ? TK.hi.concat(TK.touch.slice(4)) : TK.touch));
   if (kind === 'moved') return out(tkFresh(TK.moved));
   if (kind === 'perch') return out(tkFresh(ctx && ctx.in ? TK.hide : TK.perch.concat(TK.hide.slice(0, 2))));
-  const mine = (grp.all || []).concat(i.adult ? grp.adult || [] : grp.young || []);
+  const mine = (grp.all || []).concat(i.adult ? grp.adult || [] : grp.young || [], (i.adult || sp.hall === 'mantis') ? TKS[sp.id] || [] : []);   // 종별 말은 어른의 이야기가 많아서 어른만 (사마귀는 어릴 때도 같은 모습)
   const hungry = i.eats && !i.fed, dry = !i.wet, liked = likesEnv(p);
   if (kind === 'enter') {
     const last = S.stamps.length > 1 ? S.stamps[S.stamps.length - 2] : null, gap = last ? dayGap(last, today()) : 0, md = S.mday.d === today() ? S.mday : {};
     const subj = ['m', 's', 'k'].filter(k => md[k]).map(k => SUBJ[k].n);
-    if (gap >= 3 && Math.random() < 0.7) return out(tkFresh(TK.back));
+    if (gap >= 3 && Math.random() < 0.7) return tkWho() && Math.random() < 0.6 ? { t: tkCallLine('backName') } : out(tkFresh(TK.back));
     if (subj.length === 3 && Math.random() < 0.6) return out(tkFresh(TK.learnAll));
     if (subj.length && Math.random() < 0.4) return out(tkFresh(TK.learnOne).replace('{subj}', pick(subj)));
+    if (tkWho() && Math.random() < 0.6) return { t: tkCallLine('helloName') };
     const night = hr >= 21 || hr < 5;
     if (night && tkGroup(sp) === 'nbeetle' && i.adult && Math.random() < 0.6) return out(tkFresh(TK.nightowl));
     const pool = hr >= 5 && hr < 11 ? TK.morning : hr >= 17 && hr < 21 ? TK.evening : night ? TK.night : [];
@@ -6731,7 +7210,7 @@ function GameResult(g, score, win, stat) {
   rec.n++; if (isBest) rec.best = score;
   let found = null; const hit = (stat && stat.hit) || 0, tot = hit + ((stat && stat.miss) || 0), acc = tot ? hit / tot : 1, accOk = tot < 4 || acc >= GACC;
   if (tot >= 4) rec.acc = (rec.acc || []).concat(Math.round(acc * 100)).slice(-5);   // 최근 다섯 판의 정확도
-  if (score >= tgt && !had && accOk) { day[g.k] = 1; found = discover(false); }      // 목표를 넘기면 채집 기회 (과목마다 하루 한 번)
+  if (score >= tgt && !had && accOk) { day[g.k] = 1; found = giveTicket(false); }      // 목표를 넘기면 채집 기회 (과목마다 하루 한 번)
   /* 게임 용돈: 목표를 넘기면 20원, 하나도 안 틀리고 넘기면 30원. 과목마다 하루 한 번(먼저 20원을 받았어도 그날 만점을 받으면 10원을 더 준다). */
   const clear = score >= tgt && accOk, perfect = clear && tot >= 4 && hit === tot, pay = clear ? (perfect ? 30 : 20) : 0, mk = '$' + g.k, paid = day[mk] || 0, add = Math.max(0, pay - paid);
   if (add) { day[mk] = pay; money(add, SUBJ[g.k].n + ' 게임 ' + (perfect ? '만점' : '목표 달성')); }
@@ -7148,6 +7627,7 @@ function discover(sure) {
 }
 function foundCard(r) {
   if (!r) return null;
+  if (r.tix) return ticketCard(r);
   if (r.sp) return el('div', 'reward', '<div class="rl">' + (r.ticket ? '닷새 학습 보상! 희귀한 친구를 발견했어요!' : '새 친구를 발견했어요!') + '</div><div class="re">' + pic(r.sp.img || r.sp.id) + '</div><b>' + r.sp.n + ' <span style="color:' + RAR[r.sp.r].c + '">' + RAR[r.sp.r].s + '</span></b><p>이제 ' + WORLD[r.sp.w].n + ' 상점에서 데려올 수 있어요.</p>');
   return el('div', 'reward', '<div class="rl">채집 선물!</div><div class="re">' + pic(r.food) + '</div><b>' + FOOD[r.food].n + ' 1개</b><p>박물관 가방에 넣어 두었어요.</p>');
 }
@@ -7316,12 +7796,16 @@ function Museum() {
   musBar(r, '🏛️ ' + (S.name ? S.name + '의 ' : '나만의 ') + '박물관');
   const up = rankUp(); r.append(rankPlate());
   if (up) { r.append(el('div', 'mevent', '🎉 박물관 등급이 올랐어요! <b>' + up.k.n + '</b> · ' + pic('coin', 'incoin') + ' +' + won(up.gift))); SFX.win(); }
+  { const live = S.pets.filter(p => { const i = petInfo(p); return !i.egg && !i.pupa; }), t = live.length && tkCallLine('helloName');   // 박물관에 들어오면 키우는 친구가 이름을 부르며 반긴다
+    if (t) { const p = pick(live), sp = spOf(p.sp), g = el('div', 'mgreet', '<span class="mgpic">' + petPic(p) + '</span><span class="mgbub">' + t + '</span>'); r.append(g); setTimeout(() => { if (g.isConnected) TTS.pet(t, petVoice(p)); }, 500); } }
   if (ev.length) { const box = el('div', 'mevent'); ev.forEach(e => box.append(el('div', '', '🎉 <b>' + spOf(e.p.sp).n + '</b> — ' + e.how + '!'))); r.append(box); SFX.win(); }
   ['bug', 'sea'].forEach(w => {
     const mine = S.pets.filter(p => spOf(p.sp).w === w), hungry = mine.filter(p => { const i = petInfo(p); return i.eats && !i.fed; }).length;
     const b = el('button', 'wgate w-' + w, '<div class="wg1"><b>' + (w === 'bug' ? '🌿 ' : '🌊 ') + WORLD[w].n + '</b><small>' + (mine.length ? '키우는 친구 ' + mine.length + '마리' + (hungry ? ' · 배고픈 친구 ' + hungry + '마리' : '') : '알을 데려와 키워 보세요') + '</small><small>도감 ' + SPEC.filter(s => s.w === w && S.dex.indexOf(s.id) >= 0).length + ' / ' + SPEC.filter(s => s.w === w).length + '종</small></div>' + pic(mine.length ? (spOf(mine[0].sp).img || mine[0].sp) : WORLD[w].v, 'wgp'));
     b.style.backgroundImage = 'url(' + IMG[w === 'bug' ? 'habbg' : 'seabg'] + ')'; b.onclick = () => { CW = w; Zoo(); }; r.append(b);
   });
+  { const n = (S.tix || []).length, xb = el('button', 'xgate', '<span class="xg-i">🧭</span><span class="xg-t"><b>탐험 나가기</b><small>' + (n ? '탐험권 ' + n + '장 · 새 친구를 찾으러 가요' : '공부나 게임을 하면 탐험권이 생겨요') + '</small></span>' + (n ? '<em>' + n + '</em>' : ''));
+    xb.onclick = () => Explore(); r.append(xb); }
   const nav = el('nav', 'mnav n3');
   [['gold', '전시관', HallScreen], ['mantis', '도감', Dex], ['<span class="emo">📅</span>', '출석', Stamps]].forEach(n => { const b = el('button', '', (n[0].charAt(0) === '<' ? n[0] : pic(n[0])) + '<span>' + n[1] + '</span>'); b.onclick = n[2]; nav.append(b); });
   r.append(nav);
@@ -7517,11 +8001,11 @@ function Dex() {
 
 const BHV = {
   // ---- 곤충관 ----
-  mantis: { gait: 'stalk', acts: [['strike', 3], ['groom', 3], ['sway', 3], ['threat', 1], ['look', 2]], fly: 0.1, hang: 1, wb: 1 },
-  stag: { gait: 'walk', acts: [['jaw', 4], ['rear', 2], ['feel', 2]], fly: 0.05, duel: 1, dish: 1, wb: 1 },
-  rhino: { gait: 'walk', acts: [['horn', 4], ['feel', 2], ['dig', 1]], fly: 0.05, duel: 1, dish: 1, wb: 1 },
-  chafer: { gait: 'walk', acts: [['feel', 3], ['dig', 1]], fly: 0.14, dish: 1, wb: 1 },
-  ladybug: { gait: 'walk', acts: [['feel', 2], ['clean', 2]], fly: 0.1, topfly: 1, wb: 1 },
+  mantis: { gait: 'stalk', acts: [['strike', 3], ['groom', 2], ['antenna', 2], ['foot', 1], ['sway', 2], ['ambush', 2], ['threat', 1], ['look', 2]], fly: 0.1, hang: 1, wb: 1 },
+  stag: { gait: 'walk', acts: [['jaw', 4], ['rear', 2], ['feel', 2], ['dig', 1], ['rest', 1], ['look', 1]], fly: 0.05, duel: 1, dish: 1, wb: 1 },
+  rhino: { gait: 'walk', acts: [['horn', 4], ['feel', 2], ['dig', 1], ['rest', 1]], fly: 0.05, duel: 1, dish: 1, wb: 1 },
+  chafer: { gait: 'walk', acts: [['feel', 3], ['dig', 1], ['rest', 1]], fly: 0.14, dish: 1, wb: 1 },
+  ladybug: { gait: 'walk', acts: [['feel', 2], ['clean', 2], ['rest', 1]], fly: 0.1, topfly: 1, wb: 1 },
   firefly: { gait: 'walk', acts: [['glow', 5]], fly: 0.25, wb: 1 },
   tiger: { gait: 'dash', acts: [['look', 3]], fly: 0.1, wb: 1 },
   bfly: { gait: 'flap', acts: [['wings', 5], ['sip', 2]] },
@@ -7535,7 +8019,7 @@ const BHV = {
   stick: { gait: 'creep', acts: [['sway', 6]], hang: 1 },
   digger: { gait: 'walk', acts: [['dig', 5]] },
   cicada: { gait: 'walk', acts: [['sing', 5]], fly: 0.3, wb: 1, ono: { sing: '맴맴~' } },
-  dragon: { gait: 'dart', acts: [['hover', 4], ['look', 2]] },
+  dragon: { gait: 'dart', acts: [['hover', 4], ['look', 2], ['obelisk', 3]] },
   naiad: { gait: 'creep', acts: [['feel', 2]] },
   // ---- 수중관 ----
   fish: { gait: 'swim', tail: 56, acts: [['gulp', 5], ['peck', 2]] },
@@ -7596,11 +8080,38 @@ const ACT = {
   glow: { ms: 4200 }, wings: { ms: 3600 }, sip: { ms: 2800, ono: '쪽쪽' }, buzz: { ms: 2200, ono: '파르르' }, munch: { ms: 2600, ono: '아삭아삭' }, rearup: { ms: 1800 }, curl: { ms: 2000 },
   sing: { ms: 3800, ono: '♪' }, hover: { ms: 2600 }, lick: { ms: 3200, ono: '쩝쩝' }, flipped: { ms: 2600, ono: '버둥버둥' }, push: { ms: 2400, ono: '영차!' },
   gulp: { ms: 2400, ono: '뻐끔' }, peck: { ms: 1800, ono: '콕콕' }, flare: { ms: 2400 }, sift: { ms: 2600 }, gills: { ms: 3000 }, puff: { ms: 2600, ono: '빵!' }, bury: { ms: 3600 }, fin: { ms: 1600 }, fins: { ms: 2600 },
-  pick: { ms: 2400, ono: '냠냠' }, eatm: { ms: 2600, ono: '냠냠' }, flick: { ms: 700 }, claw: { ms: 2000, ono: '척!' }, froth: { ms: 2400, ono: '뽀글뽀글' }, tuck: { ms: 2400, ono: '쏙!' }, arms: { ms: 3000 }, color: { ms: 4000 }, croak: { ms: 2600, ono: '개굴!' }, neck: { ms: 2600 }, happy: { ms: 1100 }
+  pick: { ms: 2400, ono: '냠냠' }, eatm: { ms: 2600, ono: '냠냠' }, flick: { ms: 700 }, claw: { ms: 2000, ono: '척!' }, froth: { ms: 2400, ono: '뽀글뽀글' }, tuck: { ms: 2400, ono: '쏙!' }, arms: { ms: 3000 }, color: { ms: 4000 }, croak: { ms: 2600, ono: '개굴!' }, neck: { ms: 2600 }, happy: { ms: 1100 },
+  drink: { ms: 2400, ono: '홀짝' }, antenna: { ms: 2100, ono: '쓱쓱' }, foot: { ms: 2400, ono: '쓱쓱' }, ambush: { ms: 3400 }, lookup: { ms: 1500 }, stalk: { ms: 2000 }, jump: { ms: 1500 }, rest: { ms: 4200 }, playdead: { ms: 3000, ono: '발라당' }, obelisk: { ms: 3400 }, pound: { ms: 2300, ono: '끄덕끄덕' }
 };
 
 /* 버릇을 하면서 하는 말. '갈래.버릇' 이 있으면 그것을, 없으면 '버릇' 을 쓴다. 확인된 사실만. */
 const TKA = {
+  rest: ['다리를 오므리고 쉬는 중이야.', '잠깐 쉬어야지.'],
+  'stag.rest': ['가만히 쉬는 중이야. 나는 해가 진 뒤에 움직이는 걸 좋아해.'], 'rhino.rest': ['가만히 쉬는 중이야. 나는 해가 진 뒤에 움직이는 걸 좋아해.'],
+  playdead: ['(죽은 척하는 중…) 놀라면 다리를 오므리고 죽은 척해.', '쉿, 나 죽은 척하는 중이야. 다리 마디에서 쓴맛 나는 노란 즙도 나와.'],
+  obelisk: ['더울 때는 배 끝을 해 쪽으로 세워. 그러면 햇볕을 덜 받아.'],
+  pound: ['끄덕끄덕! 뒷다리 끝을 모아 잡으면 방아를 찧듯 움직여. 그래서 방아깨비야.'],
+  dash: ['다다다! 너무 빨리 달려서, 멈춰서 다시 보고 또 달려.'],
+  'bfly.drink': ['나비는 젖은 땅에서 물을 마시기도 해.'],
+  antenna: ['앞다리로 더듬이를 당겨서 입으로 닦는 중이야.', '더듬이를 깨끗이 닦아야지. 쓱쓱.'],
+  foot: ['다리와 발을 입으로 가져가서 닦는 중이야.', '발끝까지 꼼꼼히 닦아야지.'],
+  ambush: ['쉿! 가만히 기다리는 중이야.', '움직이지 않고 기다리다가, 먹이가 가까이 오면 휙!', '나는 기다리기 대장이야.'],
+  gaze: ['응? 뭐가 움직였어!', '나는 고개를 돌려서 이쪽저쪽을 살필 수 있어.', '움직이는 건 놓치지 않아.'],
+  hunt: ['먹이다! 살금살금…', '쉿, 살금살금 다가가는 중이야.', '움직이는 먹이를 보면 눈이 번쩍 떠져.'],
+  caught: ['잡았다! 앞다리로 꽉!', '휙! 봤어? 눈 깜짝할 사이야!'],
+  'mantis.meet': ['어, 너무 가까워! 저리 가.', '우리 사마귀는 혼자 지내는 걸 좋아해.', '가까이 오지 마! 나 커 보이지?'],
+  'mantis.jump': ['폴짝! 가고 싶은 데를 겨냥해서 뛰는 거야.', '나는 아직 날개가 없어서 뛰어서 건너가.'],
+  'mantis.drink': ['홀짝, 잎에 맺힌 물방울을 마셔.', '사마귀는 물방울을 핥아서 물을 마셔.'],
+  'mantis.spanwalk': ['거꾸로 매달려서도 잘 걸어 다녀.', '덩굴 아래로 걸어가는 중이야.'],
+  rainstart: ['어, 비 온다! 숨자!', '빗방울이다! 어서 숨을 곳을 찾아야지.', '비가 오네. 젖기 전에 숨어야겠어.', '톡, 톡… 비다! 비를 피하자.'],
+  'mantis.rainstart': ['비다! 잎 아래로 가서 매달려야지.', '빗방울이다! 어서 숨을 곳을 찾아야지.'],
+  snowstart: ['와, 눈이다! 추우니까 숨어야지.', '눈이 온다! 숨을 곳으로 들어가자.'],
+  rainhide: ['여기 있으면 비를 안 맞아.', '비가 그칠 때까지 여기서 기다릴래.', '휴, 비를 피했다.'],
+  raindug: ['흙 속으로 쏙! 여기는 비가 안 들어와.', '비 올 땐 흙 속이 제일이야.'],
+  rainwait: ['빗소리가 좋다. 톡톡톡.', '비가 언제 그치려나?', '비 오는 날은 가만히 쉬는 날이야.'],
+  noshelter: ['숨을 데가 없어… 비를 피할 곳을 놓아 줄래?', '비를 피할 데가 없어. 낙엽 더미나 동굴이 있으면 좋겠어.', '비 맞기 싫어… 숨을 곳이 있으면 좋겠어.'],
+  rainend: ['비가 그쳤다! 이제 나가도 되겠어.', '와, 비가 그쳤어. 공기가 상쾌해!', '비 그쳤다! 잎에 물방울이 맺혔어.'],
+  drink: ['홀짝, 잎에 맺힌 물방울을 마셔.', '비 온 뒤 물방울은 시원해.'],
   strike: ['휙! 사냥 연습 중이야.', '앞다리를 이렇게 휙 뻗어서 먹이를 잡아.', '봤어? 눈 깜짝할 사이야!'],
   'waterbug.strike': ['앞다리로 먹이를 꽉 붙잡아.'],
   groom: ['앞다리를 깨끗이 닦는 중이야.', '사냥하는 앞다리는 늘 깨끗해야 해.'],
@@ -7699,7 +8210,7 @@ const POSE = {
   }
 };
 function poseOf(a, name) {
-  const P = a.info.adult && !a.el.classList.contains('soft') && POSE[a.p.sp], f = P && P[name];   // 갓 어른이 된 날(색이 연한 날)은 원래 그림만 쓴다
+  const P = !a.el.classList.contains('soft') && (a.info.adult ? POSE[a.p.sp] : a.pk && POSE[a.pk]), f = P && P[name];   // 어린 사마귀(a.pk)는 따로 그린 자세를 쓴다   // 갓 어른이 된 날(색이 연한 날)은 원래 그림만 쓴다
   return f && f.every(x => !x[0] || IMG[x[0]]) ? f : null;
 }
 function poseShow(a, f) {
@@ -7781,6 +8292,7 @@ Object.assign(POSE, {
     walk: [['betta_p3', 200, 1.085, 4, 2], ['betta_p1', 150, 1.000, 0, 0], ['betta_p4', 200, 0.744, -13, 7], ['betta_p1', 150, 1.000, 0, 0]]
   },
   blackswal: {
+    drink: [['blackswal_p6', 0, 1.024, 5, 24]],
     fly: [['blackswal_p4', 150, 1.131, 7, 4], ['blackswal_p5', 150, 1.048, 3, 5]],
     idle: [['blackswal_p1', 0, 1.000, 0, 0]],
     look: [['blackswal_p8', 0, 1.119, 4, 11, 1]],
@@ -7797,6 +8309,7 @@ Object.assign(POSE, {
     walk: [['bluetang_p3', 200, 1.060, 3, 2], ['bluetang_p1', 150, 1.000, 0, 0], ['bluetang_p4', 200, 0.774, -11, 13], ['bluetang_p1', 150, 1.000, 0, 0]]
   },
   cabwhite: {
+    drink: [['cabwhite_p6', 0, 1.000, 1, 18]],
     fly: [['cabwhite_p4', 150, 1.111, 1, 8], ['cabwhite_p5', 150, 1.056, 10, -4]],
     idle: [['cabwhite_p1', 0, 1.000, 0, 0]],
     look: [['cabwhite_p8', 0, 1.278, 15, -10, 1]],
@@ -7883,6 +8396,15 @@ Object.assign(POSE, {
     swim: [['cuttle_p2', 260, 0.958, 2, 9], ['cuttle_p3', 260, 0.937, 0, 6]],
     walk: [['cuttle_p2', 260, 0.958, 2, 9], ['cuttle_p3', 260, 0.937, 0, 6]]
   },
+  dbeetle: {
+    gulp: [['dbeetle_p4', 0, 0.546, 4, 18, 1]],
+    idle: [['dbeetle_p1', 0, 1.000, 0, 0]],
+    look: [['dbeetle_p7', 0, 0.876, 8, 18, 1]],
+    munch: [['dbeetle_p6', 0, 0.887, 1, 8]],
+    swim: [['dbeetle_p2', 180, 0.835, -1, 1], ['dbeetle_p3', 180, 1.103, 6, -11]],
+    turn: [['dbeetle_p8', 0, 0.938, 5, 22]],
+    walk: [['dbeetle_p2', 180, 0.835, -1, 1], ['dbeetle_p3', 180, 1.103, 6, -11]]
+  },
   deer: {
     dig: [['deer_p7', 0, 0.847, 0, 0]],
     feel: [['deer_p6', 320, 0.953, -3, 0], ['deer_p1', 260, 1.000, 0, 0]],
@@ -7939,6 +8461,13 @@ Object.assign(POSE, {
     strike: [['flower_p1', 110, 1.000, 0, 0], ['flower_p2', 250, 1.241, -15, 0], ['flower_p1', 140, 1.000, 0, 0]],
     threat: [['flower_p3', 0, 0.795, -14, 0, 1]],
     walk: [['flower_p7', 300, 1.217, 0, 0], ['flower_p1', 300, 1.000, 0, 0]]
+  },
+  frog: {
+    croak: [['frog_p4', 300, 1.014, 2, 0], ['frog_p1', 220, 1.000, 0, 0]],
+    idle: [['frog_p1', 0, 1.000, 0, 0]],
+    look: [['frog_p7', 0, 0.958, -1, 0, 1]],
+    munch: [['frog_p6', 400, 1.127, -7, 0], ['frog_p1', 300, 1.000, 0, 0]],
+    walk: [['frog_p2', 180, 1.070, 0, 0], ['frog_p3', 340, 1.408, 6, 10]]
   },
   ghost: {
     eatm: [['ghost_p2', 320, 1.293, -13, 0], ['ghost_p6', 2300, 0.947, -1, 0, 1]],
@@ -8040,7 +8569,8 @@ Object.assign(POSE, {
     hover: [['kingdrag_p2', 70, 0.988, 9, -40], ['kingdrag_p4', 70, 1.157, 2, -60], ['kingdrag_p3', 70, 1.000, 10, -38], ['kingdrag_p4', 70, 1.157, 2, -60]],
     idle: [['kingdrag_p1', 0, 1.000, 0, 0]],
     look: [['kingdrag_p6', 0, 1.072, 0, -18, 1]],
-    munch: [['kingdrag_p5', 0, 1.072, -1, -5]]
+    munch: [['kingdrag_p5', 0, 1.072, -1, -5]],
+    obelisk: [['kingdrag_p7', 0, 0.880, 3, -16, 1]]
   },
   kingstag: {
     flipped: [['kingstag_p7', 0, 0.809, -1, 0]],
@@ -8125,6 +8655,13 @@ Object.assign(POSE, {
     turn: [['mandarin_p7', 0, 0.681, 1, 10]],
     walk: [['mandarin_p3', 200, 1.044, 2, -4], ['mandarin_p1', 150, 1.000, 0, 0], ['mandarin_p4', 200, 0.901, -5, 7], ['mandarin_p1', 150, 1.000, 0, 0]]
   },
+  marsh: {
+    feel: [['marsh_p3', 700, 1.095, -7, 0], ['marsh_p1', 500, 1.000, 0, 0]],
+    idle: [['marsh_p1', 0, 1.000, 0, 0]],
+    look: [['marsh_p6', 0, 0.845, 8, 0, 1]],
+    munch: [['marsh_p5', 0, 0.821, 8, 0]],
+    walk: [['marsh_p4', 800, 1.119, 2, 0], ['marsh_p1', 800, 1.000, 0, 0]]
+  },
   medaka: {
     gulp: [['medaka_p2', 420, 0.954, -2, 1, 1], ['medaka_p1', 380, 1.000, 0, 0, 1]],
     idle: [['medaka_p1', 800, 1.000, 0, 0], ['medaka_p4', 420, 0.828, -9, 20], ['medaka_p1', 800, 1.000, 0, 0], ['medaka_p3', 420, 1.023, 1, 10]],
@@ -8142,6 +8679,16 @@ Object.assign(POSE, {
     swim: [['minnow_p3', 200, 1.011, 1, 4], ['minnow_p1', 150, 1.000, 0, 0], ['minnow_p4', 200, 0.920, -4, 25], ['minnow_p1', 150, 1.000, 0, 0]],
     turn: [['minnow_p7', 0, 0.682, -5, 11]],
     walk: [['minnow_p3', 200, 1.011, 1, 4], ['minnow_p1', 150, 1.000, 0, 0], ['minnow_p4', 200, 0.920, -4, 25], ['minnow_p1', 150, 1.000, 0, 0]]
+  },
+  mnym: {
+    ambush: [['mnym_p6', 0, 1.013, -20, 0, 1]],
+    groom: [['mnym_p5', 520, 1.027, -3, 0, 1], ['mnym_p1', 340, 1.000, 0, 0, 1]],
+    idle: [['mnym_p1', 0, 1.000, 0, 0]],
+    jump: [['mnym_p6', 300, 1.013, -20, 0, 1], ['mnym_p4', 5000, 1.467, -2, -14]],
+    look: [['mnym_p8', 0, 1.053, -3, 0, 1]],
+    strike: [['mnym_p1', 110, 1.000, 0, 0], ['mnym_p2', 250, 1.333, -12, 0], ['mnym_p1', 140, 1.000, 0, 0]],
+    threat: [['mnym_p3', 0, 0.813, -15, 0, 1]],
+    walk: [['mnym_p7', 300, 1.347, 3, 0], ['mnym_p1', 300, 1.000, 0, 0]]
   },
   molecr: {
     dig: [['molecr_p2', 260, 0.909, -1, 0], ['molecr_p3', 260, 0.990, -2, 0]],
@@ -8162,6 +8709,14 @@ Object.assign(POSE, {
     idle: [['octopus_p1', 0, 1.000, 0, 0]],
     look: [['octopus_p6', 0, 1.052, -1, 0, 1]],
     walk: [['octopus_p3', 420, 1.299, 0, 0], ['octopus_p4', 420, 0.870, -5, 0]]
+  },
+  pondturtle: {
+    gulp: [['pondturtle_p2', 0, 0.947, 0, 0, 1]],
+    idle: [['pondturtle_p1', 0, 1.000, 0, 0]],
+    look: [['pondturtle_p6', 0, 0.936, 3, 0, 1]],
+    munch: [['pondturtle_p7', 0, 0.936, -2, 0]],
+    neck: [['pondturtle_p2', 0, 0.947, 0, 0, 1]],
+    walk: [['pondturtle_p4', 450, 1.000, 0, 0], ['pondturtle_p5', 450, 1.000, 0, 0]]
   },
   puffer: {
     gulp: [['puffer_p2', 420, 1.000, 0, 0, 1], ['puffer_p1', 380, 1.000, 0, 0, 1]],
@@ -8186,7 +8741,8 @@ Object.assign(POSE, {
     hover: [['reddrag_p2', 70, 0.815, -2, 2], ['reddrag_p4', 70, 1.033, -9, -55], ['reddrag_p3', 70, 0.870, 1, -2], ['reddrag_p4', 70, 1.033, -9, -55]],
     idle: [['reddrag_p1', 0, 1.000, 0, 0]],
     look: [['reddrag_p6', 0, 0.967, -4, 2, 1]],
-    munch: [['reddrag_p5', 0, 0.946, -5, 5]]
+    munch: [['reddrag_p5', 0, 0.946, -5, 5]],
+    obelisk: [['reddrag_p7', 0, 0.500, -16, 5, 1]]
   },
   rhino: {
     flipped: [['rhino_p6', 0, 0.912, -4, 0]],
@@ -8205,6 +8761,15 @@ Object.assign(POSE, {
     look: [['seahorse_p5', 0, 0.636, 9, 0, 1]],
     swim: [['seahorse_p3', 320, 2.182, 10, -9], ['seahorse_p1', 320, 1.000, 0, 0]],
     walk: [['seahorse_p3', 320, 2.182, 10, -9], ['seahorse_p1', 320, 1.000, 0, 0]]
+  },
+  seaturtle: {
+    gulp: [['seaturtle_p4', 0, 0.779, 3, 25, 1]],
+    idle: [['seaturtle_p1', 0, 1.000, 0, 0]],
+    look: [['seaturtle_p6', 0, 0.905, 4, 29, 1]],
+    munch: [['seaturtle_p5', 0, 0.989, 0, 30]],
+    swim: [['seaturtle_p2', 450, 0.926, 6, 14], ['seaturtle_p3', 450, 0.947, 2, 31]],
+    turn: [['seaturtle_p7', 0, 0.979, 0, 20]],
+    walk: [['seaturtle_p2', 450, 0.926, 6, 14], ['seaturtle_p3', 450, 0.947, 2, 31]]
   },
   shark: {
     gulp: [['shark_p2', 420, 0.989, -1, -2, 1], ['shark_p1', 380, 1.000, 0, 0, 1]],
@@ -8248,6 +8813,19 @@ Object.assign(POSE, {
     threat: [['small_p3', 0, 0.817, -12, 0, 1]],
     walk: [['small_p7', 300, 1.341, 9, 0], ['small_p1', 300, 1.000, 0, 0]]
   },
+  softturtle: {
+    bury: [['softturtle_p3', 0, 0.857, 5, 0, 1]],
+    gulp: [['softturtle_p2', 0, 0.978, 1, 0, 1]],
+    idle: [['softturtle_p1', 0, 1.000, 0, 0]],
+    look: [['softturtle_p6', 0, 0.857, 5, 0, 1]],
+    munch: [['softturtle_p7', 0, 0.956, 2, 0]],
+    neck: [['softturtle_p2', 0, 0.978, 1, 0, 1]],
+    walk: [['softturtle_p4', 450, 1.044, 3, 0], ['softturtle_p5', 450, 1.033, -1, 0]]
+  },
+  starfish: {
+    idle: [['starfish_p1', 2600, 1.000, 0, 0], ['starfish_p4', 900, 0.989, 1, 0]],
+    walk: [['starfish_p2', 700, 1.102, -6, 0], ['starfish_p3', 700, 0.841, 0, 0]]
+  },
   stick: {
     idle: [['stick_p1', 0, 1.000, 0, 0]],
     look: [['stick_p6', 0, 0.762, -1, 0, 1]],
@@ -8262,6 +8840,7 @@ Object.assign(POSE, {
     walk: [['strider_p2', 200, 1.000, -2, 0], ['strider_p3', 200, 0.976, -7, 0]]
   },
   swallow: {
+    drink: [['swallow_p6', 0, 1.037, 5, 21]],
     fly: [['swallow_p4', 150, 1.074, 6, 1], ['swallow_p5', 150, 0.975, 6, -1]],
     idle: [['swallow_p1', 0, 1.000, 0, 0]],
     look: [['swallow_p8', 0, 1.111, 6, 9, 1]],
@@ -8275,6 +8854,17 @@ Object.assign(POSE, {
     munch: [['tiger_p5', 260, 1.145, 5, 0], ['tiger_p1', 200, 1.000, 0, 0]],
     walk: [['tiger_p2', 110, 1.386, 7, 0], ['tiger_p3', 110, 1.241, 6, 0]]
   },
+  turban: {
+    feel: [['turban_p3', 700, 1.132, -10, 0], ['turban_p1', 500, 1.000, 0, 0]],
+    idle: [['turban_p1', 0, 1.000, 0, 0]],
+    look: [['turban_p6', 0, 0.912, 5, 0, 1]],
+    munch: [['turban_p5', 0, 0.989, 2, 0]],
+    walk: [['turban_p4', 800, 1.011, -3, 0], ['turban_p1', 800, 1.000, 0, 0]]
+  },
+  urchin: {
+    idle: [['urchin_p1', 1600, 1.000, 0, 0], ['urchin_p2', 700, 0.964, -1, 0], ['urchin_p1', 1600, 1.000, 0, 0], ['urchin_p3', 700, 0.964, -1, 0]],
+    walk: [['urchin_p2', 520, 0.964, -1, 0], ['urchin_p3', 520, 0.964, -1, 0]]
+  },
   violin: {
     eatm: [['violin_p2', 320, 1.382, -15, 0], ['violin_p6', 2300, 1.026, -2, 0, 1]],
     fly: [['violin_p4', 0, 1.395, -9, 10]],
@@ -8284,6 +8874,13 @@ Object.assign(POSE, {
     strike: [['violin_p1', 110, 1.000, 0, 0], ['violin_p2', 250, 1.382, -15, 0], ['violin_p1', 140, 1.000, 0, 0]],
     threat: [['violin_p3', 0, 0.947, -14, 0, 1]],
     walk: [['violin_p7', 300, 1.474, 5, 0], ['violin_p1', 300, 1.000, 0, 0]]
+  },
+  waterbug: {
+    gulp: [['waterbug_p3', 0, 0.558, 0, 0, 1]],
+    idle: [['waterbug_p1', 0, 1.000, 0, 0]],
+    look: [['waterbug_p7', 0, 0.814, 0, 0, 1]],
+    strike: [['waterbug_p1', 110, 1.000, 0, 0], ['waterbug_p2', 250, 1.198, -10, 0], ['waterbug_p1', 140, 1.000, 0, 0]],
+    walk: [['waterbug_p4', 300, 1.128, -2, 0], ['waterbug_p5', 300, 1.023, 0, 0]]
   },
   wide: {
     eatm: [['wide_p2', 320, 1.169, -10, 0], ['wide_p6', 2300, 1.067, -2, 0, 1]],
@@ -8296,6 +8893,296 @@ Object.assign(POSE, {
     walk: [['wide_p7', 300, 1.157, 9, 0], ['wide_p1', 300, 1.000, 0, 0]]
   }
 });
+/* 둘째 장(img/종_q1 ~ q8): 더듬이 닦기 · 발 닦기 · 물 마시기 · 매복 · 올려다보기 · 살금살금 */
+Object.assign(POSE.baby = POSE.baby || {}, {
+    ambush: [['baby_q5', 0, 0.851, 3, 0, 1]],
+    antenna: [['baby_q2', 750, 0.943, 1, 0, 1], ['baby_q1', 260, 1.000, 0, 0, 1], ['baby_q2', 750, 0.943, 1, 0, 1], ['baby_q1', 260, 1.000, 0, 0, 1]],
+    drink: [['baby_q4', 0, 0.977, 13, 0, 1]],
+    foot: [['baby_q3', 900, 0.954, -3, 0, 1], ['baby_q1', 260, 1.000, 0, 0, 1], ['baby_q3', 900, 0.954, -3, 0, 1], ['baby_q1', 260, 1.000, 0, 0, 1]],
+    lookup: [['baby_q7', 0, 0.678, 0, 0, 1]],
+    stalk: [['baby_q8', 0, 1.195, -8, 0]]
+});
+Object.assign(POSE.cauc = POSE.cauc || {}, {
+    dig: [['cauc_q2', 520, 0.830, 3, 0, 1], ['cauc_q1', 300, 1.000, 0, 0, 1]],
+    feel: [['cauc_q3', 460, 0.926, -3, 0, 1], ['cauc_q1', 300, 1.000, 0, 0, 1]],
+    push: [['cauc_q7', 0, 1.064, -2, 0]],
+    rest: [['cauc_q6', 0, 0.915, -5, 0, 1]]
+});
+Object.assign(POSE.chafer = POSE.chafer || {}, {
+    fly: [['chafer_q2', 0, 0.928, -7, 15]],
+    rest: [['chafer_q4', 0, 0.928, -3, 0, 1]]
+});
+Object.assign(POSE.deer = POSE.deer || {}, {
+    fly: [['deer_q2', 0, 0.889, -14, 11]],
+    rest: [['deer_q4', 0, 1.012, -3, 0, 1]]
+});
+Object.assign(POSE.devil = POSE.devil || {}, {
+    ambush: [['devil_q5', 0, 1.000, 3, 0, 1]],
+    antenna: [['devil_q2', 750, 0.988, -3, 0, 1], ['devil_q1', 260, 1.000, 0, 0, 1], ['devil_q2', 750, 0.988, -3, 0, 1], ['devil_q1', 260, 1.000, 0, 0, 1]],
+    drink: [['devil_q4', 0, 1.098, -5, 0, 1]],
+    foot: [['devil_q3', 900, 1.012, -3, 0, 1], ['devil_q1', 260, 1.000, 0, 0, 1], ['devil_q3', 900, 1.012, -3, 0, 1], ['devil_q1', 260, 1.000, 0, 0, 1]],
+    lookup: [['devil_q7', 0, 0.634, 2, 0, 1]],
+    stalk: [['devil_q8', 0, 1.402, -9, 0]]
+});
+Object.assign(POSE.flatstag = POSE.flatstag || {}, {
+    dig: [['flatstag_q2', 520, 0.712, 4, 0, 1], ['flatstag_q1', 300, 1.000, 0, 0, 1]],
+    feel: [['flatstag_q3', 460, 0.798, 3, 0, 1], ['flatstag_q1', 300, 1.000, 0, 0, 1]],
+    look: [['flatstag_q5', 0, 0.788, 3, 0, 1]],
+    push: [['flatstag_q7', 0, 1.000, 6, 0]],
+    rest: [['flatstag_q6', 0, 0.875, -1, 0, 1]]
+});
+Object.assign(POSE.flower = POSE.flower || {}, {
+    ambush: [['flower_q5', 0, 0.964, 2, 0, 1]],
+    antenna: [['flower_q2', 750, 1.024, 2, 0, 1], ['flower_q1', 260, 1.000, 0, 0, 1], ['flower_q2', 750, 1.024, 2, 0, 1], ['flower_q1', 260, 1.000, 0, 0, 1]],
+    drink: [['flower_q4', 0, 1.084, -7, 0, 1]],
+    foot: [['flower_q3', 900, 0.988, -3, 0, 1], ['flower_q1', 260, 1.000, 0, 0, 1], ['flower_q3', 900, 0.988, -3, 0, 1], ['flower_q1', 260, 1.000, 0, 0, 1]],
+    lookup: [['flower_q7', 0, 0.759, 1, 0, 1]],
+    stalk: [['flower_q8', 0, 1.301, -8, 0]]
+});
+Object.assign(POSE.ghost = POSE.ghost || {}, {
+    ambush: [['ghost_q5', 0, 1.137, -2, 0, 1]],
+    antenna: [['ghost_q2', 750, 1.050, -4, 0, 1], ['ghost_q1', 260, 1.000, 0, 0, 1], ['ghost_q2', 750, 1.050, -4, 0, 1], ['ghost_q1', 260, 1.000, 0, 0, 1]],
+    drink: [['ghost_q4', 0, 1.200, 14, 0, 1]],
+    foot: [['ghost_q3', 900, 1.038, -6, 0, 1], ['ghost_q1', 260, 1.000, 0, 0, 1], ['ghost_q3', 900, 1.038, -6, 0, 1], ['ghost_q1', 260, 1.000, 0, 0, 1]],
+    lookup: [['ghost_q7', 0, 0.688, 1, 0, 1]],
+    stalk: [['ghost_q8', 0, 1.337, -7, 0]]
+});
+Object.assign(POSE.giraffa = POSE.giraffa || {}, {
+    dig: [['giraffa_q2', 520, 0.698, 6, 0, 1], ['giraffa_q1', 300, 1.000, 0, 0, 1]],
+    feel: [['giraffa_q3', 460, 0.726, 0, 0, 1], ['giraffa_q1', 300, 1.000, 0, 0, 1]],
+    look: [['giraffa_q5', 0, 0.745, 5, 0, 1]],
+    push: [['giraffa_q7', 0, 1.000, 3, 0]],
+    rest: [['giraffa_q6', 0, 0.830, -1, 0, 1]]
+});
+Object.assign(POSE.hangra = POSE.hangra || {}, {
+    ambush: [['hangra_q5', 0, 0.989, -1, 0, 1]],
+    antenna: [['hangra_q2', 750, 1.000, -5, 0, 1], ['hangra_q1', 260, 1.000, 0, 0, 1], ['hangra_q2', 750, 1.000, -5, 0, 1], ['hangra_q1', 260, 1.000, 0, 0, 1]],
+    drink: [['hangra_q4', 0, 1.057, -14, 0, 1]],
+    foot: [['hangra_q3', 900, 0.989, -5, 0, 1], ['hangra_q1', 260, 1.000, 0, 0, 1], ['hangra_q3', 900, 0.989, -5, 0, 1], ['hangra_q1', 260, 1.000, 0, 0, 1]],
+    lookup: [['hangra_q7', 0, 0.782, -5, 0, 1]],
+    stalk: [['hangra_q8', 0, 1.253, -11, 0]]
+});
+Object.assign(POSE.herc = POSE.herc || {}, {
+    dig: [['herc_q2', 520, 0.725, 5, 0, 1], ['herc_q1', 300, 1.000, 0, 0, 1]],
+    feel: [['herc_q3', 460, 0.775, 5, 0, 1], ['herc_q1', 300, 1.000, 0, 0, 1]],
+    push: [['herc_q7', 0, 1.088, 5, 0]],
+    rest: [['herc_q6', 0, 0.902, -1, 0, 1]]
+});
+Object.assign(POSE.king = POSE.king || {}, {
+    ambush: [['king_q5', 0, 0.912, 4, 0, 1]],
+    antenna: [['king_q2', 750, 0.934, 4, 0, 1], ['king_q1', 260, 1.000, 0, 0, 1], ['king_q2', 750, 0.934, 4, 0, 1], ['king_q1', 260, 1.000, 0, 0, 1]],
+    drink: [['king_q4', 0, 1.000, -10, 0, 1]],
+    foot: [['king_q3', 900, 1.000, -5, 0, 1], ['king_q1', 260, 1.000, 0, 0, 1], ['king_q3', 900, 1.000, -5, 0, 1], ['king_q1', 260, 1.000, 0, 0, 1]],
+    lookup: [['king_q7', 0, 0.637, 4, 0, 1]],
+    stalk: [['king_q8', 0, 1.231, -9, 0]]
+});
+Object.assign(POSE.kingstag = POSE.kingstag || {}, {
+    dig: [['kingstag_q2', 520, 0.776, 4, 0, 1], ['kingstag_q1', 300, 1.000, 0, 0, 1]],
+    feel: [['kingstag_q3', 460, 0.878, 3, 0, 1], ['kingstag_q1', 300, 1.000, 0, 0, 1]],
+    look: [['kingstag_q5', 0, 0.806, 2, 0, 1]],
+    push: [['kingstag_q7', 0, 1.031, 7, 0]],
+    rest: [['kingstag_q6', 0, 0.878, 0, 0, 1]]
+});
+Object.assign(POSE.ladybug = POSE.ladybug || {}, {
+    playdead: [['ladybug_q2', 1100, 0.864, 3, 0, 1], ['ladybug_q3', 1900, 0.864, 3, 0, 1]],
+    rest: [['ladybug_q6', 0, 0.975, -1, 0, 1]]
+});
+Object.assign(POSE.leaf = POSE.leaf || {}, {
+    ambush: [['leaf_q5', 0, 0.914, 3, 0, 1]],
+    antenna: [['leaf_q2', 750, 0.914, 2, 0, 1], ['leaf_q1', 260, 1.000, 0, 0, 1], ['leaf_q2', 750, 0.914, 2, 0, 1], ['leaf_q1', 260, 1.000, 0, 0, 1]],
+    drink: [['leaf_q4', 0, 0.946, -7, 0, 1]],
+    foot: [['leaf_q3', 900, 0.989, -5, 0, 1], ['leaf_q1', 260, 1.000, 0, 0, 1], ['leaf_q3', 900, 0.989, -5, 0, 1], ['leaf_q1', 260, 1.000, 0, 0, 1]],
+    lookup: [['leaf_q7', 0, 0.634, 6, 0, 1]],
+    stalk: [['leaf_q8', 0, 1.172, -5, 0]]
+});
+Object.assign(POSE.mantis = POSE.mantis || {}, {
+    ambush: [['mantis_q5', 0, 0.901, 5, 0, 1]],
+    antenna: [['mantis_q2', 750, 0.934, 2, 0, 1], ['mantis_q1', 260, 1.000, 0, 0, 1], ['mantis_q2', 750, 0.934, 2, 0, 1], ['mantis_q1', 260, 1.000, 0, 0, 1]],
+    drink: [['mantis_q4', 0, 0.945, -8, 0, 1]],
+    foot: [['mantis_q3', 900, 1.022, -4, 0, 1], ['mantis_q1', 260, 1.000, 0, 0, 1], ['mantis_q3', 900, 1.022, -4, 0, 1], ['mantis_q1', 260, 1.000, 0, 0, 1]],
+    lookup: [['mantis_q7', 0, 0.780, -1, 0, 1]],
+    stalk: [['mantis_q8', 0, 1.209, -6, 0]]
+});
+Object.assign(POSE.rhino = POSE.rhino || {}, {
+    dig: [['rhino_q2', 520, 0.784, 4, 0, 1], ['rhino_q1', 300, 1.000, 0, 0, 1]],
+    feel: [['rhino_q3', 460, 0.845, 4, 0, 1], ['rhino_q1', 300, 1.000, 0, 0, 1]],
+    push: [['rhino_q7', 0, 1.000, 1, 0]],
+    rest: [['rhino_q6', 0, 0.866, -3, 0, 1]]
+});
+Object.assign(POSE.sawstag = POSE.sawstag || {}, {
+    dig: [['sawstag_q2', 520, 0.857, -1, 0, 1], ['sawstag_q1', 300, 1.120, 0, 0, 1]],
+    feel: [['sawstag_q3', 460, 0.937, 2, 0, 1], ['sawstag_q1', 300, 1.120, 0, 0, 1]],
+    look: [['sawstag_q5', 0, 0.857, 2, 0, 1]],
+    push: [['sawstag_q7', 0, 1.109, 3, 0]],
+    rest: [['sawstag_q6', 0, 0.971, -2, 0, 1]]
+});
+Object.assign(POSE.shield = POSE.shield || {}, {
+    ambush: [['shield_q5', 0, 0.943, 1, 0, 1]],
+    antenna: [['shield_q2', 750, 1.000, -3, 0, 1], ['shield_q1', 260, 1.000, 0, 0, 1], ['shield_q2', 750, 1.000, -3, 0, 1], ['shield_q1', 260, 1.000, 0, 0, 1]],
+    drink: [['shield_q4', 0, 1.011, 8, 0, 1]],
+    foot: [['shield_q3', 900, 0.977, -5, 0, 1], ['shield_q1', 260, 1.000, 0, 0, 1], ['shield_q3', 900, 0.977, -5, 0, 1], ['shield_q1', 260, 1.000, 0, 0, 1]],
+    lookup: [['shield_q7', 0, 0.773, 2, 0, 1]],
+    stalk: [['shield_q8', 0, 1.216, -6, 0]]
+});
+Object.assign(POSE.small = POSE.small || {}, {
+    ambush: [['small_q5', 0, 0.813, 4, 0, 1]],
+    antenna: [['small_q2', 750, 0.890, 3, 0, 1], ['small_q1', 260, 1.000, 0, 0, 1], ['small_q2', 750, 0.890, 3, 0, 1], ['small_q1', 260, 1.000, 0, 0, 1]],
+    drink: [['small_q4', 0, 0.934, -3, 0, 1]],
+    foot: [['small_q3', 900, 0.934, -6, 0, 1], ['small_q1', 260, 1.000, 0, 0, 1], ['small_q3', 900, 0.934, -6, 0, 1], ['small_q1', 260, 1.000, 0, 0, 1]],
+    lookup: [['small_q7', 0, 0.736, 0, 0, 1]],
+    stalk: [['small_q8', 0, 1.209, -9, 0]]
+});
+Object.assign(POSE.violin = POSE.violin || {}, {
+    ambush: [['violin_q5', 0, 0.975, -4, 0, 1]],
+    antenna: [['violin_q2', 750, 1.012, -5, 0, 1], ['violin_q1', 260, 1.000, 0, 0, 1], ['violin_q2', 750, 1.012, -5, 0, 1], ['violin_q1', 260, 1.000, 0, 0, 1]],
+    drink: [['violin_q4', 0, 0.938, -12, 0, 1]],
+    foot: [['violin_q3', 900, 0.975, -7, 0, 1], ['violin_q1', 260, 1.000, 0, 0, 1], ['violin_q3', 900, 0.975, -7, 0, 1], ['violin_q1', 260, 1.000, 0, 0, 1]],
+    lookup: [['violin_q7', 0, 0.765, -2, 0, 1]],
+    stalk: [['violin_q8', 0, 1.296, -15, 0]]
+});
+Object.assign(POSE.wide = POSE.wide || {}, {
+    ambush: [['wide_q5', 0, 0.924, 3, 0, 1]],
+    antenna: [['wide_q2', 750, 0.870, 5, 0, 1], ['wide_q1', 260, 1.000, 0, 0, 1], ['wide_q2', 750, 0.870, 5, 0, 1], ['wide_q1', 260, 1.000, 0, 0, 1]],
+    drink: [['wide_q4', 0, 0.924, 1, 0, 1]],
+    foot: [['wide_q3', 900, 0.880, 4, 0, 1], ['wide_q1', 260, 1.000, 0, 0, 1], ['wide_q3', 900, 0.880, 4, 0, 1], ['wide_q1', 260, 1.000, 0, 0, 1]],
+    lookup: [['wide_q7', 0, 0.696, 3, 0, 1]],
+    stalk: [['wide_q8', 0, 1.174, -8, 0]]
+});
+
+/* ================= 박물관: 날씨 (11/30) =================
+   형님 확정: 날씨는 랜덤. 맑음 → 구름 조금 → 흐림 → 비 → 흐림 → 구름 조금 → 맑음처럼 한 단계씩 자연스럽게 흘러가다가,
+   가끔 맑은 하늘에 갑자기 소나기가 쏟아지고 그친 뒤 무지개가 뜬다. 날씨는 박물관을 돌아다니는 동안 이어진다(기기에 저장하지 않는다).
+   · 바깥 장소(풀숲 · 꽃밭 · 가을 숲 · 밤 숲 · 열대 숲): 구름, 빗줄기, 물방울, 물웅덩이, 바람, 무지개가 보인다.
+   · 실내(창가 책상, 수초 어항): 빛이 어두워지고 빗소리만 난다.
+   · 물속(연못 · 계곡 · 바다): 빛이 어두워지고, 연못과 계곡은 물 위에 빗방울 동그라미가 생긴다.
+   시간은 실제 시계를 따른다(새벽 · 낮 · 노을 · 밤). 겨울(12~2월)에는 비 대신 눈이 올 때도 있다(열대 숲은 빼고). */
+const WX = (() => {
+  const NAME = ['맑음', '구름 조금', '흐림', '비'], ICON = ['☀️', '🌤️', '☁️', '🌧️'];
+  const KIND = { grass: 'out', bloom: 'out', autumn: 'out', night: 'out', jungle: 'out', desk: 'room', plant: 'room', pond: 'water', valley: 'water', ocean: 'deep', kelp: 'deep', wreck: 'deep', reef: 'deep' };
+  const R = Math.random, rf = (a, b) => a + R() * (b - a), near = (v, t, d) => v < t ? Math.min(t, v + d) : Math.max(t, v - d);
+  let lv = -1, until = 0, shower = 0, amt = 0.6, cloud = 0, rainv = 0, wind = 0.2, gust = 0, bowUntil = 0, wetUntil = 0, snow = false, afterRain = false, raining = false, thunderAt = 0;
+  let box = null, kind = '', place = '', G = [6, 25], E = {}, timer = 0, raf = 0, drops = [], rings = [], lastT = 0, fed = false;
+  const hold = () => { const d = [[70, 190], [45, 120], [40, 100], [55, 140]][lv]; until = Date.now() + rf(d[0], d[1]) * 1000; if (lv === 3) amt = rf(0.4, 0.75); };
+  function init() { if (lv >= 0) return; const r = R(); lv = r < 0.5 ? 0 : r < 0.76 ? 1 : r < 0.88 ? 2 : 3; hold(); cloud = [0, 0.38, 0.8, 1][lv]; rainv = lv === 3 ? amt : 0; raining = rainv > 0.18; pickSnow(); }
+  const winter = () => { const m = new Date().getMonth(); return m === 11 || m <= 1; };
+  const pickSnow = () => { snow = winter() && R() < 0.5; };
+  function step() {                                          // 날씨를 한 단계씩만 옮긴다
+    const now = Date.now();
+    if (shower) { if (now > shower) { shower = 0; lv = 1; hold(); afterRain = false; bowUntil = now + 75000; } return; }
+    if (now < until) return;
+    if (lv <= 1 && R() < 0.14) { shower = now + rf(35, 70) * 1000; snow = false; thunderAt = now + rf(6, 18) * 1000; return; }   // 소나기: 맑은 하늘에 갑자기
+    if (lv === 0) lv = 1;
+    else if (lv === 3) { lv = 2; afterRain = true; }
+    else { const up = R() < 0.52; lv += up ? 1 : -1; if (lv === 3) pickSnow(); if (lv === 1 && afterRain) { afterRain = false; if (R() < 0.35) bowUntil = now + 60000; } }
+    hold();
+  }
+  /* 지금이 하루 중 언제인지: 0 밤 · 1 새벽 · 2 낮 · 3 노을 */
+  function tod() { const d = new Date(), h = d.getHours() + d.getMinutes() / 60; return h < 5.5 || h >= 19.5 ? 0 : h < 7.5 ? 1 : h < 17.5 ? 2 : 3; }
+  const label = () => shower ? '소나기' : raining ? (snow ? '눈' : NAME[3]) : bowUntil > Date.now() && tod() ? '비 갬' : NAME[lv === 3 ? 2 : lv];
+  const icon = () => shower ? '⛈️' : raining ? (snow ? '❄️' : '🌧️') : bowUntil > Date.now() && tod() ? '🌈' : !tod() && lv <= 1 ? '🌙' : ICON[lv === 3 ? 2 : lv];
+
+  function tick() {
+    step();
+    const now = Date.now(), fast = !!shower, tc = fast ? 0.92 : [0, 0.38, 0.8, 1][lv], tr = (fast ? 1 : lv === 3 ? amt : 0) * (cloud > 0.7 ? 1 : 0);
+    cloud = near(cloud, tc, fast ? 0.04 : 0.006); rainv = near(rainv, tr, fast ? 0.06 : 0.012);
+    gust = near(gust, fast ? 0.9 : rainv > 0.5 ? 0.5 : 0, 0.02); wind = near(wind, 0.15 + 0.5 * gust + 0.2 * Math.sin(now / 9000), 0.01);
+    if (rainv > 0.3) wetUntil = now + 90000;
+    const was = raining; raining = rainv > 0.18;
+    if (raining !== was) { changed(); }
+    if (shower && thunderAt && now > thunderAt) { thunderAt = now + rf(14, 30) * 1000; if (S.thunder !== false && kind) try { BGM.rumble(); } catch (e) {} }
+    draw();
+  }
+  function changed() {
+    try { if (typeof SCENE !== 'undefined' && SCENE && SCENE.weather && kind) SCENE.weather(raining ? (snow ? 'snow' : 'rain') : 'dry', kind); } catch (e) {}
+    if (raining && kind === 'out' && box && box._hi != null && !snow) rainCare();
+  }
+  /* 바깥 장소에 비가 오면 물을 준 것과 같다: 그날의 물 주기가 된 것으로 치고, 알도 촉촉해진다 */
+  function rainCare() {
+    const hi = box._hi, t = today(); let n = 0;
+    S.pets.filter(p => p.hab === hi).forEach(p => { if (p.wd !== t) { p.wd = t; n++; const i = petInfo(p); if (i.egg && !p.care) p.care = t; } });
+    if (n) { save(); box.querySelectorAll('.pet .need').forEach(x => { if (x.textContent === '💧') x.remove(); }); toast('🌧️ 비가 와서 친구들이 촉촉해졌어요. 오늘 물 주기는 하늘이 해 줬어요!'); }
+  }
+
+  /* ---------- 화면 ---------- */
+  function attach(b, o) {                                    // o = { place, G }: 사육장이 아닌 곳(탐험 장면)에 붙일 때
+    detach(); init(); box = b; const h = o ? null : S.habs[b._hi]; place = o ? o.place : curBg(h); kind = KIND[place] || 'room'; G = o ? o.G : groundOf(h);
+    b.classList.add('wth-on', 'wth-k-' + kind);
+    const back = el('div', 'wth wth-back'), front = el('div', 'wth wth-front');
+    if (kind === 'out') {
+      let c = ''; for (let k = 0; k < 6; k++) c += '<i class="wth-c c' + (k % 3) + '" style="top:' + (2 + (k * 7) % 19) + '%;animation-duration:' + (58 + k * 13) + 's;animation-delay:-' + (k * 23 + 5) + 's;--s:' + (0.8 + (k % 4) * 0.22).toFixed(2) + '"></i>';
+      back.innerHTML = '<i class="wth-sun"></i><i class="wth-bow"></i><div class="wth-clouds">' + c + '</div><i class="wth-pud" style="left:22%;--py:.3"></i><i class="wth-pud" style="left:58%;--py:.7"></i><i class="wth-pud" style="left:82%;--py:.15"></i>';
+      back.querySelectorAll('.wth-pud').forEach(p => { p.style.bottom = (G[0] + (G[1] - G[0]) * parseFloat(p.style.getPropertyValue('--py'))) + '%'; });
+      front.innerHTML = '<canvas class="wth-cv"></canvas>';
+    }
+    if (kind === 'water') front.innerHTML = '<div class="wth-surf"></div>';
+    front.insertAdjacentHTML('beforeend', '<i class="wth-dim"></i><i class="wth-tint"></i><span class="wth-badge"></span>');
+    b.insertBefore(back, b.firstChild); b.append(front);
+    E = { back, front, cv: front.querySelector('canvas'), dim: front.querySelector('.wth-dim'), tint: front.querySelector('.wth-tint'), badge: front.querySelector('.wth-badge'), sun: back.querySelector('.wth-sun'), bow: back.querySelector('.wth-bow'), clouds: back.querySelector('.wth-clouds'), cs: [].slice.call(back.querySelectorAll('.wth-c')), surf: front.querySelector('.wth-surf'), puds: [].slice.call(back.querySelectorAll('.wth-pud')) };
+    fed = false; timer = setInterval(tick, 250); draw();
+    try { if (typeof SCENE !== 'undefined' && SCENE && SCENE.weather && raining) SCENE.weather(snow ? 'snow' : 'rain', kind, true); } catch (e) {}
+    if (raining && kind === 'out' && b._hi != null && !snow) rainCare();
+  }
+  function detach() {
+    clearInterval(timer); timer = 0; if (raf) cancelAnimationFrame(raf); raf = 0; drops = []; rings = [];
+    if (box) { box.querySelectorAll('.wth,.wth-dew').forEach(x => x.remove()); box.classList.remove('wth-on', 'wth-windy', 'wth-wet', 'wth-rain', 'wth-night'); }
+    box = null; kind = ''; E = {}; try { BGM.rain(0); } catch (e) {}
+  }
+  function draw() {
+    if (!box) return;
+    if (!box.isConnected) { detach(); return; }
+    const now = Date.now(), t = tod(), nightPlace = place === 'night', day = t === 2 ? 1 : t === 0 ? 0 : 0.6;
+    const dark = kind === 'out' ? 0.34 : kind === 'room' ? 0.2 : 0.26;
+    const nightA = t === 0 && !nightPlace ? (kind === 'room' ? 0.2 : 0.3) : 0;
+    E.dim.style.opacity = Math.min(0.6, cloud * dark + nightA + (shower ? 0.06 : 0)).toFixed(3);
+    E.tint.className = 'wth-tint' + (nightPlace ? '' : t === 1 ? ' dawn' : t === 3 ? ' dusk' : '');
+    E.tint.style.opacity = t === 1 || t === 3 ? (0.5 * (1 - cloud * 0.7)).toFixed(3) : 0;
+    if (E.sun) E.sun.style.opacity = (Math.max(0, 1 - cloud * 1.4) * (nightPlace ? 0 : day) * 0.9).toFixed(3);
+    if (E.clouds) { const n = cloud < 0.06 ? 0 : Math.ceil(cloud * 6); E.cs.forEach((c, k) => { c.style.opacity = k < n ? 1 : 0; }); E.clouds.style.setProperty('--g', Math.max(0, (cloud - 0.35) / 0.65).toFixed(3)); }
+    if (E.bow) E.bow.style.opacity = bowUntil > now && t && !nightPlace ? Math.min(1, (bowUntil - now) / 8000, 0.7).toFixed(3) : 0;
+    const wet = wetUntil > now ? Math.min(1, (wetUntil - now) / 30000) : 0;
+    E.puds.forEach((p, k) => { p.style.transform = 'translateX(-50%) scale(' + (wet * (0.6 + k * 0.2)).toFixed(3) + ')'; p.style.opacity = wet ? 0.75 : 0; });
+    box.classList.toggle('wth-windy', wind > 0.5); box.classList.toggle('wth-rain', raining); box.classList.toggle('wth-wet', wet > 0); box.classList.toggle('wth-night', t === 0 || nightPlace);
+    const lab = icon() + ' ' + label(); if (E.badge.textContent !== lab) E.badge.textContent = lab;
+    if (kind === 'out') { dew(wet > 0 && !snow); if ((rainv > 0.02 || drops.length || rings.length) && !raf) { lastT = 0; raf = requestAnimationFrame(frame); } }
+    if (kind === 'water' && raining && !snow && R() < 0.5 * rainv + 0.1) { const r = el('i', 'wth-rip'); r.style.left = (4 + R() * 92) + '%'; E.surf.append(r); setTimeout(() => r.remove(), 1700); }
+    try { BGM.rain(snow ? 0 : rainv, kind !== 'out'); } catch (e) {}
+  }
+  /* 비가 그친 뒤 잎에 맺힌 물방울 (흔들리는 풀 · 덩굴 · 화분에 맺힌다) */
+  function dew(on) {
+    const have = box.querySelector('.wth-dew');
+    if (on && !have) box.querySelectorAll('.hdec.sway').forEach((d, k) => { for (let j = 0; j < 2; j++) { const w = el('i', 'wth-dew'); w.style.left = (22 + ((k * 37 + j * 41) % 56)) + '%'; w.style.top = (8 + ((k * 23 + j * 29) % 40)) + '%'; d.append(w); } });
+    else if (!on && have) box.querySelectorAll('.wth-dew').forEach(x => x.remove());
+  }
+  /* 빗줄기 · 눈송이 · 바닥에 튀는 물 */
+  function frame(ts) {
+    raf = 0; if (!box || !E.cv) return;
+    const cv = E.cv, dpr = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
+    if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    const g = cv.getContext('2d'), dt = Math.min(0.05, lastT ? (ts - lastT) / 1000 : 0.016); lastT = ts;
+    const want = Math.round(rainv * (snow ? 60 : 120) * Math.min(1.6, W / 420));
+    while (drops.length < want) drops.push({ x: R() * (W + 80) - 40, y: -R() * H, z: 0.5 + R() * 0.5, gy: H * (1 - (G[0] + R() * (G[1] - G[0])) / 100), ph: R() * 6 });
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    const slant = (wind - 0.15) * 260;
+    if (snow) {
+      g.fillStyle = 'rgba(255,255,255,.9)';
+      drops = drops.filter((d, k) => { d.y += (40 + 50 * d.z) * dt; d.x += (slant * 0.25 + Math.sin(ts / 700 + d.ph) * 14) * dt; if (d.y > d.gy) { if (k >= want) return false; d.y = -6; d.x = R() * (W + 80) - 40; } g.beginPath(); g.arc(d.x, d.y, 1.2 + 1.6 * d.z, 0, 6.3); g.fill(); return true; });
+    } else {
+      g.strokeStyle = 'rgba(214,232,255,.62)'; g.lineCap = 'round'; g.beginPath();
+      drops = drops.filter((d, k) => {
+        const v = (520 + 420 * d.z) * (shower ? 1.2 : 1); d.y += v * dt; d.x += slant * d.z * dt;
+        if (d.y > d.gy) { rings.push({ x: d.x, y: d.gy, a: 0 }); if (k >= want) return false; d.y = -20 - R() * 60; d.x = R() * (W + 80) - 40; d.gy = H * (1 - (G[0] + R() * (G[1] - G[0])) / 100); return true; }
+        const len = (9 + 12 * d.z); g.moveTo(d.x, d.y); g.lineTo(d.x - slant * 0.02 * len / 10, d.y - len); return true;
+      });
+      g.lineWidth = 1.3; g.stroke();
+      if (rings.length > 80) rings.splice(0, rings.length - 80);
+      g.strokeStyle = 'rgba(230,242,255,.7)'; g.lineWidth = 1;
+      rings = rings.filter(r => { r.a += dt * 3.2; if (r.a >= 1) return false; g.globalAlpha = 1 - r.a; g.beginPath(); g.ellipse(r.x, r.y, 2 + 7 * r.a, 0.8 + 2.4 * r.a, 0, 0, 6.3); g.stroke(); return true; }); g.globalAlpha = 1;
+    }
+    if (rainv > 0.02 || drops.length || rings.length) raf = requestAnimationFrame(frame); else g.clearRect(0, 0, W, H);
+  }
+  return { attach, detach, get raining() { return raining; }, get snow() { return snow; }, get kind() { return kind; }, get night() { return tod() === 0 || place === 'night'; }, get wet() { return wetUntil > Date.now() && !snow; }, get label() { return label(); },
+    _t: { set(o) { init(); if (o.lv != null) { lv = o.lv; shower = 0; hold(); } if (o.shower) { shower = Date.now() + o.shower * 1000; snow = false; thunderAt = 0; } if (o.cloud != null) cloud = o.cloud; if (o.rain != null) { rainv = o.rain; amt = Math.max(amt, o.rain); } if (o.snow != null) snow = o.snow; if (o.until != null) until = Date.now() + o.until * 1000; if (o.bow) bowUntil = Date.now() + o.bow * 1000; }, tick, get s() { return { lv, shower: !!shower, cloud, rain: rainv, wind, raining, snow, kind, tod: tod() }; } } };
+})();
 
 /* ================= 박물관: 사육장 화면 (11/29 다시 짬) =================
    · 생물은 정해진 길을 오가지 않고 스스로 돌아다니며, 소품에 올라앉거나 숨는다. 끌어서 옮길 수 있다.
@@ -8319,6 +9206,14 @@ Object.assign(DECV, {                                     // 둘째 묶음(11/29
   bigdrift: [36, [[0, 0.86, 'top'], [0.15, 0.4, 'in']]], mainrock: [27, [0, 0.3, 'in']], tallplant: [27, [0, 0.4, 'in'], 1], carpet: [27, [0, 0.6, 'top']],
   spfilter: [13], claypipe: [26, [0, 0.2, 'in']], slatecave: [28, [0, 0.2, 'in']], floatplant: [23, [0, 0.25, 'in'], 1, 'hang']
 });
+Object.assign(DECV, {                                     // 셋째 묶음(11/30). 다섯째 칸: span = 그 아래로 매달려 걸어 다닐 수 있는 가로 범위(너비 대비), still = 흔들리지 않음
+  longvine: [20, [[0, 0.78, 'cling'], [0.12, 0.52, 'cling'], [-0.12, 0.26, 'cling']], 1, 'hang'],
+  vinebridge: [74, [[-0.3, 0.5, 'cling'], [0, 0.34, 'cling'], [0.3, 0.5, 'cling']], 0, 'hang', { span: [-0.42, 0.42], still: 1 }],
+  branchbridge: [70, [[-0.28, 0.42, 'cling'], [0.02, 0.4, 'cling'], [0.3, 0.42, 'cling']], 0, 'hang', { span: [-0.44, 0.44], still: 1 }],
+  meshlid: [92, [[-0.34, 0.25, 'cling'], [0, 0.25, 'cling'], [0.34, 0.25, 'cling']], 0, 'hang', { span: [-0.44, 0.44], still: 1 }],
+  ybranch: [30, [[-0.24, 0.95, 'top'], [0.24, 0.9, 'top'], [0.02, 0.45, 'cling']]], foxtail: [22, [0, 0.6, 'cling'], 1], orchid: [24, [0.12, 0.8, 'top']],
+  saptree: [20, [[0, 0.5, 'cling'], [0, 0.97, 'top']]], burrowden: [27, [0, 0.3, 'in']], taro: [30, [0, 0.3, 'in'], 1], twigs: [19, [0.03, 0.62, 'cling']]
+});
 const decHang = d => (DECV[d.k] || [])[3] === 'hang';      // 천장에 매다는 소품
 const decMax = h => 4 + HAB[h.t].cap;                       // 집이 클수록 소품을 더 놓을 수 있다 (6~10개)
 function decNorm(h) {
@@ -8332,7 +9227,7 @@ function decStyle(e, d, h) {
   const g = groundOf(h), v = DECV[d.k] || [20], sc = depthScale(d.y) * [0.8, 1, 1.25][d.s == null ? 1 : d.s];
   if (decHang(d)) {                                         // 위에서 늘어뜨린다: 가로 자리만 고르고, 앞뒤 깊이는 없다
     e.style.left = d.x + '%'; e.style.bottom = 'auto'; e.style.top = '-1%'; e.style.width = 'calc(' + (v[0] * 3.4 * [0.8, 1, 1.25][d.s == null ? 1 : d.s]).toFixed(1) + 'px * var(--k,1))'; e.style.setProperty('--fx', d.f ? -1 : 1);
-    e.className = 'hdec d-' + d.k + ' hang sway'; e.style.zIndex = 22; return;
+    e.className = 'hdec d-' + d.k + ' hang' + ((v[4] || {}).still ? '' : ' sway'); e.style.zIndex = 22; return;
   }
   e.style.top = ''; e.style.left = d.x + '%'; e.style.bottom = (g[0] + (g[1] - g[0]) * d.y / 100 - (d.y < 34 ? 3 : 0)) + '%';
   e.style.width = 'calc(' + (v[0] * 3.4 * sc).toFixed(1) + 'px * var(--k,1))';   // 생물과 같은 배율(--k)로 커진다. 넓은 화면에서도 소품만 커지지 않게 e.style.setProperty('--fx', d.f ? -1 : 1);
@@ -8396,7 +9291,9 @@ function habScene(hi, opt) {
     b.dataset.pid = p.id; b.style.setProperty('--w', petSize(p) + 'px');
     if (!still && bh.tail) { const im = b.querySelector('.pimg'), t2 = im.cloneNode(); im.classList.add('fh'); t2.classList.add('th'); im.after(t2); b.style.setProperty('--ts', bh.tail + '%'); }   // 꼬리를 따로 움직이려고 그림을 앞 · 뒤 두 장으로 겹친다
     const a = { p, el: b, pm: b.firstChild, zone, x: 0, y: 0, until: 0, b: bh, info: i, face: -1, rot: 0, q: [], state: '', act: '', imgs: [].slice.call(b.querySelectorAll('.pm .pimg')) };
-    a.src0 = a.imgs[0] ? a.imgs[0].getAttribute('src') : ''; posePreload(p.sp);
+    a.src0 = a.imgs[0] ? a.imgs[0].getAttribute('src') : '';
+    if (!still && !i.adult && growKind(i.sp).key === 'mantis' && /^mnym[2-7]$/.test(stageImg(i.sp, p.si))) a.pk = 'mnym';   // 어린 사마귀의 자세 그림
+    posePreload(i.adult ? p.sp : a.pk || p.sp);
     { const f0 = !still && poseOf(a, 'idle'); if (f0) poseShow(a, f0[0]); }                // 처음부터 사육장용 그림으로 보여 준다
     if (still) { a.x = p.px != null ? p.px : (k + 0.5) / arr.length * 70 + 15; a.y = p.py != null ? p.py : G[0] + (G[1] - G[0]) * 0.45; }
     else { const r = zoneY(zone, G); a.x = 12 + rnd(76); a.y = r[0] + Math.random() * (r[1] - r[0]); }
@@ -8420,7 +9317,7 @@ function pose(a) {
   const up = Math.abs(a.rot || 0) === 180, flip = !a.b.noflip && ((a.face > 0) !== up);
   a.pm.style.transform = (flip ? 'scaleX(-1) ' : '') + (a.rot ? 'rotate(' + a.rot + 'deg)' : '');
 }
-const DEN = ['cave', 'bark', 'leafpile', 'cocohut', 'twighouse', 'pot', 'arch', 'barrel', 'claypipe', 'slatecave', 'mainrock', 'bigdrift'];        // 굴처럼 들어가 숨는 소품
+const DEN = ['burrowden', 'cave', 'bark', 'leafpile', 'cocohut', 'twighouse', 'pot', 'arch', 'barrel', 'claypipe', 'slatecave', 'mainrock', 'bigdrift'];        // 굴처럼 들어가 숨는 소품
 const PLANTS = ['wplant', 'rplant', 'eelgrass', 'seafan', 'tallplant', 'floatplant', 'coral', 'anemone'];                                          // 사이에 숨는 수초
 
 /* 사육장의 생물을 움직인다. 생물마다 "할 일 줄(q)"이 있고, 줄이 비면 다음에 할 일을 스스로 고른다(plan).
@@ -8438,7 +9335,8 @@ function sceneRun(box, onTap, onSay) {
     const d = e._d, v = DECV[d.k]; if (!v || !v[1]) return null;
     const W = box.clientWidth || 1, H = box.clientHeight || 1, w = e.offsetWidth / W * 100, hh = e.offsetHeight / H * 100;
     const base = decHang(d) ? 100 - hh : parseFloat(e.style.bottom), list = Array.isArray(v[1][0]) ? v[1] : [v[1]];   // 소품 하나에 앉는 자리가 여럿일 수 있다
-    return list.map(s => ({ x: d.x + s[0] * w * (d.f ? -1 : 1), y: base + s[1] * hh, kind: s[2], k: d.k, e }));
+    const sp = (v[4] || {}).span, span = sp ? [clamp(d.x + sp[0] * w, 5, 95), clamp(d.x + sp[1] * w, 5, 95)] : null;
+    return list.map(s => ({ x: d.x + s[0] * w * (d.f ? -1 : 1), y: base + s[1] * hh, kind: s[2], k: d.k, e, span }));
   };
   const canPerch = (a, pc) => {
     if (a.zone === 'still') return false;
@@ -8478,12 +9376,14 @@ function sceneRun(box, onTap, onSay) {
   }
   function endAct(a) { if (!a.act) return; clearTimeout(a.actEnd); a.el.classList.remove('act', 'a-' + a.act); a.act = ''; poseSync(a); }
   function clear(a) {                                        // 자세와 버릇을 모두 푼다
-    endAct(a); ['perched', 'inside', 'den', 'peek', 'behind', 'hang', 'climb', 'flying'].forEach(c => cls(a, c, 0));
-    a.rot = 0; a.state = ''; a.z = 0; a.flying = 0; a.perch = null; pose(a); poseSync(a);
+    endAct(a); ['perched', 'inside', 'den', 'peek', 'behind', 'hang', 'climb', 'flying', 'dug', 'huddle', 'molting'].forEach(c => cls(a, c, 0));
+    a.rot = 0; a.state = ''; a.shel = 0; a.z = 0; a.flying = 0; a.perch = null; pose(a); poseSync(a);
   }
   function takeoff(a) { clear(a); a.flying = 1; a.z = 43; cls(a, 'flying', 1); poseSync(a); }
   function land(a) { a.flying = 0; a.z = 0; cls(a, 'flying', 0); stop(a); }
   const actStep = (name, ms) => a => { stop(a); return startAct(a, name, ms); };
+  const PERCHED = { obelisk: 1 };                             // 어딘가에 앉아 있을 때만 하는 버릇 (잠자리가 배를 세우는 자세)
+  const habit = a => { const on = a.state === 'top' || a.state === 'cling', l = a.b.acts.filter(x => !PERCHED[x[0]] || on); return l.length ? wpick(l) : 'look'; };
   const waitStep = ms => a => { stop(a); return ms; };
 
   /* ---- 소품에 가기: 걸어가서 타고 오르거나, 날아가서 앉거나 매달리거나, 굴에 들어가 얼굴만 내민다 ---- */
@@ -8507,6 +9407,11 @@ function sceneRun(box, onTap, onSay) {
       if (fly && a.zone !== 'air') q.push(x => { takeoff(x); if (Math.random() < 0.3) say(x, 'flyoff'); return 0; }, x => go(x, clamp(x.x + (T.x > x.x ? 8 : -8), 6, 94), Math.min(78, Math.max(x.y, T.y) + 14), { ease: 'ease-in' }));
       q.push(x => go(x, T.x, T.y, { ease: 'ease-out' }), rest); return;
     }
+    if (pc.span) {                                           // 천장에 걸친 다리 · 망: 유리벽을 타고 올라가서, 거꾸로 매달린 채 걸어간다
+      const ex = T.x < 50 ? 4 : 96;
+      q.push(x => go(x, ex, clamp(x.y, r[0], r[1])), x => { x.rot = 90; x.state = 'glass'; cls(x, 'climb', 1); return go(x, ex, T.y, { spd: 1.3, keep: 1 }); },
+        x => { cls(x, 'climb', 0); cls(x, 'hang', 1); x.rot = 180; x.z = T.z + 1; return go(x, T.x, T.y, { spd: 1.1 }); }, rest); return;
+    }
     const gy = decHang(pc.e._d) ? clamp(a.y, r[0], r[1]) : clamp(parseFloat(pc.e.style.bottom) + 1, r[0], r[1]);
     if (T.kind === 'top' && T.y - gy < hP(a) * 0.9) { q.push(x => go(x, T.x, gy), x => { x.z = T.z + 1; return go(x, T.x, T.y, { spd: 0.8 }); }, rest); return; }   // 낮은 곳은 폴짝 올라간다
     q.push(x => go(x, T.x, gy), x => { x.rot = 90; x.z = T.z + 1; cls(x, 'climb', 1); return go(x, T.x, T.y, { spd: 0.9, keep: 1 }); }, rest);
@@ -8520,6 +9425,7 @@ function sceneRun(box, onTap, onSay) {
       q.push(x => { const top = x.b.topfly; takeoff(x); if (Math.random() < 0.35) say(x, top ? 'topfly' : 'flyoff'); return go(x, clamp(x.x + rnd(40) - 20, 8, 92), clamp(x.y + 12, 42, 76), { ease: 'ease-in' }); },
         x => go(x, 8 + rnd(84), gy, { ease: 'ease-out' }), x => { land(x); return 800 + rnd(1500); }); return;
     }
+    if (pc && pc.span) { q.push(x => { clear(x); fxText(x, '폴짝!'); return go(x, clamp(x.x + rnd(10) - 5, 6, 94), gy, { spd: 3.2, ease: 'ease-in' }); }, waitStep(700 + rnd(1200))); return; }   // 천장 다리에서는 폴짝 뛰어내린다
     const base = pc && !decHang(pc.e._d) ? clamp(parseFloat(pc.e.style.bottom) + 1, r[0], r[1]) : gy;
     if (a.y - base < hP(a) * 0.9) { q.push(x => { clear(x); return go(x, gx, gy); }, waitStep(600)); return; }
     q.push(x => { cls(x, 'perched', 0); cls(x, 'hang', 0); cls(x, 'climb', 1); x.state = 'down'; x.rot = -90; return go(x, x.x, base, { spd: 0.9, keep: 1 }); },   // 머리를 아래로 하고 내려온다
@@ -8536,6 +9442,51 @@ function sceneRun(box, onTap, onSay) {
     const bx = clamp(lose === L ? mx - gap - 9 : mx + gap + 9, 6, 94);
     lose.q.push(x => go(x, bx, y, { keep: 1, spd: 2.5, ease: 'ease-out' }), x => { stop(x); x.act = 'flipped'; x.rot = poseOf(x, 'flipped') ? 0 : 180; x.act = ''; pose(x); return startAct(x, 'flipped'); }, x => { x.rot = 0; pose(x); say(x, 'lose', 1); return 1800; });
     o.until = 0;
+  }
+  /* ---- 사마귀끼리 만나면: 서로 몸을 세워 겁을 주고, 한쪽이 물러난다 (실제로는 서로 잡아먹을 수 있어 따로 키운다) ---- */
+  function meet(a, o) {
+    const t = Date.now(), fa = o.x >= a.x ? 1 : -1; a.metAt = o.metAt = t; a.q = []; o.q = [];
+    a.q.push(x => { stop(x); x.face = fa; pose(x); say(x, 'meet', 1); return startAct(x, 'threat'); }, waitStep(600));
+    o.q.push(x => { stop(x); x.face = -fa; pose(x); return startAct(x, 'threat', 1700); }, x => go(x, clamp(x.x + fa * (22 + rnd(10)), 6, 94), x.y, { spd: 1.6 }), waitStep(900));
+    o.until = 0;
+  }
+  /* ---- 살아 있는 먹이 사냥: 먹이를 넣어 주면 고개를 돌려 보고, 살금살금 다가가 잠깐 멈췄다가 앞다리로 낚아챈다 ---- */
+  function hunt(pid, food) {
+    const a = find(pid); if (!a || a.b.k !== 'mantis' || a.zone === 'still' || a.drag || a.flying || a.state || wet) return false;
+    const fly = food === 'fly' || food === 'bfly', r = zoneY(a.zone, G), side = a.x < 50 ? 1 : -1;
+    const px = clamp(a.x + side * (18 + rnd(8)), 8, 92), py = fly ? clamp(a.y + 16 + rnd(10), 24, 72) : clamp(a.y, r[0], r[1]);
+    const e = el('i', 'hprey' + (fly ? ' fly' : ''), pic(food)); e.style.left = px + '%'; e.style.bottom = py + '%'; box.append(e);
+    const gone = () => { if (e.isConnected) e.remove(); };
+    endAct(a); a.hold = 0;
+    a.q = [
+      x => { stop(x); x.face = side; pose(x); say(x, 'hunt', 1); return startAct(x, fly ? 'lookup' : 'look', 1000); },
+      x => { startAct(x, 'stalk', 30000); return go(x, clamp(px - side * 9, 6, 94), x.y, { spd: 1.2 }); },
+      x => { endAct(x); stop(x); e.classList.add('near'); e.style.left = (x.x + side * 6) + '%'; e.style.bottom = (x.y + hP(x) * 0.42) + '%'; return startAct(x, 'ambush', 800); },
+      x => { setTimeout(() => { e.classList.add('caught'); setTimeout(gone, 260); }, 240); return startAct(x, 'strike', 620); },
+      x => { gone(); const t = startAct(x, 'eatm'); if (Math.random() < 0.6) say(x, 'caught', 1); return t; },
+      x => { if (Math.random() < 0.5) return startAct(x, 'groom'); return 400; }
+    ];
+    a.until = 0; setTimeout(gone, 30000);
+    return true;
+  }
+  /* ---- 화면의 빈 곳을 누르면 사마귀가 그쪽으로 고개를 돌려 본다 (사마귀는 고개를 돌려 움직이는 것을 살핀다) ---- */
+  function gaze(cx, cy) {
+    const R = box.getBoundingClientRect(), x = (cx - R.left) / R.width * 100, y = (R.bottom - cy) / R.height * 100; let said = false;
+    actors.forEach(a => {
+      if (a.b.k !== 'mantis' || a.zone === 'still' || a.drag || a.act || a.flying || a.shel || (a.state && a.state !== 'top') || a.el.classList.contains('moving') || a.hold > Date.now()) return;
+      if (!a.state) { a.face = x > a.x ? 1 : -1; pose(a); }
+      a.until = Math.max(a.until, Date.now() + startAct(a, y > a.y + 18 && poseOf(a, 'lookup') ? 'lookup' : 'look', 1300));
+      if (!said && Math.random() < 0.3) { said = true; say(a, 'gaze'); }
+    });
+  }
+  /* ---- 허물 벗기: 사마귀는 가지나 천장에 매달려서 허물을 벗는다. 매달릴 곳이 있으면 거기에 매달려 꿈틀거린 뒤 내려온다 ---- */
+  function molt(pid) {
+    const a = find(pid); if (!a || a.zone === 'still' || a.drag) return false;
+    const pcs = perches(a).filter(pc => pc.kind === 'cling' || decHang(pc.e._d)); if (!pcs.length) return false;
+    const T = target(a, pick(pcs)); if (T.kind !== 'hang') return false;
+    clear(a); a.q = []; a.x = T.x; a.y = T.y; place(a, 0); settle(a, T); cls(a, 'molting', 1); a.hold = 0; a.until = Date.now() + 3200;
+    setTimeout(() => cls(a, 'molting', 0), 3000);
+    return true;
   }
   /* ---- 그 생물만 하는 일 ---- */
   function special(a, i) {
@@ -8555,8 +9506,18 @@ function sceneRun(box, onTap, onSay) {
         x => go(x, x.x, rf(r[0], r[1]), { keep: 1, spd: 0.8, ease: 'ease-in' }), waitStep(1200));
       return true;
     }
-    if (b.dish && i.adult && R() < 0.16) {                                                                 // 먹이 접시에 가서 핥아 먹는다
-      const d = box._decs.filter(e => e._d.k === 'jellydish' || e._d.k === 'dish')[0];
+    if (b.k === 'mantis' && !i.adult && !a.state && R() < 0.14) {                                          // 어린 사마귀는 가고 싶은 곳을 겨냥해 폴짝 뛰어 건넌다
+      const tx = clamp(a.x + (rnd(2) ? 1 : -1) * (16 + rnd(14)), 8, 92);
+      q.push(x => { stop(x); x.face = tx > x.x ? 1 : -1; pose(x); startAct(x, 'jump', 2600); return 340; }, x => { fxText(x, '폴짝!'); return go(x, tx, x.y, { spd: 4.5, ease: 'ease-out' }); }, x => { endAct(x); stop(x); if (R() < 0.3) say(x, 'jump'); return 800; });
+      return true;
+    }
+    if (b.k === 'tiger' && i.adult && !a.state && R() < 0.4) {                                             // 길앞잡이: 다다다 달리다 멈춰서 다시 보고, 또 달린다
+      const d = rnd(2) ? 1 : -1, x1 = clamp(a.x + d * (16 + rnd(10)), 8, 92), x2 = clamp(x1 + d * (14 + rnd(10)), 8, 92);
+      q.push(x => { if (R() < 0.3) say(x, 'dash'); return go(x, x1, rf(r[0], r[1]), { spd: 1.5 }); }, actStep('look', 650), x => go(x, x2, rf(r[0], r[1]), { spd: 1.5 }), actStep('look', 650), waitStep(500));
+      return true;
+    }
+    if (b.dish && i.adult && R() < 0.16) {                                                                 // 먹이 접시나 수액 나무에 가서 핥아 먹는다
+      const d = box._decs.filter(e => e._d.k === 'saptree' || e._d.k === 'jellydish' || e._d.k === 'dish')[0];
       if (d) { const side = a.x < d._d.x ? -1 : 1; q.push(x => go(x, clamp(d._d.x + side * 9, 6, 94), clamp((parseFloat(d.style.bottom) || G[0]) + 1, r[0], r[1])), x => { x.face = -side; pose(x); return 0; }, actStep('lick'), waitStep(800)); return true; }
     }
     if (b.duel && i.adult && R() < 0.09) {
@@ -8576,18 +9537,69 @@ function sceneRun(box, onTap, onSay) {
     if (a.b.school && Math.random() < 0.7) { const m = actors.filter(o => o !== a && o.p.sp === a.p.sp && o.zone === a.zone && !o.state)[0]; if (m) { x = clamp(m.x + rnd(18) - 9, 6, 94); y = clamp(m.y + rnd(10) - 5, r[0], r[1]); } }   // 같은 종끼리 모여 다닌다
     a.q.push(q => go(q, x, y), waitStep(400 + rnd(1800)));
   }
+  /* ---- 날씨: 비(눈)가 오면 숨을 곳을 찾아 들어가고, 그치면 나와서 몸을 닦거나 물방울을 마신다 ----
+     흙을 파는 무리는 흙 속으로, 나머지는 굴 · 낙엽 더미 · 나무껍질 속이나 잎 · 덩굴 · 가지 아래로 간다. 숨을 데가 없으면 구석에 웅크리고 알려 준다. */
+  let wet = null;                                            // 'rain' · 'snow' · null
+  const BURROW = { stag: 1, rhino: 1, chafer: 1, digger: 1, grub: 1 }, DRINK = { mantis: 1, stick: 1, hopper: 1, katydid: 1, bfly: 1, ladybug: 1 };
+  function shelter(a) {
+    const b = a.b, r = zoneY(a.zone, G); let q = a.q = [];
+    if (a.shel && a.state) {                                 // 숨어 있는 동안: 가만히 기다리다가 가끔 밖을 내다본다
+      if (a.state === 'in' && a.el.classList.contains('den') && Math.random() < 0.4) q.push(x => { cls(x, 'peek', 1); return 1500 + rnd(1200); }, x => { cls(x, 'peek', 0); return 2500 + rnd(3000); });
+      else q.push(x => { if (Math.random() < 0.1) say(x, 'rainwait'); return 2600 + rnd(3200); });
+      return;
+    }
+    if (a.state === 'in' || a.state === 'hang' || a.state === 'cling') { a.shel = 1; q.push(waitStep(1500)); return; }   // 마침 숨기 좋은 곳에 있었다
+    if (a.flying) { q.push(x => go(x, x.x, rf(G[0] + 1, G[1] - 2), { ease: 'ease-out' }), x => { land(x); return 150; }); return; }
+    clear(a); q = a.q = [];
+    const pcs = perches(a), ins = pcs.filter(pc => pc.kind === 'in'), under = pcs.filter(pc => pc.kind === 'cling' || decHang(pc.e._d)), done = key => x => { x.shel = 1; if (Math.random() < 0.45) say(x, key); return 1200; };
+    if (BURROW[b.k] && a.zone !== 'air' && (!ins.length || Math.random() < 0.5)) {
+      q.push(x => go(x, clamp(x.x + rnd(16) - 8, 8, 92), rf(r[0], r[1])), actStep('dig', 1500), x => { x.state = 'dug'; cls(x, 'dug', 1); return 0; }, done('raindug')); return;
+    }
+    if (ins.length) { toPerch(a, pick(ins)); q.push(done('rainhide')); return; }
+    if (under.length) { toPerch(a, pick(under)); q.push(done('rainhide')); return; }
+    q.push(x => go(x, x.x < 50 ? 7 : 93, rf(G[0] + 1, G[1] - 2)), x => { stop(x); x.state = 'huddle'; cls(x, 'huddle', 1); x.shel = 1; say(x, 'noshelter', 1); return 4500; });
+  }
+  function weather(w, k, quiet) {
+    const on = w !== 'dry', t0 = Date.now();
+    if (sea) { wet = on ? w : null; return; }
+    if (k !== 'out') { wet = null; return; }
+    if (on && !wet) {
+      wet = w; let first = !quiet;
+      actors.forEach(a => { if (a.zone === 'still' || a.drag) return; a.q = []; a.until = t0 + rnd(quiet ? 400 : 2200); if (first) { first = false; say(a, w === 'snow' ? 'snowstart' : 'rainstart', 1); } });
+    } else if (!on && wet) {
+      const was = wet; wet = null; let first = true;
+      actors.forEach(a => {
+        if (!a.shel || a.zone === 'still' || a.drag) return;
+        a.q = []; if (a.state === 'dug' || a.state === 'huddle' || !a.state) clear(a); else { a.shel = 0; leave(a); }
+        const after = was === 'rain' && DRINK[a.b.k] && Math.random() < 0.6 ? 'drink' : a.b.k === 'mantis' ? 'groom' : a.b.acts.some(x => x[0] === 'clean') ? 'clean' : '';
+        if (after) a.q.push(actStep(after), waitStep(700));
+        if (first) { first = false; a.q.unshift(x => { say(x, 'rainend', 1); return 300; }); }
+        a.until = t0 + 600 + rnd(4000);
+      });
+    }
+  }
   function plan(a) {
-    const i = a.info = petInfo(a.p), b = a.b, r = zoneY(a.zone, G), q = a.q = [], roll = Math.random();
+    const i = a.info = petInfo(a.p), b = a.b, r = zoneY(a.zone, G), roll = Math.random();
+    if (wet && !sea) { shelter(a); return; }
+    const q = a.q = [];
+    if (wet === 'rain' && b.k === 'frog' && !a.state && roll < 0.45) { q.push(actStep('croak'), waitStep(700 + rnd(1200))); return; }   // 청개구리는 비가 오면 운다
     if (a.state) {                                           // 소품에 있을 때: 그 자리에서 버릇을 하거나 얼굴을 내밀다가, 내려온다
       if (a.state === 'in') { if (a.el.classList.contains('den') && a.stay < 2 && roll < 0.6) { a.stay++; q.push(x => { cls(x, 'peek', 1); return 1600 + rnd(1400); }, x => { cls(x, 'peek', 0); return 1800 + rnd(2600); }); return; } }
-      else if (b.acts.length && a.stay < 2 && roll < 0.55 && (a.state === 'top' || a.state === 'cling' || a.state === 'hang')) { a.stay++; q.push(actStep(wpick(b.acts)), waitStep(900 + rnd(2200))); return; }
+      else if (a.state === 'hang' && a.perch && a.perch.span && a.stay < 4 && roll < 0.5) {     // 덩굴 다리 · 망 뚜껑 아래를 거꾸로 매달린 채 걸어 다닌다
+        a.stay++; const tx = rf(a.perch.span[0], a.perch.span[1]); q.push(x => { if (Math.random() < 0.2) say(x, 'spanwalk'); return go(x, tx, x.y, { spd: 0.8 }); }, x => { stop(x); return 900 + rnd(2200); }); return;
+      }
+      else if (b.acts.length && a.stay < 2 && roll < 0.55 && (a.state === 'top' || a.state === 'cling' || a.state === 'hang')) { a.stay++; q.push(actStep(habit(a)), waitStep(900 + rnd(2200))); return; }
       leave(a); return;
     }
     if (i.eats && !i.fed && roll < 0.12) { q.push(x => go(x, 38 + rnd(24), x.zone === 'air' || x.zone === 'swim' ? r[0] + 4 : G[0] + 1), waitStep(2400)); return; }   // 배고프면 앞으로 다가온다
+    if (b.k === 'mantis' && Date.now() - (a.metAt || 0) > 30000 && roll < 0.3) {                                // 사마귀끼리 가까이 만나면 서로 겁을 주고 한쪽이 물러난다
+      const o = actors.filter(x => x !== a && x.b.k === 'mantis' && x.zone !== 'still' && !x.state && !x.drag && !x.flying && !x.act && !(x.hold > Date.now()) && Math.abs(x.x - a.x) < 17 && Math.abs(x.y - a.y) < 12)[0];
+      if (o) { meet(a, o); return; }
+    }
     if (special(a, i)) return;
     const pcs = perches(a);
     if (pcs.length && roll < 0.42) { const liked = pcs.filter(pc => i.sp.likes.indexOf(pc.k) >= 0); toPerch(a, pick(liked.length && Math.random() < 0.7 ? liked : pcs)); return; }
-    if (b.acts.length && roll < 0.74) { q.push(actStep(wpick(b.acts)), waitStep(500 + rnd(1600))); return; }
+    if (b.acts.length && roll < 0.74) { q.push(actStep(habit(a)), waitStep(500 + rnd(1600))); return; }
     if (roll > 0.92) { q.push(waitStep(1500 + rnd(2500))); return; }
     wander(a);
   }
@@ -8660,9 +9672,9 @@ function sceneRun(box, onTap, onSay) {
     const a = find(pid); if (!a || a.zone === 'still' || a.drag || a.flying) return;
     const b = a.b, k = b.k; let name = '';
     if (kind === 'eat') name = k === 'mantis' ? 'eatm' : k === 'waterbug' ? 'strike' : b.dish ? 'lick' : b.tail ? 'peck' : k === 'bfly' || k === 'bug' ? 'sip' : b.acts.some(x => x[0] === 'pick') ? 'pick' : 'munch';
-    else if (kind === 'touch') name = k === 'puffer' ? 'puff' : k === 'hermit' ? 'tuck' : 'happy';
-    else if (kind === 'water') name = sea ? 'happy' : 'clean';
-    else if (kind === 'tap') name = poseOf(a, 'look') && !a.act ? 'look' : '';                // 누르면 이쪽을 쳐다본다 (그 자세 그림이 있는 종만)
+    else if (kind === 'touch') name = k === 'puffer' ? 'puff' : k === 'hermit' ? 'tuck' : a.p.sp === 'longhop' && a.info.adult ? 'pound' : 'happy';   // 방아깨비는 방아 찧기
+    else if (kind === 'water') name = sea ? 'happy' : k === 'mantis' && poseOf(a, 'drink') ? 'drink' : 'clean';   // 사마귀는 뿌려 준 물방울을 핥아 마신다
+    else if (kind === 'tap') name = a.act ? '' : k === 'ladybug' && !a.state && poseOf(a, 'playdead') && Math.random() < 0.45 ? 'playdead' : poseOf(a, 'look') ? 'look' : '';   // 무당벌레는 놀라면 죽은 척한다                // 누르면 이쪽을 쳐다본다 (그 자세 그림이 있는 종만)
     if (name) a.until = Math.max(a.until, Date.now() + startAct(a, name));
   }
   /* 새로 놓아 준 소품을 보러 간다 */
@@ -8673,7 +9685,7 @@ function sceneRun(box, onTap, onSay) {
     if (pcs.length) toPerch(a, pcs[0]); else if (e) a.q.push(x => go(x, clamp(e._d.x + (x.x < e._d.x ? -9 : 9), 6, 94), clamp(x.y, r[0], r[1])), waitStep(3000));
     a.until = 0;
   }
-  return { stop() { clearInterval(tick); actors.forEach(a => { clearTimeout(a.actEnd); clearTimeout(a.poseT); }); }, actors, box, walk, react, visit, _t: { toPerch, settle, target, perches, startAct, endAct, takeoff, land, clear, go, duel, plan }, hold(pid, ms) { const a = find(pid); if (a) a.hold = Date.now() + ms; return a; } };
+  return { weather, hunt, gaze, molt, stop() { clearInterval(tick); actors.forEach(a => { clearTimeout(a.actEnd); clearTimeout(a.poseT); }); }, actors, box, walk, react, visit, _t: { toPerch, settle, target, perches, startAct, endAct, takeoff, land, clear, go, duel, plan }, hold(pid, ms) { const a = find(pid); if (a) a.hold = Date.now() + ms; return a; } };
 }
 
 /* ---------- 화면: 곤충관 · 수중관 ---------- */
@@ -8735,7 +9747,7 @@ function Zoo(opt) {
         const evs = []; advance(p, evs); save();
         if (evs.length) { SFX.grow(); Zoo({ z: 1, grew: [{ p, how: evs[0].how }] }); return; }                    // 단계가 바뀌면 다시 그리고 축하한다
         if (e) e.style.setProperty('--w', petSize(p) + 'px');
-        const g = curMM(p) - m0; if (res.v) SCENE.react(p.id, 'eat'); talk(p, res.msg + (g >= 0.05 ? ' <em class="plus">+' + fmtMM(g) + '</em>' : ''), 0, null, 1); refreshNeed(p); drawBar(); if (petInfo(p).fed < 2) foods(p);
+        const g = curMM(p) - m0; if (res.v && !(['fly', 'bfly', 'crick', 'worm1', 'worm2'].indexOf(f) >= 0 && SCENE.hunt(p.id, f))) SCENE.react(p.id, 'eat'); talk(p, res.msg + (g >= 0.05 ? ' <em class="plus">+' + fmtMM(g) + '</em>' : ''), 0, null, 1); refreshNeed(p); drawBar(); if (petInfo(p).fed < 2) foods(p);
       };
       box.append(b);
     });
@@ -8744,7 +9756,9 @@ function Zoo(opt) {
   const onSay = (a, key, force) => {                        // 버릇을 하면서 가끔 한마디 한다. 너무 자주 떠들지 않게 사이를 둔다.
     if (scene.querySelector('.bub') || document.querySelector('.psheet') || scene.querySelector('.drag')) return;
     if (!force && Date.now() - ZTALK < 9000) return;
-    const t = actLine(a, key); if (t) talk(a.p, t, 3400, null, 1);
+    const t = actLine(a, key); if (!t) return;
+    if (key === 'noshelter') { talk(a.p, t + ' <u>꾸미러 가기</u>', 6500, () => Decorate(), 1); return; }
+    talk(a.p, t, 3400, null, 1);
   };
   SCENE = sceneRun(scene, (a, toHab, dropped) => {
     const p = a.p;
@@ -8754,8 +9768,10 @@ function Zoo(opt) {
     if (a.zone === 'still') talk(p, idleStill(p)); else speak(p, 'tap');
   }, onSay);
   drawBar();
+  WX.attach(scene);                                                          // 날씨를 입힌다
   scene.addEventListener('click', ev => {                                   // 친구를 고른 뒤 빈 곳을 누르면 그리로 간다
-    if (ZSEL == null || (ev.target.closest && ev.target.closest('.pet,.bub,.hdec'))) return;
+    if (ev.target.closest && ev.target.closest('.pet,.bub,.hdec')) return;
+    if (ZSEL == null) { if (SCENE) SCENE.gaze(ev.clientX, ev.clientY); return; }
     if (SCENE && SCENE.walk(ZSEL, ev.clientX, ev.clientY)) SFX.tap();
   });
   /* 들어오면 반기고, 자란 친구는 먼저 알린다. 그 뒤로는 가끔 말을 건다. */
@@ -8763,17 +9779,23 @@ function Zoo(opt) {
   grew.forEach(g => q.push(() => {
     const e = elOf(g.p), a0 = stagesOf(spOf(g.p.sp)), born = g.p.si > 0 && a0[g.p.si - 1].ph === 'egg' && a0[g.p.si].ph !== 'egg' && spOf(g.p.sp).life !== 'livefish';
     if (e && born) { SCENE.hold(g.p.id, 3000); hatchFx(e, g.p); SFX.pop(); setTimeout(() => { if (SCENE && SCENE.box === scene) speak(g.p, 'grew', { how: g.how }); }, 2300); return; }   // 알이 흔들리다가 깨어난다
-    if (e) { e.classList.add('grewup'); setTimeout(() => e.classList.remove('grewup'), 2400); } speak(g.p, 'grew', { how: g.how });
+    if (e) { e.classList.add('grewup'); setTimeout(() => e.classList.remove('grewup'), 2400); }
+    if (e && g.p.shed === today() && spOf(g.p.sp).hall === 'mantis' && SCENE.molt(g.p.id)) { setTimeout(() => { if (SCENE && SCENE.box === scene) speak(g.p, 'grew', { how: g.how }); }, 2400); return; }   // 매달려서 허물을 벗는다
+    speak(g.p, 'grew', { how: g.how });
   }));
   /* 사육 도우미에서 모자라던 것을 놓아 주었으면, 그 친구가 보러 가서 고마워한다 */
   const nds = habNeeds(hi), unmet = nds.filter(n => !n.ok).map(n => n.k), fixed = nds.filter(n => n.ok && (h0.nd || []).indexOf(n.k) >= 0)[0];
   if ((h0.nd || []).join() !== unmet.join()) { h0.nd = unmet; save(); }
-  if (fixed && !opt.z) { const fp = S.pets.filter(p => p.hab === hi && fixed.pids.indexOf(p.id) >= 0 && petZone(p) !== 'still')[0]; if (fp) q.push(() => { SCENE.visit(fp.id, fixed.want); talk(fp, tkFresh(TK.thanks), 3800, null, 1); }); }
+  if (fixed && !opt.z) { const fp = S.pets.filter(p => p.hab === hi && fixed.pids.indexOf(p.id) >= 0 && petZone(p) !== 'still')[0]; if (fp) q.push(() => { SCENE.visit(fp.id, fixed.want); talk(fp, tkWho() && Math.random() < 0.4 ? tkCallLine('thanksName') : tkFresh(TK.thanks), 3800, null, 1); }); }
   ev.filter(e => e.p.hab !== hi).forEach(e => toast('🎉 <b>' + (e.p.nm || spOf(e.p.sp).n) + '</b> — ' + e.how + '!'));
   if (ev.length || (opt.grew || []).length) SFX.win();
   if (opt.say) q.push(() => speak(opt.say[0], opt.say[1]));
-  if (!q.length && mine.length && !opt.z) q.push(() => speak(pick(mine), 'enter'));
-  let n = 0; const first = setTimeout(function run() { if (n < q.length) { q[n++](); setTimeout(run, 3900); } }, 700);
+  if (!q.length && mine.length && !opt.z) {                                 // 들어오면 반긴다. 이름을 알면 다른 친구들이 먼저 이름을 부르고, 한 친구가 인사말을 한다
+    const g0 = pick(mine), who = tkWho(), rest = who ? mine.filter(p => p !== g0 && petZone(p) !== 'still').sort(() => Math.random() - 0.5).slice(0, 2) : [];
+    rest.forEach(p => q.push(() => { talk(p, tkCallLine('echoName'), 2200, null, 1); return 1500; }));
+    q.push(() => speak(g0, 'enter'));
+  }
+  let n = 0; const first = setTimeout(function run() { if (n < q.length) { const d = q[n++](); setTimeout(run, typeof d === 'number' ? d : 3900); } }, 700);
   const iv = setInterval(() => {
     const live = S.pets.filter(p => p.hab === hi); if (!live.length || document.querySelector('.psheet') || scene.querySelector('.bub') || scene.querySelector('.drag') || n < q.length) return;
     if (Date.now() - ZTALK < 6000) return;
@@ -8781,7 +9803,7 @@ function Zoo(opt) {
     const hungry = live.filter(p => { const i = petInfo(p); return i.eats && !i.fed; }), p = hungry.length && Math.random() < 0.45 ? pick(hungry) : pick(live);
     if (petZone(p) === 'still') talk(p, idleStill(p)); else speak(p, 'idle');
   }, S.pv !== false && TTS.has ? 12500 : 8500);
-  leaveSession = () => { clearInterval(iv); clearTimeout(first); if (ro) ro.disconnect(); if (SCENE) SCENE.stop(); SCENE = null; TTS.stop(); };
+  leaveSession = () => { clearInterval(iv); clearTimeout(first); if (ro) ro.disconnect(); WX.detach(); if (SCENE) SCENE.stop(); SCENE = null; TTS.stop(); };
 }
 function idleStill(p) {
   const i = petInfo(p), w = i.sp.w;
@@ -8918,6 +9940,207 @@ function Decorate() {
   r.append(el('p', 'sub', '꾸미는 요령: 키 큰 것은 뒤에, 낮은 것은 앞에 놓으면 깊어 보여요. 한가운데는 비워 두고 양옆에 겹쳐 놓으면 자연스러워요.'));
   const likes = S.pets.filter(p => p.hab === hi).map(p => spOf(p.sp)).map(sp => '<b>' + sp.n + '</b>: ' + sp.likes.map(x => itemN(x)).join(', '));
   if (likes.length) r.append(el('p', 'sub', '이 집 친구들이 좋아하는 것 — ' + likes.join(' / ')));
+}
+
+/* ================= 박물관: 탐험 나가기 (11/30) =================
+   공부와 게임으로 얻던 "발견"을, 아이가 직접 서식지에 나가 숨은 생물을 찾아내는 장면으로 바꾼 것이다.
+   · 탐험권(S.tix): 하루 세 과목을 다 하면 1장(닷새째는 희귀한 친구), 게임에서 목표를 넘기면 과목마다 하루 1장. 예전의 발견 기회와 같은 수다.
+   · 탐험지(XPLACE): 종마다 실제로 사는 곳에만 나온다. 사람이 기르는 생물(금붕어 · 누에 등)은 "기르는 곳"에 있다.
+   · 한 번의 탐험: 세 구역을 다니며 흔들리는 풀 · 돌 · 나무를 눌러 찾는다 → 새 친구를 만나면 돋보기로 살펴보고(문제 두 개) 도감에 올린다 → 탐험 수첩(S.xlog)에 적힌다.
+   · 데려오는 것은 예전대로 상점에서 한다(용돈을 모아 쓰는 연습). 나라에서 보호하는 종(XPROT)은 "자연에서는 눈으로만" 이라고 알려 준다.
+   날씨(WX)는 탐험지에도 그대로 흐른다. 비가 오면 풀이 흔들리지 않아서 숨은 곳을 스스로 짐작해야 한다. */
+const XPLACE = {
+  grass: { n: '풀숲', img: 'habbg', g: 'grass', d: '햇살이 드는 풀밭이에요. 풀잎 사이를 잘 살펴봐요.', sp: 'mantis small hangra king hopper longhop katydid ladybug tiger jewelbug', spots: 'grass foxtail rock flower2 leafpile log taro grass foxtail' },
+  bloom: { n: '꽃밭', img: 'bg_bloom', g: 'bloom', d: '들꽃이 가득 핀 들판이에요. 꽃을 찾아오는 친구들이 있어요.', sp: 'cabwhite swallow blackswal chafer ladybug', spots: 'flower2 orchid grass foxtail flower2 rock potplant taro' },
+  autumn: { n: '참나무 숲', img: 'bg_autumn', g: 'autumn', d: '참나무가 우거진 숲이에요. 나무줄기와 낙엽 밑을 살펴봐요.', sp: 'wide baby sawstag kingstag flatstag rhino deer chafer cicada stick molecr', spots: 'saptree log bark leafpile tallwood ybranch burrowden twigs mush leafpile' },
+  night: { n: '밤 숲', img: 'bg_night', g: 'night', d: '달이 뜬 여름밤의 숲이에요. 밤에 움직이는 친구들을 만나요.', sp: 'firefly rhino sawstag kingstag flatstag katydid', spots: 'saptree log grass bark tallwood mossmound leafpile foxtail' },
+  jungle: { n: '먼 나라 열대 숲', img: 'bg_jungle', g: 'jungle', d: '비가 많이 오는 더운 나라의 숲이에요. 우리나라에 없는 친구들이 살아요.', sp: 'leaf ghost shield flower devil violin herc cauc giraffa', spots: 'taro orchid twigs leafpile tallwood ybranch log potplant taro' },
+  farm: { n: '기르는 곳', img: 'bg_desk', g: 'desk', d: '사람이 오래전부터 길러 온 생물을 만나는 곳이에요.', sp: 'silkmoth goldfish koi guppy betta angel axolotl', spots: 'potplant pot wplant stones twigs rplant claypipe floatplant', tame: 1 },
+  pond: { n: '연못', img: 'bg_pond', g: 'pond', sea: 1, d: '연잎이 떠 있는 고요한 연못이에요. 수초와 돌 틈을 살펴봐요.', sp: 'medaka loach crucian frog dbeetle waterbug strider reddrag kingdrag softturtle pondturtle catfish shrimp', spots: 'wplant stones floatplant drift rplant tallplant pot eelgrass carpet' },
+  valley: { n: '계곡', img: 'bg_valley', g: 'valley', sea: 1, d: '맑은 물이 흐르는 산골 계곡이에요. 돌 밑에 누가 있을까요?', sp: 'marsh crayfish minnow mandarin', spots: 'stones mainrock drift bigdrift stones slatecave wplant boulder' },
+  ocean: { n: '바다', img: 'seabg', g: 'ocean', sea: 1, d: '햇살이 비치는 푸른 바다예요. 바위와 모래 바닥을 살펴봐요.', sp: 'crab hermit starfish jellyfish octopus ray shark flounder puffer mudskip lobster seaturtle', spots: 'boulder mainrock clamshell barrel slatecave stones drift coral' },
+  kelp: { n: '다시마 숲', img: 'bg_kelp', g: 'kelp', sea: 1, d: '긴 다시마가 숲을 이룬 바다예요.', sp: 'seahorse urchin turban cuttle', spots: 'eelgrass seafan boulder tallplant mainrock eelgrass stones' },
+  reef: { n: '산호초', img: 'bg_reef', g: 'reef', sea: 1, d: '알록달록한 산호가 가득한 따뜻한 바다예요.', sp: 'clown bluetang lionfish seaturtle', spots: 'coral anemone seafan coral boulder anemone clamshell' }
+};
+/* 나라에서 보호하는 종 (2026-11 확인: 환경부 멸종위기 야생생물 · 해양수산부 해양보호생물 · 포획 금지 야생생물) */
+const XPROT = { waterbug: '멸종위기 야생생물', dbeetle: '멸종위기 야생생물', pondturtle: '멸종위기 야생생물 · 천연기념물', seaturtle: '해양보호생물', seahorse: '해양보호생물', softturtle: '함부로 잡으면 안 되는 야생생물' };
+const XRANK = [[0, '새내기 대원'], [3, '꼬마 대원'], [8, '씩씩한 탐험가'], [15, '숲속 박사'], [25, '탐험대장'], [40, '으뜸 탐험대장']];
+const xIds = pk => XPLACE[pk].sp.split(' ').filter(id => spOf(id));
+const xNew = pk => xIds(pk).filter(id => S.dex.indexOf(id) < 0 && spOf(id).r < 4);
+const xRank = () => { const n = (S.xlog || []).length; let r = XRANK[0]; XRANK.forEach(x => { if (n >= x[0]) r = x; }); return r[1]; };
+
+/* 탐험권 주기: 예전의 discover 자리. sure = 하루 세 과목을 다 했을 때(닷새째는 희귀한 친구 흔적) */
+function giveTicket(sure) {
+  let rare = false; if (sure) { S.fullDays = (S.fullDays || 0) + 1; rare = S.fullDays % 5 === 0; }
+  (S.tix || (S.tix = [])).push({ s: sure ? 1 : 0, r: rare ? 1 : 0 }); if (S.tix.length > 30) S.tix.splice(0, S.tix.length - 30);
+  return { tix: 1, rare };
+}
+function ticketCard(r) {
+  const c = el('div', 'reward xp-tic', '<div class="rl">' + (r.rare ? '닷새 학습 보상! 희귀한 친구의 흔적을 찾았어요!' : '탐험권을 얻었어요!') + '</div><div class="re xp-ticico">🧭</div><b>탐험권 ' + (S.tix || []).length + '장</b><p>탐험을 나가서 새 친구를 찾아봐요.</p>');
+  const b = el('button', 'btn', '🧭 탐험 나가기'); b.onclick = () => Explore(); c.append(b); return c;
+}
+
+/* ---------- 지도: 어디로 갈까 ---------- */
+function Explore() {
+  if (leaveSession) { leaveSession(); leaveSession = null; }
+  const r = screen('mus xp xmap'); r.style.backgroundImage = 'linear-gradient(rgba(255,248,232,.55),rgba(255,248,232,.9) 46%,#fff8e8 72%),url(' + IMG.musbg + ')';
+  musBar(r, '🧭 탐험 나가기', Museum);
+  const n = (S.tix || []).length, who = typeof tkWho === 'function' ? tkWho() : '';
+  r.append(el('div', 'xp-head', '<b>' + xRank() + (who ? ' ' + who : '') + '</b><span>탐험권 <em>' + n + '</em>장 · 찾은 친구 ' + (S.xlog || []).length + '마리</span>'));
+  if (!n) r.append(el('p', 'mhint', '탐험권이 없어요. 하루 세 과목을 다 하거나, 게임에서 목표 점수를 넘기면 탐험권이 생겨요.'));
+  const grid = el('div', 'xp-places');
+  Object.keys(XPLACE).forEach(pk => {
+    const P = XPLACE[pk], left = xNew(pk).length, all = xIds(pk).length;
+    const b = el('button', 'xp-place' + (left ? '' : ' done'), '<b>' + P.n + '</b><small>' + (left ? '아직 못 만난 친구 ' + left + '마리' : '여기 친구는 모두 만났어요 (' + all + '마리)') + '</small>');
+    b.style.backgroundImage = 'linear-gradient(rgba(0,0,0,0) 30%,rgba(0,0,0,.55)),url(' + IMG[P.img] + ')';
+    b.onclick = () => {
+      if (!(S.tix || []).length) { toast('탐험권이 있어야 나갈 수 있어요.'); SFX.no(); return; }
+      if (!left && !confirm(P.n + '의 친구는 모두 만났어요.\n그래도 탐험권을 써서 나가 볼까요? (먹이를 찾을 수 있어요)')) return;
+      SFX.pop(); xStart(pk);
+    };
+    grid.append(b);
+  });
+  r.append(grid);
+  const nav = el('nav', 'mnav n3');
+  [['<span class="emo">📒</span>', '탐험 수첩', XBook], ['mantis', '도감', Dex], ['<span class="emo">🏛️</span>', '박물관', Museum]].forEach(x => { const b = el('button', '', (x[0].charAt(0) === '<' ? x[0] : pic(x[0])) + '<span>' + x[1] + '</span>'); b.onclick = x[2]; nav.append(b); });
+  r.append(nav);
+}
+
+/* ---------- 탐험 한 번 ---------- */
+let XS = null;
+function xStart(pk) {
+  const P = XPLACE[pk], tk = S.tix.shift(), pool = xNew(pk); let target = null;
+  if (pool.length && (tk.s || Math.random() < 0.6)) {
+    let cand = tk.r ? pool.filter(id => spOf(id).r === 3) : pool; if (!cand.length) cand = pool;
+    let tot = 0; cand.forEach(id => { tot += RAR[spOf(id).r].w; }); let x = Math.random() * tot; target = cand[0];
+    for (let i = 0; i < cand.length; i++) { x -= RAR[spOf(cand[i]).r].w; if (x <= 0) { target = cand[i]; break; } }
+  }
+  const known = xIds(pk).filter(id => S.dex.indexOf(id) >= 0 && id !== target).sort(() => Math.random() - 0.5), kinds = P.spots.split(' ').filter(k => IMG[k]);
+  const areas = [0, 1, 2].map(() => ({ spots: kinds.slice().sort(() => Math.random() - 0.5).slice(0, 6).map(k => ({ k, c: null, open: false })) }));
+  const put = (ai, c) => { const free = areas[ai].spots.filter(s => !s.c); if (free.length) pick(free).c = c; };
+  if (target) put(rnd(3), { t: 'new', id: target });
+  [0, 1, 2].forEach(ai => { if (known.length && Math.random() < 0.75) put(ai, { t: 'old', id: known.pop() }); });
+  const foods = (P.sea ? ['flake', 'bworm', 'algae'] : P.tame ? ['flake', 'fruit'] : ['fly', 'worm1', 'fruit', 'jelly', 'sap', 'aphid']).filter(f => FOOD[f]);
+  if (foods.length) put(rnd(3), { t: 'food', id: pick(foods) });
+  XS = { pk, ai: 0, areas, target, found: [], got: !target };
+  save(); xArea();
+}
+function xArea() {
+  if (leaveSession) { leaveSession(); leaveSession = null; }
+  const X = XS, P = XPLACE[X.pk], A = X.areas[X.ai], G = GROUND[P.g] || [6, 25];
+  const r = screen('mus xp xrun w-' + (P.sea ? 'sea' : 'bug')); r.style.backgroundImage = 'linear-gradient(rgba(255,248,232,.55),rgba(255,248,232,.9) 46%,#fff8e8 72%),url(' + IMG.musbg + ')';
+  musBar(r, '🧭 ' + P.n + ' · ' + (X.ai + 1) + '구역', () => { if (confirm('탐험을 그만하고 돌아갈까요?')) xEnd(); });
+  const box = el('div', 'hab hab2 xp-box' + (P.sea ? ' aqua' : '') + ' p-' + P.g); box.style.backgroundImage = 'url(' + IMG[P.img] + ')'; r.append(box);
+  const tip = el('div', 'mhint xp-tip', ''); r.append(tip);
+  const fit = () => box.style.setProperty('--k', clamp(Math.min(box.clientWidth / 340, box.clientHeight / 300), 1, 2.6).toFixed(2)); fit(); requestAnimationFrame(fit);
+  const XY = [[13, 20], [29, 68], [46, 8], [62, 60], [79, 26], [91, 74]];
+  const say = t => { tip.innerHTML = t; };
+  const hint = () => say(WX.raining && !P.sea && !P.tame ? '🌧️ 비가 와요. 친구들이 잎 아래나 틈에 꼭꼭 숨었어요. 숨을 만한 곳을 눌러 봐요.' : A.spots.some(s => s.c && !s.open) ? '👀 살랑살랑 흔들리는 곳이 있어요. 살금살금 다가가서 눌러 봐요.' : A.spots.some(s => s.open) ? '여기는 다 살펴봤어요. 다른 구역으로 가 볼까요?' : '조용하네요. 여기저기 눌러서 살펴보거나, 더 깊이 들어가 봐요.');
+  A.spots.forEach((s, i) => {
+    const y = XY[i][1], sc = depthScale(y), v = DECV[s.k] || [20], b = el('button', 'xp-spot' + (s.open ? ' open' : '') + (s.c && !s.open ? ' has' : ''), pic(s.k));
+    b.style.left = XY[i][0] + '%'; b.style.bottom = (G[0] + (G[1] - G[0]) * y / 100) + '%'; b.style.width = 'calc(' + (v[0] * 3.6 * sc).toFixed(1) + 'px * var(--k,1))'; b.style.zIndex = y < 34 ? 40 + Math.round(34 - y) : 20 + Math.round((100 - y) / 6);
+    b.style.animationDelay = (-i * 0.7) + 's';
+    b.onclick = () => {
+      if (s.open) return; s.open = true; b.classList.add('open', 'shake'); b.classList.remove('has'); SFX.tap();
+      setTimeout(() => {
+        b.classList.remove('shake');
+        if (!s.c) { say(pick(['아무도 없네요. 다른 곳을 살펴봐요.', '여기는 비어 있어요.', '바스락… 바람 소리였나 봐요.'])); return; }
+        const c = s.c;
+        if (c.t === 'food') { S.inv[c.id] = (S.inv[c.id] || 0) + 1; save(); SFX.ok(); xPop(b, c.id); X.found.push(c); say('🎁 ' + FOOD[c.id].n + josaX(FOOD[c.id].n) + ' 찾았어요! 박물관 가방에 넣어 두었어요.'); return; }
+        const sp = spOf(c.id); xPop(b, sp.img || sp.id); X.found.push(c);
+        if (c.t === 'old') { SFX.pop(); const f = (sp.facts && sp.facts.length) ? pick(sp.facts) : ''; say('<b>' + sp.n + '</b>' + josaX2(sp.n) + ' 여기 있었어요! ' + (f ? '“' + f + '”' : '')); if (f) TTS.pet('안녕! 나는 ' + sp.n + (jong(sp.n) ? '이야. ' : '야. ') + f, { pitch: 1.5 }); return; }
+        SFX.win(); setTimeout(() => xObserve(c.id, s.k), 900);
+      }, 520);
+    };
+    box.append(b);
+  });
+  WX.attach(box, { place: P.g, G }); hint();
+  const row = el('div', 'row xp-nav');
+  const pv = el('button', 'btn ghost', '◀ 앞 구역'); pv.disabled = X.ai === 0; pv.onclick = () => { X.ai--; xArea(); };
+  const nx = el('button', 'btn', X.ai < 2 ? '더 깊이 들어가기 ▶' : '탐험 마치기'); nx.onclick = () => { if (X.ai < 2) { X.ai++; SFX.tap(); xArea(); } else xEnd(); };
+  row.append(pv, nx); r.append(row);
+  leaveSession = () => { WX.detach(); TTS.stop(); };
+}
+const josaX = n => (jong(n) ? '을' : '를'), josaX2 = n => (jong(n) ? '이' : '가');
+function xPop(host, img) { const e = el('i', 'xp-pop', pic(img)); host.append(e); setTimeout(() => e.classList.add('up'), 30); }
+
+/* ---------- 새 친구를 만났다: 돋보기로 살펴보기 ---------- */
+function xQuiz(sp, spotK) {
+  const q = [], L = sp.life, id = sp.id, insect = sp.w === 'bug' || id === 'dbeetle' || id === 'waterbug';
+  if (insect) q.push(['다리는 모두 몇 개일까요?', ['여섯 개', '네 개', '여덟 개'], '곤충은 다리가 여섯 개예요.']);
+  else if (['crab', 'crayfish', 'lobster', 'shrimp'].indexOf(id) >= 0) q.push(['집게발까지 다리는 모두 몇 개일까요?', ['열 개', '여섯 개', '여덟 개'], '게와 새우 무리는 다리가 열 개예요.']);
+  else if (id === 'octopus') q.push(['다리는 몇 개일까요?', ['여덟 개', '여섯 개', '열 개'], '문어는 다리가 여덟 개예요.']);
+  else if (id === 'starfish') q.push(['팔은 보통 몇 개일까요?', ['다섯 개', '세 개', '여덟 개'], '불가사리는 팔이 보통 다섯 개예요.']);
+  else if (L === 'turtle') q.push(['무엇으로 숨을 쉴까요?', ['허파', '아가미', '껍데기'], '거북은 허파로 숨을 쉬어서, 물 위로 올라와 숨을 쉬어요.']);
+  else if ((L === 'fish' || L === 'livefish') && id !== 'axolotl') q.push(['무엇으로 숨을 쉴까요?', ['아가미', '허파', '지느러미'], '물고기는 아가미로 물속에서 숨을 쉬어요.']);
+  const eats = Object.keys(sp.a || {}).filter(f => sp.a[f] === 3 && FOOD[f]), not = Object.keys(FOOD).filter(f => !(sp.a || {})[f] && !(sp.y || {})[f] && (!FOOD[f].w || FOOD[f].w === sp.w)).sort(() => Math.random() - 0.5);
+  if (eats.length && not.length >= 2 && !sp.noeat) q.push(['무엇을 가장 좋아할까요?', [FOOD[eats[0]].n, FOOD[not[0]].n, FOOD[not[1]].n], sp.n + josaX3(sp.n) + ' ' + FOOD[eats[0]].n + josaX(FOOD[eats[0]].n) + ' 가장 좋아해요.', () => { know(sp, true, eats[0], 3); }]);
+  const P = XPLACE[XS.pk], others = Object.keys(DECO).filter(k => k !== spotK && IMG[k] && P.spots.indexOf(k) >= 0).sort(() => Math.random() - 0.5);
+  if (others.length >= 2) q.push(['어디에 숨어 있었나요?', [itemN(spotK), itemN(others[0]), itemN(others[1])], itemN(spotK) + '에 숨어 있었어요. 잘 봤어요!']);
+  return q.slice(0, 2);
+}
+const josaX3 = n => (jong(n) ? '은' : '는');
+function xObserve(id, spotK) {
+  const sp = spOf(id), X = XS, qs = xQuiz(sp, spotK); let k = 0, right = 0;
+  const sh = el('div', 'psheet xp-obs'), card = el('div', 'xp-card'); sh.append(card); document.body.append(sh);
+  const draw = () => {
+    card.innerHTML = '<div class="xp-lens">' + pic(sp.img || sp.id) + '<i>🔍</i></div>';
+    if (k < qs.length) {
+      const Q = qs[k]; card.append(el('h3', '', '새 친구를 만났어요! 돋보기로 살펴봐요.'), el('p', 'xp-q', Q[0]));
+      const row = el('div', 'xp-ans'); Q[1].map((t, i) => [t, i === 0]).sort(() => Math.random() - 0.5).forEach(o => {
+        const b = el('button', 'btn ghost', o[0]); b.onclick = () => {
+          if (row.classList.contains('done')) return; row.classList.add('done'); b.classList.add(o[1] ? 'ok' : 'ng'); if (o[1]) { right++; SFX.ok(); } else SFX.no();
+          row.querySelectorAll('button').forEach(x => { if (x.textContent === Q[1][0]) x.classList.add('ok'); });
+          if (Q[3]) Q[3](); card.append(el('p', 'xp-exp', (o[1] ? '맞았어요! ' : '아쉬워요. ') + Q[2]));
+          const nb = el('button', 'btn', '다음'); nb.onclick = () => { k++; draw(); }; card.append(nb);
+        }; row.append(b);
+      });
+      card.append(row); return;
+    }
+    if (S.dex.indexOf(id) < 0) S.dex.push(id);
+    (S.xlog || (S.xlog = [])).push([today(), X.pk, WX.label, id, spotK, right]); if (S.xlog.length > 200) S.xlog.splice(0, S.xlog.length - 200);
+    X.got = true; save(); SFX.win();
+    card.append(el('h3', '', '도감에 올렸어요!'), el('p', 'xp-name', '<b>' + sp.n + '</b> <span style="color:' + RAR[sp.r].c + '">' + RAR[sp.r].s + '</span>'));
+    if (qs.length) card.append(el('p', 'sub', '살펴보기 ' + right + ' / ' + qs.length + ' 맞힘'));
+    if (XPROT[id]) card.append(el('p', 'xp-prot', '🛡️ ' + sp.n + josaX3(sp.n) + ' 나라에서 보호하는 친구예요 (' + XPROT[id] + '). 자연에서는 눈으로만 보고 그대로 두어요. 박물관에서는 허가받은 곳에서 태어난 친구만 데려와요.'));
+    else card.append(el('p', 'sub', '이제 ' + WORLD[sp.w].n + ' 상점에서 데려올 수 있어요.'));
+    const nb = el('button', 'btn', '좋아요!'); nb.onclick = () => { sh.remove(); const t = document.querySelector('.xp-tip'); if (t) t.innerHTML = '<b>' + sp.n + '</b>' + josaX(sp.n) + ' 도감에 올렸어요. 더 살펴봐도 좋아요.'; }; card.append(nb);
+    TTS.pet('안녕! 나는 ' + sp.n + (jong(sp.n) ? '이야.' : '야.') + ' 만나서 반가워!', { pitch: 1.5 });
+  };
+  draw();
+}
+function xEnd() {
+  if (leaveSession) { leaveSession(); leaveSession = null; }
+  const X = XS, P = XPLACE[X.pk]; document.querySelectorAll('.xp-obs').forEach(x => x.remove());
+  const r = screen('mus xp xend'); r.style.backgroundImage = 'linear-gradient(rgba(255,248,232,.55),rgba(255,248,232,.9) 46%,#fff8e8 72%),url(' + IMG.musbg + ')';
+  musBar(r, '🧭 탐험을 마쳤어요', Museum);
+  const news = X.found.filter(c => c.t === 'new' && S.dex.indexOf(c.id) >= 0), box = el('div', 'reward');
+  box.append(el('div', 'rl', P.n + ' 탐험 · ' + WX.label));
+  if (news.length) news.forEach(c => { const sp = spOf(c.id); box.append(el('div', 're', pic(sp.img || sp.id)), el('b', '', '새 친구 ' + sp.n)); });
+  else box.append(el('p', '', X.target && !X.got ? '새 친구의 흔적은 있었는데 찾지 못했어요. 다음에는 흔들리는 곳을 모두 살펴봐요.' : '오늘은 새 친구를 못 만났어요. 다음 탐험에서 또 찾아봐요!'));
+  const olds = X.found.filter(c => c.t === 'old').map(c => spOf(c.id).n), foods = X.found.filter(c => c.t === 'food').map(c => FOOD[c.id].n);
+  if (olds.length) box.append(el('p', 'sub', '다시 만난 친구: ' + olds.join(', ')));
+  if (foods.length) box.append(el('p', 'sub', '찾은 먹이: ' + foods.join(', ')));
+  box.append(el('p', 'sub', '나의 탐험 등급: <b>' + xRank() + '</b> · 남은 탐험권 ' + (S.tix || []).length + '장'));
+  r.append(box);
+  const row = el('div', 'row'), a = el('button', 'btn', (S.tix || []).length ? '🧭 또 탐험 나가기' : '🏛️ 박물관으로'); a.onclick = () => ((S.tix || []).length ? Explore() : Museum());
+  const b = el('button', 'btn ghost', '📒 탐험 수첩'); b.onclick = XBook; row.append(a, b); r.append(row); XS = null;
+}
+
+/* ---------- 탐험 수첩 ---------- */
+function XBook() {
+  if (leaveSession) { leaveSession(); leaveSession = null; }
+  const r = screen('mus xp xbook'); r.style.backgroundImage = 'linear-gradient(rgba(255,248,232,.55),rgba(255,248,232,.9) 46%,#fff8e8 72%),url(' + IMG.musbg + ')';
+  musBar(r, '📒 탐험 수첩', Explore);
+  const L = (S.xlog || []).slice().reverse(), next = XRANK.filter(x => x[0] > L.length)[0];
+  r.append(el('div', 'xp-head', '<b>' + xRank() + '</b><span>탐험에서 찾은 친구 ' + L.length + '마리' + (next ? ' · ' + (next[0] - L.length) + '마리 더 찾으면 "' + next[1] + '"' : '') + '</span>'));
+  if (!L.length) r.append(el('p', 'mhint', '아직 적힌 것이 없어요. 탐험을 나가서 새 친구를 찾으면 여기에 적혀요.'));
+  const list = el('div', 'xp-log');
+  L.forEach(e => { const sp = spOf(e[3]); if (!sp) return; list.append(el('div', 'xp-row', '<span class="xp-rp">' + pic(sp.img || sp.id) + '</span><span><b>' + sp.n + '</b><small>' + e[0].slice(5).replace('-', '월 ') + '일 · ' + (XPLACE[e[1]] ? XPLACE[e[1]].n : '') + ' · ' + e[2] + '<br>' + (DECO[e[4]] ? itemN(e[4]) + '에 숨어 있었어요' : '') + '</small></span>')); });
+  r.append(list);
+  const nav = el('nav', 'mnav n3');
+  [['<span class="emo">🧭</span>', '탐험 나가기', Explore], ['mantis', '도감', Dex], ['<span class="emo">🏛️</span>', '박물관', Museum]].forEach(x => { const b = el('button', '', (x[0].charAt(0) === '<' ? x[0] : pic(x[0])) + '<span>' + x[1] + '</span>'); b.onclick = x[2]; nav.append(b); });
+  r.append(nav);
 }
 
 /* ================= 아빠 화면의 마스터 기능 =================
@@ -9612,7 +10835,7 @@ function runSession(d, k, mode) {
     Course.logResult(k, firsts, counted);                                   // 단계 조절 제안에 쓰는 기록
     const earned = earnMile(k); let found = null;          // 과목마다 하루 한 번 용돈 50
     if (dayDone(d) && !S.doneDate[d]) S.doneDate[d] = today();
-    if (allThreeToday() && !S.mday.f) { S.mday.f = 1; found = discover(true); }   // 하루 세 과목을 다 하면 새 친구 발견
+    if (allThreeToday() && !S.mday.f) { S.mday.f = 1; found = giveTicket(true); }   // 하루 세 과목을 다 하면 새 친구 발견
     save(); Result(d, k, stars, counted, firsts, found, sec, pb, earned);
   }
   show();
@@ -9716,6 +10939,9 @@ function Parent(tab) {
   const row = (label, ctl) => { const l = el('label', 'fr'); l.append(el('span', '', label), ctl); set.append(l); };
   const nm = el('input'); nm.type = 'text'; nm.maxLength = 8; nm.value = S.name; nm.placeholder = '이름'; nm.onchange = () => { S.name = nm.value.trim(); save(); };
   row('아이 이름', nm);
+  const nk = el('input'); nk.type = 'text'; nk.maxLength = 30; nk.value = (S.nick || []).join(', '); nk.placeholder = '별명 (쉼표로 여러 개)';
+  nk.onchange = () => { S.nick = nk.value.split(/[,，、]/).map(x => x.trim()).filter(x => x && x.length <= 8).slice(0, 4); nk.value = S.nick.join(', '); save(); };
+  row('별명 (박물관 친구들이 이름과 번갈아 불러요)', nk);
   const sel = (opts, cur, fn) => { const s = el('select'); opts.forEach(o => { const p = el('option', '', o[1]); p.value = o[0]; if (String(o[0]) === String(cur)) p.selected = true; s.append(p); }); s.onchange = () => fn(s.value); return s; };
   row('함께하는 어른', sel([['아빠', '아빠'], ['엄마', '엄마']], S.who, v => { S.who = v; save(); }));
   const chk = (cur, fn) => { const c = el('input'); c.type = 'checkbox'; c.checked = cur; c.onchange = () => fn(c.checked); return c; };
@@ -9731,6 +10957,7 @@ function Parent(tab) {
   row('친구 목소리 높이', sel([[0, '높게 (아기처럼)'], [1, '보통'], [2, '낮게']], S.pvh == null ? 1 : S.pvh, v => { S.pvh = Number(v); save(); }));
 
   row('배경 소리 (홈 · 박물관 · 게임 음악과 자연 소리)', chk(S.bgm !== false, v => { S.bgm = v; save(); if (!v) BGM.stop(); }));
+  row('소나기가 올 때 멀리서 천둥 소리 (작게)', chk(S.thunder !== false, v => { S.thunder = v; save(); }));
   row('배경 소리 크기', sel([[0, '작게'], [1, '보통'], [2, '크게']], S.bgv != null ? S.bgv : 1, v => { S.bgv = Number(v); save(); }));
   row('이 화면에 들어올 때 어른 확인 (곱셈 문제)', chk(S.lock !== false, v => { S.lock = v; save(); }));
   const pinBox = el('span', 'pinrow'), pin = el('input'), pset = el('button', 'btn ghost sm', S.pin ? '바꾸기' : '정하기');
@@ -9758,6 +10985,16 @@ function Parent(tab) {
   const tb = el('button', 'btn ghost', '🔊 소리 들어 보기'); tb.onclick = () => { SFX.ok(); TTS.say('안녕! 나는 꼬마 탐험대야. 소리가 잘 들리나요?', true); };
   chkBox.append(tb); sec('기기 점검', chkBox);
 
+  // 4) 앱으로 설치
+  const ins = el('div', '');
+  if (APPI.alone) ins.append(el('p', 'sub', '✅ 지금 앱으로 열려 있어요. 한 번 받은 그림과 소리는 기기에 남아서 인터넷이 없어도 열립니다.'));
+  else if (!APPI.on) ins.append(el('p', 'sub', '앱으로 설치하기는 인터넷 주소(https)로 열었을 때만 됩니다. 지금은 파일로 열려 있어요.'));
+  else {
+    const ib = el('button', 'btn', '📲 홈 화면에 앱으로 설치'); ib.onclick = () => { if (!appInstall()) alert('이 브라우저에서는 단추로 설치할 수 없어요.\n\n브라우저 메뉴(⋮ 또는 ≡)를 열고\n"홈 화면에 추가" 또는 "앱 설치"를 눌러 주세요.'); };
+    ins.append(ib, el('p', 'sub', '설치하면 홈 화면에 아이콘이 생기고, 주소창 없이 꽉 찬 화면으로 열립니다. 한 번 받은 그림과 소리는 기기에 남아서 인터넷이 없어도 열려요. 기록은 지금 쓰는 브라우저와 같이 씁니다(다른 브라우저로 설치하면 기록이 따로이니 "기기 연결"로 맞추세요).'));
+  }
+  sec('앱으로 설치', ins);
+
   }
   if (tab === 'ink') masterInk(sec);
   if (tab === 'study') masterStudy(sec);
@@ -9780,6 +11017,27 @@ if (typeof SPLIT !== 'undefined' && SPLIT) setTimeout(() => {
   const next = () => { if (k >= ids.length) return; const im = new Image(); im.onload = im.onerror = () => setTimeout(next, 40); im.src = IMG[ids[k++]]; };
   next(); next(); next();
 }, 5000);
+
+/* 앱처럼 설치하기 (올린 주소에서만): 인터넷 없이도 열리게 하는 일꾼을 붙이고, 설치 단추를 준비한다 */
+const APPI = { ev: null, on: false, alone: false };
+try { APPI.alone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; } catch (e) {}
+if (typeof SPLIT !== 'undefined' && SPLIT && location.protocol === 'https:' && 'serviceWorker' in navigator) {
+  APPI.on = true;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); APPI.ev = e; });
+  window.addEventListener('appinstalled', () => { APPI.ev = null; APPI.alone = true; });
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(reg => {
+      const urls = Object.keys(IMG).map(k => IMG[k]).concat(Object.keys(AUD).map(k => AUD[k]));
+      setTimeout(() => { try { reg.active && reg.active.postMessage({ type: 'keep', urls }); } catch (e) {} }, 20000);
+      try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+    }).catch(() => {});
+  });
+}
+function appInstall() {
+  if (!APPI.ev) return false;
+  try { APPI.ev.prompt(); APPI.ev.userChoice.then(() => { APPI.ev = null; }); } catch (e) { return false; }
+  return true;
+}
 
 </script>
 </body>

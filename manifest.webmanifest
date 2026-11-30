@@ -1,0 +1,17 @@
+{
+  "name": "꼬마 탐험대",
+  "short_name": "꼬마 탐험대",
+  "description": "공부하고, 생물을 키우고, 탐험하는 꼬마 탐험대",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff8e8",
+  "theme_color": "#fff8e8",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-m512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
