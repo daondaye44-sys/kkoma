@@ -7856,14 +7856,14 @@ function Shop(tab) {
   const tabs = el('div', 'htabs'); [['egg', '알'], ['food', '먹이'], ['home', '집 · 바닥'], ['place', '장소'], ['deco', '소품']].forEach(t => { const b = el('button', t[0] === tab ? 'on' : '', t[1]); b.onclick = () => Shop(t[0]); tabs.append(b); }); r.append(tabs);
   const list = el('div', 'slist'); r.append(list); const mine = o => Object.keys(o).filter(k => o[k].w === w || o[k].w === 'both');
   const gb = goalBar(() => Shop(tab)); if (gb) list.append(gb);
-  /* g = { k: 목표 열쇠, n: 이름, img: 그림 } 을 주면 "목표로 정하기"를 달고, 살 때 한 번 묻는다. 먹이는 주지 않는다(자주 사는 것이라 바로 산다). */
+  /* g = { k: 목표 열쇠, n: 이름, img: 그림 } 을 주면 "목표로 정하기"를 달고, 살 때 한 번 묻는다. 먹이는 nogoal 을 붙여 묻기만 한다. */
   const item = (img, name, desc, price, label, fn, g) => {
     const b = el('div', 'sitem', '<div class="si">' + img + '</div><div class="st"><b>' + name + '</b><small>' + desc + '</small></div>');
     const buy = el('button', 'btn buy', label || (pic('coin') + ' ' + won(price))); buy.disabled = !fn || (price > S.mile);
     const pay = () => { const m = fn(); if (m) { alert(m); return; } SFX.coin(); let hit = false; if (g && S.goal && S.goal.k === g.k) { S.goal = null; hit = true; } save(); Shop(tab); if (hit) toast('🎉 목표 달성! 모은 용돈으로 샀어요.'); };
     buy.onclick = () => { if (g) askBuy(g, price, pay); else pay(); };
     const side = el('div', 'sbuy'); side.append(buy);
-    if (g && fn && !label) {
+    if (g && fn && !label && !g.nogoal) {
       const on = S.goal && S.goal.k === g.k, gbtn = el('button', 'btn goalb' + (on ? ' on' : ''), on ? '★ 내 목표' : '☆ 목표로');
       gbtn.onclick = () => { S.goal = on ? null : { k: g.k, n: g.n, img: g.img, p: price, tab, w }; SFX.tap(); save(); Shop(tab); };
       side.append(gbtn); if (on) b.classList.add('goal');
@@ -7894,7 +7894,7 @@ function Shop(tab) {
     if (myPets.length) list.append(el('div', 'recnote', '<b>추천</b> 표시는 지금 키우는 친구가 먹는 먹이예요. ' + myPets.map(p => petPic(p)).join('')));
     mine(FOOD).sort((a, b) => (users(b).length ? 1 : 0) - (users(a).length ? 1 : 0)).forEach(f => {
       const us = users(f), es = eaters(f);
-      const card = item(pic(f), FOOD[f].n + ' <em class="have">가진 것 ' + (S.inv[f] || 0) + '</em>', FOOD[f].d, FOOD[f].p, null, () => { money(-FOOD[f].p, FOOD[f].n + ' (먹이)'); S.inv[f] = (S.inv[f] || 0) + 1; });
+      const card = item(pic(f), FOOD[f].n + ' <em class="have">가진 것 ' + (S.inv[f] || 0) + '</em>', FOOD[f].d, FOOD[f].p, null, () => { money(-FOOD[f].p, FOOD[f].n + ' (먹이)'); S.inv[f] = (S.inv[f] || 0) + 1; }, { k: 'food:' + f, n: FOOD[f].n, img: f, nogoal: 1 });   // 먹이도 살 때 한 번 묻는다(실수로 눌러 사지 않게). 모으기 목표로는 삼지 않는다
       card.querySelector('.st').append(el('div', 'eaters', es.length ? '<span>먹는 친구</span>' + es.slice(0, 7).map(s => '<i' + (us.some(p => p.sp === s.id) ? ' class="cur"' : '') + '>' + pic(s.img || s.id) + '</i>').join('') + (es.length > 7 ? '<span>+' + (es.length - 7) + '</span>' : '') : '<span>도감에 있는 친구 가운데에는 먹는 친구가 없어요</span>'));
       if (us.length) {
         const fav = us.some(p => (S.know[p.sp] || {})[(p.st >= 4 ? 'a' : 'y') + f] === 3), names = us.map(p => p.nm || spOf(p.sp).n).filter((x, i, arr) => arr.indexOf(x) === i);
