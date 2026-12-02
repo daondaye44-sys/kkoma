@@ -1626,6 +1626,208 @@ input.num,input[type=number],input[type=date]{font:inherit;font-size:18px;paddin
 .prey.gone,.wfish.gone{opacity:.25}
 .gacc b{color:#2b8a3e}.gacc.low b{color:#c92a2a}
 
+/* ===== 시안 전용 꾸밈 (2026-12-03). 앱 본체(src)의 꾸밈은 건드리지 않는다. ===== */
+.s-e{--c:#e64980;--cl:#ffe3ee}
+
+/* --- 시안 목록 --- */
+#app.sian{gap:16px}
+.sn-top{background:#fff;border-radius:24px;padding:18px 18px 14px;box-shadow:0 4px 0 #eadfca}
+.sn-top h1{margin:0 0 6px;font-size:clamp(22px,5.6vmin,30px)}
+.sn-top p{margin:4px 0;font-size:15px;line-height:1.55;color:#6b5d4a}
+.sn-box{background:#fffdf5;border:3px dashed #eadfca;border-radius:20px;padding:14px 16px}
+.sn-box h3{margin:0 0 8px;font-size:18px}
+.sn-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;font-weight:700}
+.sn-flow span{background:#fff;border:2px solid #eadfca;border-radius:999px;padding:4px 10px}
+.sn-flow i{font-style:normal;color:#b9a98c}
+.sn-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.sn-week div{background:#fff;border:2px solid #eadfca;border-radius:10px;padding:6px 2px;text-align:center;font-size:12px;font-weight:700;line-height:1.3}
+.sn-week div.p{background:#fff3bf;border-color:#ffd43b}.sn-week div.f{background:#d3f9d8;border-color:#8ce99a}
+.sn-card{background:#fff;border:4px solid var(--c);border-radius:26px;padding:16px;box-shadow:0 6px 0 var(--c);display:flex;flex-direction:column;gap:12px}
+.sn-card h2{margin:0;font-size:24px;display:flex;align-items:center;gap:8px}
+.sn-card h2 small{font-size:13px;font-weight:700;background:var(--cl);color:var(--c);border-radius:999px;padding:3px 10px}
+.sn-ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sn-ba>div{border-radius:16px;padding:10px 12px;font-size:14px;line-height:1.5}
+.sn-ba .b{background:#f1f3f5;color:#495057}.sn-ba .a{background:var(--cl)}
+.sn-ba b{display:block;font-size:13px;margin-bottom:4px;opacity:.75}
+.sn-ba ul{margin:0;padding-left:16px}
+.sn-days{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.sn-days div{border:2px solid var(--cl);border-radius:12px;padding:6px 6px 8px;font-size:12.5px;line-height:1.35;background:#fff}
+.sn-days div.on{border-color:var(--c);background:var(--cl)}
+.sn-days b{display:block;font-size:11.5px;color:var(--c);margin-bottom:2px}
+.sn-days em{display:block;font-style:normal;font-size:11px;font-weight:800;margin-top:4px}
+.sn-card .row{justify-content:flex-start}
+.sn-card .btn{min-height:52px;font-size:18px}
+.sn-meta{font-size:13px;color:#8a7a66;margin:-4px 0 0}
+.sn-pill{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;background:#343a40;color:#fff;border-radius:999px;padding:10px 16px;font-size:15px;font-weight:800;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+@media (max-width:560px){.sn-ba{grid-template-columns:1fr}.sn-days{grid-template-columns:1fr 1fr}.sn-week{grid-template-columns:repeat(4,1fr)}}
+
+/* --- 수업 진행 --- */
+.sn-sec{align-self:flex-start;background:var(--c);color:#fff;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:800;margin-bottom:-4px}
+.sn-end{background:#fff;border-radius:22px;padding:14px 18px;box-shadow:0 4px 0 #eadfca;text-align:left;font-size:16px;line-height:1.7;max-width:520px}
+.sn-end b{color:var(--c)}
+.sn-feel{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.sn-feel button{background:#fff;border:3px solid #eadfca;border-radius:18px;padding:10px 14px;font-size:17px;font-weight:800;min-width:104px}
+.sn-feel button span{display:block;font-size:34px}
+.sn-feel button.on{border-color:var(--c);background:var(--cl)}
+
+/* --- 예상하기 · 알게 된 것 --- */
+.gz-my{background:var(--cl);border-radius:14px;padding:8px 14px;font-size:clamp(17px,4.6vmin,21px);font-weight:700;text-align:center}
+.gz-my b{color:var(--c)}
+
+/* --- 해와 그림자 --- */
+.sunbox{background:#fff;border-radius:22px;padding:8px;box-shadow:0 4px 0 #eadfca}
+.sunbox svg{display:block;width:100%;max-width:calc(min(44vh,340px)*1.68);height:auto;margin:0 auto;border-radius:16px;touch-action:none}
+.sunrow{display:flex;align-items:center;gap:10px;padding:8px 6px 2px;font-weight:800;font-size:15px}
+.sunrow input{flex:1;height:38px;accent-color:#f08c00}
+.sunmeter{display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(17px,4.6vmin,21px);font-weight:800}
+.sunmeter i{display:inline-block;height:14px;background:#495057;border-radius:999px;min-width:6px;transition:width .1s}
+.suntask{background:var(--cl);border-left:6px solid var(--c);border-radius:14px;padding:10px 14px;font-size:clamp(18px,5vmin,23px);font-weight:800}
+.suntask small{display:block;font-size:14px;font-weight:700;color:#8a7a66}
+
+/* --- 틀린 말 고쳐 주기 --- */
+.fixwho{display:flex;align-items:flex-end;gap:10px;justify-content:center}
+.fixwho .w{font-size:64px;line-height:1}.fixwho .w .vimg{width:92px}
+.fixsay{position:relative;background:#fff;border:3px solid #eadfca;border-radius:22px;padding:14px 18px;font-size:clamp(20px,5.4vmin,26px);font-weight:800;line-height:1.4;max-width:70%}
+.fixsay::before{content:"";position:absolute;left:-14px;bottom:18px;border:8px solid transparent;border-right-color:#eadfca}
+.fixsay.ok{border-color:#37b24d;background:#d3f9d8}
+
+/* --- 다리 수 맞추기 --- */
+.lg-pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lg-pick button{background:#fff;border:3px solid #eadfca;border-radius:18px;box-shadow:0 4px 0 #eadfca;padding:6px 2px 8px;font-weight:800;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.lg-pick button:active{transform:translateY(3px);box-shadow:0 1px 0 #eadfca}
+.lg-pick .vimg{width:58px;height:58px;object-fit:contain}
+.lg-pick small{font-size:13px;color:var(--c)}
+.lg-pen{min-height:96px;background:linear-gradient(#e9fac8,#d8f5a2);border-radius:20px;padding:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.lg-pen button{background:#fff;border-radius:14px;padding:2px;border:2px solid #c0eb75;position:relative}
+.lg-pen button .vimg{width:52px;height:52px;object-fit:contain;display:block}
+.lg-pen button::after{content:"✕";position:absolute;right:-5px;top:-7px;background:#868e96;color:#fff;border-radius:50%;width:18px;height:18px;font-size:11px;line-height:18px}
+.lg-pen em{font-style:normal;color:#74b816;font-weight:700}
+.lg-sum{text-align:center;font-size:clamp(24px,7vmin,34px);font-weight:800}
+.lg-sum b{color:var(--c)}.lg-sum.hit b{color:#2f9e44}
+.lg-found{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:34px}
+.lg-found span{background:#d3f9d8;border:2px solid #8ce99a;border-radius:999px;padding:3px 12px;font-weight:800;font-size:15px}
+
+/* --- 골라 하기 --- */
+.br-story{background:#fff;border-radius:20px;padding:14px 18px;font-size:clamp(19px,5vmin,24px);font-weight:700;line-height:1.6;box-shadow:0 3px 0 #eadfca}
+.br-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.br-opts button{background:#fff;border:3px solid #eadfca;border-radius:20px;box-shadow:0 5px 0 #eadfca;padding:12px 4px;font-size:19px;font-weight:800}
+.br-opts button span{display:block;font-size:30px}
+
+/* --- 이야기 --- */
+.st-title{text-align:center;font-size:clamp(22px,6vmin,30px);font-weight:800}
+.st-pic{text-align:center;font-size:64px;line-height:1.1}
+.st-text{background:#fff;border-radius:20px;padding:16px 18px;font-size:clamp(20px,5.2vmin,25px);font-weight:600;line-height:1.85;box-shadow:0 3px 0 #eadfca;word-break:keep-all}
+.st-text.new{animation:pop .35s}
+.st-ask{font-size:clamp(19px,5vmin,23px);font-weight:800;text-align:center;color:var(--c)}
+
+/* --- 받침 붙이기 --- */
+.cd-word{display:flex;justify-content:center;gap:8px;font-size:clamp(64px,20vmin,104px);font-weight:800;line-height:1.1}
+.cd-word span{background:#fff;border-radius:20px;padding:4px 16px;border:4px solid #eadfca;min-width:1.3em;text-align:center}
+.cd-word span.now{border-color:var(--c);border-style:dashed;color:#868e96}
+.cd-word span.good{border-color:#37b24d;border-style:solid;color:#2b8a3e;background:#d3f9d8}
+.cd-note{text-align:center;font-size:17px;font-weight:700;color:#8a7a66;min-height:24px}
+.cd-eq{text-align:center;font-size:clamp(22px,6vmin,30px);font-weight:800;color:#6b5d4a}
+
+/* --- 영어 --- */
+.en-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.en-card{background:#fff;border:4px solid #eadfca;border-radius:22px;box-shadow:0 5px 0 #eadfca;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:54px;position:relative}
+.en-card .vimg{width:clamp(84px,24vmin,124px);height:clamp(84px,24vmin,124px);object-fit:contain}
+.en-card small{font-size:clamp(20px,5.6vmin,26px);font-weight:800;color:#495057;letter-spacing:.5px}
+.en-card.heard{border-color:var(--c);box-shadow:0 5px 0 var(--c)}
+.en-card.heard::after{content:"✓";position:absolute;right:8px;top:6px;background:var(--c);color:#fff;border-radius:50%;width:26px;height:26px;font-size:16px;line-height:26px}
+.en-card.say{animation:wiggle .5s}
+.en-card.good{border-color:#37b24d;box-shadow:0 5px 0 #37b24d;background:#d3f9d8}
+.en-card.bad{opacity:.4;box-shadow:none}
+.en-big{align-self:center;width:96px;height:96px;border-radius:50%;background:var(--c);color:#fff;font-size:44px;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.en-big:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.en-line{text-align:center;font-size:clamp(28px,8vmin,42px);font-weight:800;line-height:1.4;background:#fff;border-radius:20px;padding:12px;box-shadow:0 3px 0 #eadfca}
+.en-line.on{background:var(--cl);color:var(--c)}
+.en-tip{background:#fff9db;border-radius:14px;padding:8px 14px;font-size:16px;font-weight:700;line-height:1.5;text-align:center}
+.en-target{align-self:center;min-width:180px}
+.en-vs{text-align:center;font-weight:800;color:#8a7a66}
+.en-chant{display:flex;flex-direction:column;gap:8px}
+.en-chant div{background:#fff;border-radius:16px;padding:10px 14px;font-size:clamp(22px,6.2vmin,30px);font-weight:800;text-align:center;border:3px solid transparent;display:flex;align-items:center;justify-content:center;gap:10px}
+.en-chant div .vimg{width:44px;height:44px;object-fit:contain}
+.en-chant div.on{border-color:var(--c);background:var(--cl);transform:scale(1.03)}
+.en-yn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.en-yn button{min-height:84px;border-radius:22px;font-size:30px;font-weight:800;background:#fff;border:4px solid #eadfca;box-shadow:0 5px 0 #eadfca}
+.en-yn button.good{background:#d3f9d8;border-color:#37b24d;box-shadow:0 5px 0 #37b24d}.en-yn button.bad{opacity:.4;box-shadow:none}
+.en-rec{font-size:14px;color:#8a7a66;text-align:center}
+.en-voice{font-size:12.5px;color:#8a7a66;text-align:center}
+
+/* --- 게임: 전기 길 잇기 --- */
+.cc-wrap{align-self:center;display:grid;gap:6px;background:#2b3035;padding:12px;border-radius:22px}
+.cc-cell{width:clamp(62px,19vmin,96px);height:clamp(62px,19vmin,96px);border-radius:14px;background:#3d444b;position:relative;padding:0;overflow:hidden}
+.cc-cell.none{background:transparent}
+.cc-cell svg{width:100%;height:100%;display:block;transition:transform .18s}
+.cc-cell .wire{stroke:#adb5bd;stroke-width:10;stroke-linecap:round;fill:none}
+.cc-cell.fixd{background:#495057}
+.cc-cell .ico{position:absolute;inset:0;width:100%;height:100%;vertical-align:baseline;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.cc-cell .ico b{width:74%;height:74%;border-radius:50%;background:#212529;border:3px solid #868e96;display:flex;align-items:center;justify-content:center;font-weight:400;font-size:clamp(28px,9vmin,44px);line-height:1}
+.cc-wrap.lit .wire{stroke:#ffd43b;filter:drop-shadow(0 0 4px #ffd43b)}
+.cc-wrap.lit .bulb b{background:#fff3bf;border-color:#ffd43b;box-shadow:0 0 22px 8px rgba(255,224,102,.9);animation:pop .4s}
+.cc-wrap:not(.lit) .bulb b{filter:grayscale(1) brightness(.8)}
+.cc-msg{text-align:center;font-size:clamp(18px,5vmin,23px);font-weight:800;min-height:30px}
+
+/* --- 게임: 개미의 길 찾기 --- */
+.ap-grid{align-self:center;display:grid;gap:5px;background:#d8f5a2;padding:10px;border-radius:20px}
+.ap-cell{width:clamp(50px,15.5vmin,78px);height:clamp(50px,15.5vmin,78px);background:#f4fce3;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:clamp(26px,8vmin,40px);position:relative}
+.ap-cell .vimg{width:82%;height:82%;object-fit:contain}
+.ap-cell.rock{background:#ced4da}.ap-cell.trail{background:#ffec99}.ap-cell.bump{animation:shake .4s;background:#ffc9c9}
+.ap-cmds{min-height:56px;background:#fff;border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;border:3px solid #eadfca}
+.ap-cmds span{background:var(--cl);color:var(--c);border-radius:10px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
+.ap-cmds span.run{background:var(--c);color:#fff}
+.ap-cmds em{font-style:normal;color:#b9a98c;font-weight:700;padding-left:6px}
+.ap-pad{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.ap-pad button{width:60px;height:60px;border-radius:18px;background:#fff;border:3px solid #eadfca;box-shadow:0 4px 0 #eadfca;font-size:28px;font-weight:800}
+.ap-pad button.go{width:auto;padding:0 20px;background:var(--c);color:#fff;border-color:var(--c);box-shadow:0 4px 0 rgba(0,0,0,.15);font-size:20px}
+.ap-pad button:disabled{opacity:.4}
+
+/* --- 게임: 시장에 가면 --- */
+.mk-say{background:#fff;border-radius:20px;padding:14px;font-size:clamp(20px,5.4vmin,26px);font-weight:800;text-align:center;line-height:1.6;min-height:96px;box-shadow:0 3px 0 #eadfca}
+.mk-say .it{display:inline-flex;flex-direction:column;align-items:center;margin:0 4px;font-size:40px;line-height:1.1;animation:pop .3s}
+.mk-say .it small{font-size:15px}
+.mk-say .q{display:inline-block;width:38px;height:38px;border-radius:10px;border:3px dashed #d9cbb0;margin:0 3px;vertical-align:middle}
+.mk-say .q.ok{border:none;font-size:30px;line-height:38px}
+.mk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mk-grid button{background:#fff;border:3px solid #eadfca;border-radius:18px;box-shadow:0 4px 0 #eadfca;min-height:78px;font-size:38px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.mk-grid button small{font-size:14px}
+.mk-grid.words button{font-size:22px}
+.mk-grid button.ok{background:#d3f9d8;border-color:#37b24d}
+.mk-grid button:disabled{opacity:.5}
+
+/* --- 게임: 빙고 --- */
+.bg-grid{align-self:center;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--cl);padding:10px;border-radius:22px}
+.bg-cell{width:clamp(84px,26vmin,128px);height:clamp(84px,26vmin,128px);background:#fff;border-radius:16px;border:3px solid #fff;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px}
+.bg-cell .vimg{width:74%;height:74%;object-fit:contain}
+.bg-cell small{font-size:13px;font-weight:800;color:#868e96;line-height:1}
+.bg-cell.hit::after{content:"";position:absolute;inset:8px;border:8px solid var(--c);border-radius:50%;opacity:.85;animation:pop .25s}
+.bg-cell.line{background:#fff3bf;border-color:#ffd43b}
+.bg-cell.hint{animation:hint 1s infinite}
+.bg-top{display:flex;align-items:center;justify-content:center;gap:14px}
+.bg-top .en-big{width:76px;height:76px;font-size:34px}
+.bg-msg{font-size:clamp(18px,5vmin,23px);font-weight:800;text-align:center;min-height:28px}
+
+.bar .sn-skip{font-size:17px;color:#868e96}
+.sn-run .labres b{display:inline}
+
+/* ---- 앱 본체에 넣은 "새 탐험 맛보기" (2026-12-03) ---- */
+.sn-gate{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(100deg,#fff3bf,#ffe3ee 55%,#d0ebff);border:3px solid #ffd43b;border-radius:24px;padding:14px 16px;box-shadow:0 5px 0 #f0c419;color:#3b2f20}
+.sn-gate .g1{font-size:clamp(34px,9vmin,46px);line-height:1}
+.sn-gate .g2{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sn-gate .g2 b{font-size:clamp(19px,5vmin,24px)}
+.sn-gate .g2 small{font-size:13.5px;color:#6b5d4a;font-weight:600;line-height:1.35}
+.sn-gate .g3{background:#e8590c;color:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:15px;white-space:nowrap}
+.sn-ttl{margin:2px 0 10px;font-size:clamp(18px,4.8vmin,22px);font-weight:800;line-height:1.35}
+.sn-kid .sn-card .btn:disabled{opacity:.5}
+.sn-gift{background:#fff3bf;border:2px solid #ffd43b;border-radius:16px;padding:8px 16px;font-size:17px;font-weight:700}
+.sn-par summary{font-weight:800;font-size:15.5px;cursor:pointer;color:#6b5d4a}
+.sn-par[open] summary{margin-bottom:8px}
+.sn-tblw{overflow-x:auto;margin:8px 0 10px}
+.sn-tbl{border-collapse:collapse;font-size:13.5px;min-width:100%}
+.sn-tbl th,.sn-tbl td{border:1px solid #eadfca;padding:5px 8px;text-align:left;white-space:nowrap}
+.sn-tbl th{background:#fbf5e6}
+
 </style>
 </head>
 <body>
@@ -11128,6 +11330,1051 @@ function appInstall() {
   try { APPI.ev.prompt(); APPI.ev.userChoice.then(() => { APPI.ev = null; }); } catch (e) { return false; }
   return true;
 }
+
+/* ===== 시안: 새 화면 종류 (2026-12-03) =====
+   앱 본체의 Steps 에 새 종류만 더한다. 있던 종류는 바꾸지 않는다.
+   예상하기(guess) · 알게 된 것(reveal) · 까닭이 붙는 고르기(ask) · 해와 그림자(sun) · 틀린 말 고쳐 주기(fix)
+   다리 수 맞추기(legs) · 골라 하기(branch) · 이야기(story) · 받침 붙이기(coda)
+   영어: 새 낱말(enword) · 듣고 고르기(enpick) · 따라 말하기(ensay) · 첫소리(ensame) · Yes/No(enyn) · 챈트(enchant) · 듣고 움직이기(endo) */
+
+const Sian = { mem: {}, mute: false };
+
+/* ---------- 영어 소리: 기기에 들어 있는 영어 목소리를 쓴다 (시안). 아이 목소리는 어디로도 보내지 않는다. ---------- */
+const EN = (() => {
+  const ss = window.speechSynthesis || null; let voice = null, list = [], timer = 0, seqT = 0, seqOn = 0;
+  const score = v => { const n = v.name || ''; return (/natural|neural|online|enhanced|premium/i.test(n) ? 8 : 0) + (/^en[-_]US/i.test(v.lang) ? 4 : /^en[-_]GB/i.test(v.lang) ? 2 : 0) + (/aria|jenny|ana\b|samantha|ava|google us/i.test(n) ? 2 : 0) + (/zira|female/i.test(n) ? 1 : 0); };
+  function load() { if (!ss) return; let vs = []; try { vs = ss.getVoices() || []; } catch (e) {} list = vs.filter(v => /^en/i.test(v.lang)).sort((a, b) => score(b) - score(a)); voice = list[0] || null; }
+  if (ss) { load(); try { ss.addEventListener('voiceschanged', load); } catch (e) {} }
+  const est = (t, slow) => (700 + String(t).length * 85) / (slow ? 0.6 : 0.85);
+  function say(text, slow, cb) {
+    clearTimeout(timer);
+    if (Sian.mute || !ss) { if (cb) timer = setTimeout(cb, Sian.mute ? 350 : 600); return; }
+    try { TTS.stop(); } catch (e) {}
+    try { ss.cancel(); } catch (e) {}
+    let done = false; const fin = () => { if (done) return; done = true; clearTimeout(timer); if (cb) cb(); };
+    timer = setTimeout(() => {
+      try {
+        const u = new SpeechSynthesisUtterance(String(text)); u.lang = voice ? voice.lang : 'en-US'; if (voice) u.voice = voice; u.rate = slow ? 0.6 : 0.85; u.pitch = 1.05;
+        u.onend = fin; u.onerror = fin; ss.speak(u);
+        timer = setTimeout(fin, est(text, slow) + 2500);                       // 끝났다는 신호가 안 오는 기기에 대비
+      } catch (e) { fin(); }
+    }, 90);
+  }
+  /* 여러 줄을 차례로: onEach(i) 는 그 줄을 말하기 직전에 부른다 */
+  function seq(lines, onEach, onDone, gap) {
+    const my = ++seqOn; let i = 0;
+    const step = () => { if (my !== seqOn) return; if (i >= lines.length) { if (onDone) onDone(); return; } if (onEach) onEach(i); const t = lines[i++]; say(t, false, () => { seqT = setTimeout(step, gap == null ? 350 : gap); }); };
+    step();
+  }
+  function stop() { seqOn++; clearTimeout(timer); clearTimeout(seqT); try { if (ss) ss.cancel(); } catch (e) {} }
+  return { say, seq, stop, get has() { return !!voice; }, get name() { return voice ? voice.name : ''; }, get n() { return list.length; } };
+})();
+const enVoiceNote = () => el('div', 'en-voice', Sian.mute ? '🔇 소리를 끈 시험 상태예요' : EN.has ? '🔈 이 기기의 영어 목소리: ' + EN.name : '⚠️ 이 기기에서 영어 목소리를 찾지 못했어요. 소리가 안 날 수 있어요.');
+const koSay = t => { if (!Sian.mute) TTS.say(t, true); };
+
+/* ---------- 예상하기: 정답을 따지지 않는다. 고른 것을 기억해 두었다가 "알게 된 것"에서 다시 보여 준다 ---------- */
+Steps.guess = (st, host, ctx) => {
+  promptHead(host, st);
+  host.append(el('div', 'lead', st.lead || '아직 정답은 몰라도 돼요. 네 생각을 골라 봐요 🤔'));
+  const g = el('div', 'opts ' + (st.oc || 'txt')); let picked = false, armed = -1;
+  st.o.forEach((o, i) => {
+    const b = el('button', 'opt', vis(o));
+    b.onclick = () => {
+      if (picked || ctx.locked) return;
+      if (st.en && armed !== i) { armed = i; g.querySelectorAll('.opt').forEach(x => x.classList.remove('pick')); b.classList.add('pick'); EN.say(o); hint.textContent = '이걸로 할까요? 한 번 더 누르면 정해져요.'; return; }   // 영어 보기: 처음 누르면 소리만 듣고, 같은 것을 한 번 더 누르면 정해진다
+      picked = true; b.classList.add('pick'); SFX.tap(); Sian.mem[st.key] = { i, t: o };
+      if (st.en) EN.say(o);
+      const box = el('div', 'labres on', st.after || '좋아요! 맞는지 틀리는지 이제 직접 알아봐요.'), row = el('div', 'row'), nx = el('button', 'btn', '알아보러 가기 ▶');
+      nx.onclick = () => ctx.done(null); row.append(nx); host.append(box, row); showEnd(row);
+    };
+    g.append(b);
+  });
+  const hint = el('div', 'sub', st.en ? '보기를 누르면 소리가 나요' : '');
+  host.append(g, hint);
+  ctx.onLeave(() => EN.stop());
+};
+
+/* ---------- 알게 된 것: 아까의 예상을 다시 보여 주고 짧게 설명한다 ---------- */
+Steps.reveal = (st, host, ctx) => {
+  const m = Sian.mem[st.key], c = el('div', 'card');
+  c.append(el('div', 'cv ' + (st.anim || 'bob'), vis(st.v || '💡')), el('div', 'ct', st.t));
+  if (m) host.append(el('div', 'gz-my', '아까 네 예상: <b>' + m.t + '</b>' + (st.a == null ? '' : m.i === st.a ? ' — 예상이 맞았어요! 👏' : ' — 해 보니 달랐죠? 그래서 해 보는 거예요 🙂')));
+  host.append(c); nextRow(host, ctx, st.t, 1200);
+};
+
+/* ---------- 까닭이 붙는 고르기: 맞히면 까닭을 한두 문장으로 보여 주고, "다음"은 아이가 누른다 ---------- */
+Steps.ask = (st, host, ctx) => {
+  promptHead(host, st); refBox(host, st);
+  const idx = shuffle(st.o.map((_, i) => i)), g = el('div', 'opts ' + (st.oc || 'txt') + (st.o.length === 2 ? ' two' : '')); let wrong = 0, fin = false;
+  idx.forEach(i => {
+    const b = el('button', 'opt', vis(st.o[i]));
+    b.onclick = () => {
+      if (fin || b.disabled) return;
+      if (i === st.a) { fin = true; b.classList.add('good'); noteNext(host, ctx, wrong === 0, st.why); }
+      else { wrong++; b.classList.add('bad'); b.disabled = true; ctx.miss(); if (wrong >= hintAt()) g.querySelectorAll('.opt').forEach((x, k) => { if (idx[k] === st.a) x.classList.add('hint'); }); }
+    };
+    g.append(b);
+  });
+  host.append(g);
+};
+
+/* ---------- 해와 그림자 모형 ----------
+   해를 끌면 그림자가 달라진다. 지키는 사실 두 가지: ① 해가 낮을수록 그림자가 길다 ② 그림자는 해의 반대쪽에 생긴다.
+   st.tasks = [{ t 할 일, hint, ok(상태) }] 또는 st.stars = [그림자 끝이 닿아야 할 칸 수(음수 = 왼쪽)] */
+Steps.sun = (st, host, ctx) => {
+  promptHead(host, st);
+  const W = 360, G = 176, OX = 180, OH = 34, UNIT = 15, RS = 118, TOPY = G - OH, POW = 1.5;
+  const tasks = st.tasks || st.stars.map(n => ({ t: '그림자 끝을 ⭐에 맞춰 봐요', star: n, hint: '해를 조금씩 움직여 봐요. 해가 낮아질수록 그림자가 길어져요.', ok: s => Math.abs(s.off - n * UNIT) <= 7 }));
+  let ti = 0, wrong = 0, anyWrong = 0, fin = false;
+  const box = el('div', 'sunbox'), task = el('div', 'suntask'), meter = el('div', 'sunmeter'), row = el('div', 'row'), go = el('button', 'btn', '이렇게 할래요 ✓');
+  box.innerHTML = '<svg viewBox="0 0 ' + W + ' 214"><defs><linearGradient id="snsky" x1="0" y1="0" x2="0" y2="1"><stop id="snsk0" offset="0" stop-color="#74c0fc"/><stop id="snsk1" offset="1" stop-color="#e7f5ff"/></linearGradient></defs>' +
+    '<rect width="' + W + '" height="' + G + '" fill="url(#snsky)"/><rect y="' + G + '" width="' + W + '" height="38" fill="#b2f2bb"/>' +
+    '<g id="snticks"></g><text id="snstar" y="' + (G + 20) + '" font-size="18" text-anchor="middle"></text>' +
+    '<ellipse id="snsh" cy="' + (G + 6) + '" ry="6" fill="#343a40" opacity=".55"/>' +
+    '<line id="snray" stroke="#ffd43b" stroke-width="2" stroke-dasharray="5 5" opacity=".7"/>' +
+    '<g id="snsun" style="cursor:grab"><circle r="22" fill="#fff3bf" opacity=".6"/><circle r="15" fill="#ffd43b" stroke="#f59f00" stroke-width="2"/></g>' +
+    '<g><rect x="' + (OX - 7) + '" y="' + (G - OH + 10) + '" width="14" height="' + (OH - 10) + '" rx="5" fill="#f783ac"/><circle cx="' + OX + '" cy="' + (G - OH + 4) + '" r="8" fill="#ffd8a8" stroke="#e8590c" stroke-width="1"/></g>' +
+    '<text id="snwhen" x="10" y="20" font-size="15" font-weight="800" fill="#1c3d5a"></text></svg>';
+  const svg = box.firstChild, q = id => svg.querySelector('#' + id);
+  let ticks = ''; for (let n = -10; n <= 10; n++) if (n) ticks += '<line x1="' + (OX + n * UNIT) + '" y1="' + G + '" x2="' + (OX + n * UNIT) + '" y2="' + (G + (n % 5 ? 4 : 8)) + '" stroke="#51cf66" stroke-width="1.5"/>';
+  q('snticks').innerHTML = ticks;
+  const sl = el('input'); sl.type = 'range'; sl.min = 0; sl.max = 100; sl.step = 0.5; sl.value = st.at == null ? 30 : st.at; sl.setAttribute('aria-label', '해 움직이기');
+  const sr = el('div', 'sunrow'); sr.append(el('span', '', '🌅 아침'), sl, el('span', '', '저녁 🌇')); box.append(sr);
+  /* 미끄럼 막대의 값 → 그림자 끝의 자리 → 해의 높이. 해 · 머리 끝 · 그림자 끝이 늘 한 줄에 놓인다 */
+  const state = () => {
+    const t = sl.value / 100, u = 1 - 2 * t, off = 150 * Math.sign(u) * Math.pow(Math.abs(u), POW), th = Math.atan2(OH, Math.abs(off));
+    return { sx: OX - (u < 0 ? -1 : 1) * RS * Math.cos(th), sy: TOPY - RS * Math.sin(th), off, len: Math.round(Math.abs(off) / UNIT), when: t < 0.33 ? '아침' : t > 0.67 ? '저녁' : '한낮' };
+  };
+  function draw() {
+    const s = state();
+    q('snsun').setAttribute('transform', 'translate(' + s.sx.toFixed(1) + ',' + s.sy.toFixed(1) + ')');
+    const a = Math.min(OX, OX + s.off) - 7, b = Math.max(OX, OX + s.off) + 7;
+    q('snsh').setAttribute('cx', ((a + b) / 2).toFixed(1)); q('snsh').setAttribute('rx', ((b - a) / 2).toFixed(1));
+    const ray = q('snray'); ray.setAttribute('x1', s.sx); ray.setAttribute('y1', s.sy); ray.setAttribute('x2', OX + s.off); ray.setAttribute('y2', G + 4);
+    q('snwhen').textContent = s.when; const low = s.when !== '한낮';
+    q('snsk0').setAttribute('stop-color', low ? '#ffa94d' : '#74c0fc'); q('snsk1').setAttribute('stop-color', low ? '#fff4e6' : '#e7f5ff');
+    meter.innerHTML = '그림자 길이 <i style="width:' + Math.max(6, s.len * 12) + 'px"></i> <b>' + s.len + '칸</b>';
+  }
+  function showTask() {
+    const t = tasks[ti]; wrong = 0;
+    task.innerHTML = '<small>' + (ti + 1) + ' / ' + tasks.length + '</small>' + t.t;
+    const star = q('snstar'); if (t.star != null) { star.textContent = '⭐'; star.setAttribute('x', OX + t.star * UNIT); } else star.textContent = '';
+  }
+  /* 해를 손가락으로 끌어도 된다 */
+  const drag = e => {
+    let p; try { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; p = pt.matrixTransform(svg.getScreenCTM().inverse()); } catch (x) { return; }
+    const dx = p.x - OX, dy = Math.max(4, TOPY - p.y), offAbs = Math.min(150, OH / Math.tan(Math.atan2(dy, Math.abs(dx)))), u = (dx < 0 ? 1 : -1) * Math.pow(offAbs / 150, 1 / POW);
+    sl.value = clamp((1 - u) / 2 * 100, 0, 100); draw();
+  };
+  let down = false;
+  svg.addEventListener('pointerdown', e => { if (fin) return; down = true; try { svg.setPointerCapture(e.pointerId); } catch (x) {} drag(e); });
+  svg.addEventListener('pointermove', e => { if (down && !fin) drag(e); });
+  svg.addEventListener('pointerup', () => { down = false; }); svg.addEventListener('pointercancel', () => { down = false; });
+  sl.oninput = draw;
+  go.onclick = () => {
+    if (fin) return; const t = tasks[ti];
+    if (t.ok(state())) {
+      SFX.tap(); ti++;
+      if (ti >= tasks.length) { fin = true; sl.disabled = true; go.remove(); q('snstar').textContent = ''; task.innerHTML = '다 해냈어요!'; noteNext(host, ctx, anyWrong === 0, st.why); }
+      else showTask();
+    } else { wrong++; anyWrong++; ctx.miss(); shake(task); if (t.hint && wrong >= Math.min(2, hintAt())) task.innerHTML = '<small>' + (ti + 1) + ' / ' + tasks.length + ' · 도움말: ' + t.hint + '</small>' + t.t; }
+  };
+  row.append(go); host.append(task, box, meter, row); showTask(); draw();
+};
+
+/* ---------- 틀린 말 고쳐 주기: 친구가 한 말이 맞는지 가리고, 틀렸으면 바르게 고쳐 준다 ---------- */
+Steps.fix = (st, host, ctx) => {
+  promptHead(host, st);
+  const who = el('div', 'fixwho'), say = el('div', 'fixsay', st.claim); who.append(el('div', 'w', vis(st.who || 'img:frog')), say);
+  const yn = el('div', 'opts two txt'), yes = el('button', 'opt', '⭕ 맞는 말이에요'), no = el('button', 'opt', '❌ 틀린 말이에요'); let wrong = 0, stage = 0;
+  const judge = (b, ans) => () => {
+    if (stage || b.disabled) return;
+    if (ans === !!st.ok) {
+      b.classList.add('good'); stage = 1;
+      if (st.ok) { say.classList.add('ok'); noteNext(host, ctx, wrong === 0, st.why); return; }
+      host.append(el('div', 'lead', '그럼 어떻게 고쳐 주면 좋을까요?'));
+      const idx = shuffle(st.o.map((_, i) => i)), g = el('div', 'opts txt');
+      idx.forEach(i => {
+        const o = el('button', 'opt', st.o[i]);
+        o.onclick = () => {
+          if (stage === 2 || o.disabled) return;
+          if (i === st.a) { stage = 2; o.classList.add('good'); say.innerHTML = st.o[i]; say.classList.add('ok'); noteNext(host, ctx, wrong === 0, st.why); }
+          else { wrong++; o.classList.add('bad'); o.disabled = true; ctx.miss(); if (wrong >= hintAt()) g.querySelectorAll('.opt').forEach((x, k) => { if (idx[k] === st.a) x.classList.add('hint'); }); }
+        };
+        g.append(o);
+      });
+      host.append(g); showEnd(g);
+    } else { wrong++; b.classList.add('bad'); b.disabled = true; ctx.miss(); }
+  };
+  yes.onclick = judge(yes, true); no.onclick = judge(no, false); yn.append(yes, no);
+  host.append(who, yn);
+};
+
+/* ---------- 다리 수 맞추기: 답이 여러 개인 문제. 서로 다른 방법을 st.need 가지 찾는다 ---------- */
+Steps.legs = (st, host, ctx) => {
+  promptHead(host, st);
+  const T = st.target, need = st.need || 3, pen = [], found = {}; let nFound = 0, wrong = 0, fin = false;
+  const pk = el('div', 'lg-pick'), box = el('div', 'lg-pen'), sum = el('div', 'lg-sum'), fd = el('div', 'lg-found'), row = el('div', 'row'), go = el('button', 'btn', '다리 ' + T + '개가 됐어요! ✓'), clr = el('button', 'btn ghost', '모두 돌려보내기');
+  const total = () => pen.reduce((a, i) => a + st.who[i].legs, 0);
+  function draw() {
+    box.innerHTML = ''; if (!pen.length) box.append(el('em', '', '아래에서 친구를 눌러 불러요'));
+    pen.forEach((i, k) => { const b = el('button', '', vis(st.who[i].v)); b.setAttribute('aria-label', st.who[i].n + ' 돌려보내기'); b.onclick = () => { if (fin) return; pen.splice(k, 1); SFX.tap(); draw(); }; box.append(b); });
+    const t = total(); sum.className = 'lg-sum' + (t === T ? ' hit' : '');
+    sum.innerHTML = pen.length ? pen.map(i => st.who[i].legs).join(' + ') + ' = <b>' + t + '</b>개' + (t > T ? ' <small>(너무 많아요)</small>' : '') : '다리 <b>0</b>개';
+    go.disabled = t !== T;
+  }
+  st.who.forEach((w, i) => {
+    const b = el('button', '', vis(w.v) + '<span>' + w.n + '</span><small>다리 ' + w.legs + '개</small>');
+    b.onclick = () => { if (fin || pen.length >= 8) return; pen.push(i); SFX.tap(); draw(); };
+    pk.append(b);
+  });
+  clr.onclick = () => { if (fin) return; pen.length = 0; draw(); };
+  go.onclick = () => {
+    if (fin || total() !== T) return;
+    const key = pen.slice().sort().join(',');
+    if (found[key]) { wrong++; ctx.miss(); shake(fd); sum.innerHTML = '이미 찾은 방법이에요. <b>다른 방법</b>을 찾아봐요!'; return; }
+    found[key] = 1; nFound++; SFX.pop();
+    const cnt = {}; pen.forEach(i => { cnt[i] = (cnt[i] || 0) + 1; });
+    fd.append(el('span', '', Object.keys(cnt).map(i => st.who[i].n + ' ' + cnt[i]).join(' + ')));
+    pen.length = 0; draw();
+    if (nFound >= need) { fin = true; go.remove(); clr.remove(); sum.innerHTML = '방법 <b>' + nFound + '가지</b>를 찾았어요!'; noteNext(host, ctx, wrong === 0, st.why); }
+    else sum.innerHTML = '좋아요! <b>' + (need - nFound) + '가지</b> 더 찾아봐요';
+  };
+  row.append(clr, go); host.append(box, sum, pk, el('div', 'sub', '찾은 방법'), fd, row); draw();
+};
+
+/* ---------- 골라 하기: 같은 이야기에 쉬움 · 보통 · 어려움 질문. 아이가 고른 것이 다음 화면으로 끼어든다 ---------- */
+Steps.branch = (st, host, ctx) => {
+  promptHead(host, st);
+  host.append(el('div', 'br-story', st.story), el('div', 'lead', '어떤 문제를 풀어 볼까요? 골라 봐요'));
+  const g = el('div', 'br-opts'), icons = ['🌱', '🌿', '🌳'], names = ['쉬움', '보통', '어려움'];
+  st.levels.forEach((lv, i) => {
+    const b = el('button', '', '<span>' + icons[i] + '</span>' + names[i]);
+    b.onclick = () => { if (ctx.locked) return; SFX.tap(); Sian.mem[st.key || 'branch'] = i; ctx.insert([Object.assign({ sec: st.sec }, lv)]); ctx.done(null); };
+    g.append(b);
+  });
+  host.append(g);
+};
+
+/* ---------- 이야기: 앞부분을 읽고, 다음을 예상한 뒤, 뒷부분을 읽는다. 시간을 재지 않는다 ---------- */
+Steps.story = (st, host, ctx) => {
+  host.append(el('div', 'st-title', '「' + st.title + '」'));
+  if (st.v) host.append(el('div', 'st-pic', vis(st.v)));
+  const p1 = el('div', 'st-text', st.parts[0]), r1 = el('div', 'row'), rd1 = el('button', 'btn ghost', '🔊 읽어 주기');
+  rd1.onclick = () => koSay(st.parts[0]); r1.append(rd1); host.append(p1, r1);
+  const ask = el('div', 'st-ask', st.mid.q), g = el('div', 'opts txt'); let picked = false;
+  st.mid.o.forEach((o, i) => {
+    const b = el('button', 'opt', o);
+    b.onclick = () => {
+      if (picked) return; picked = true; b.classList.add('pick'); SFX.tap(); Sian.mem[st.key || 'story'] = { i, t: o };
+      g.querySelectorAll('.opt').forEach(x => { x.disabled = true; });
+      const p2 = el('div', 'st-text new', st.parts[1]), r2 = el('div', 'row'), rd2 = el('button', 'btn ghost', '🔊 읽어 주기'), nx = el('button', 'btn', '다 읽었어요 ▶');
+      rd2.onclick = () => koSay(st.parts[1]); nx.disabled = true; const t = setTimeout(() => { nx.disabled = false; }, 2500); ctx.onLeave(() => { clearTimeout(t); TTS.stop(); });
+      nx.onclick = () => ctx.done(null); r2.append(rd2, nx);
+      host.append(el('div', 'lead', '어떻게 되었는지 이어서 읽어 봐요'), p2, r2); showEnd(p2);
+    };
+    g.append(b);
+  });
+  host.append(ask, g); ctx.onLeave(() => TTS.stop());
+};
+
+/* ---------- 받침 붙이기: 받침 없는 글자(음절체)에 받침을 붙여 본다. 틀린 받침도 붙여서 소리가 달라지는 것을 보여 준다 ---------- */
+const JONGS = ['', 'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄹ', 'ㄺ', 'ㄻ', 'ㄼ', 'ㄽ', 'ㄾ', 'ㄿ', 'ㅀ', 'ㅁ', 'ㅂ', 'ㅄ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+Steps.coda = (st, host, ctx) => {
+  promptHead(host, st);
+  const word = st.word.split(''), d = decompose(word[st.pos]), base = compose(d.c, d.v, 0), line = el('div', 'cd-word'), eq = el('div', 'cd-eq'), note = el('div', 'cd-note', '받침을 눌러 붙여 봐요'), g = el('div', 'opts syl'); let wrong = 0, fin = false, slot = null;
+  word.forEach((ch, i) => { const s = el('span', i === st.pos ? 'now' : '', i === st.pos ? base : ch); if (i === st.pos) slot = s; line.append(s); });
+  eq.textContent = base + ' + □ = ?';
+  const idx = shuffle(st.o.map((_, i) => i));
+  idx.forEach(i => {
+    const b = el('button', 'opt', st.o[i]);
+    b.onclick = () => {
+      if (fin || b.disabled) return;
+      const made = compose(d.c, d.v, JONGS.indexOf(st.o[i])), whole = word.map((ch, k) => k === st.pos ? made : ch).join('');
+      slot.textContent = made; eq.textContent = base + ' + ' + st.o[i] + ' = ' + made;
+      if (made === word[st.pos]) { fin = true; b.classList.add('good'); slot.className = 'good'; note.textContent = '"' + whole + '" 완성!'; koSay(whole); ctx.done(wrong === 0); }
+      else { wrong++; b.classList.add('bad'); b.disabled = true; ctx.miss(); shake(slot); note.textContent = '"' + whole + '"? 소리가 달라요. 다른 받침을 붙여 봐요'; if (wrong >= hintAt()) g.querySelectorAll('.opt').forEach((x, k) => { if (st.o[idx[k]] === JONGS[d.j]) x.classList.add('hint'); }); }
+    };
+    g.append(b);
+  });
+  host.append(line, eq, note, g);
+};
+
+/* =================== 영어 =================== */
+const enCard = (w, cls) => { const b = el('button', 'en-card ' + (cls || ''), vis(w.v) + (w.hide ? '' : '<small>' + w.en + '</small>')); return b; };
+const wig = b => { b.classList.remove('say'); void b.offsetWidth; b.classList.add('say'); };
+
+/* 새 낱말: 그림을 누르면 영어 이름이 들린다. 한글 뜻은 쓰지 않는다. 모두 들어 보면 넘어간다 */
+Steps.enword = (st, host, ctx) => {
+  promptHead(host, st);
+  const g = el('div', 'en-grid'), heard = {}, row = el('div', 'row'), nx = el('button', 'btn', '다 들었어요 ▶'); nx.disabled = true;
+  st.words.forEach((w, i) => {
+    const b = enCard(w); let n = 0;
+    b.onclick = () => { if (ctx.locked) return; n++; wig(b); EN.say(w.en, n % 2 === 0); heard[i] = 1; b.classList.add('heard'); if (Object.keys(heard).length === st.words.length) nx.disabled = false; };
+    g.append(b);
+  });
+  nx.onclick = () => ctx.done(null); row.append(nx);
+  host.append(g, el('div', 'sub', '한 번 더 누르면 천천히 말해 줘요 🐢'), row, enVoiceNote());
+  ctx.onLeave(() => EN.stop());
+};
+
+/* 듣고 고르기: 소리만 듣고 그림을 고른다 */
+Steps.enpick = (st, host, ctx) => {
+  promptHead(host, st);
+  const spk = el('button', 'en-big', '🔊'); spk.setAttribute('aria-label', '다시 듣기'); let n = 0;
+  spk.onclick = () => { n++; EN.say(st.en, n % 2 === 0); };
+  const idx = shuffle(st.o.map((_, i) => i)), g = el('div', 'en-grid'); let wrong = 0, fin = false;
+  idx.forEach(i => {
+    const b = enCard({ v: st.o[i], hide: 1 });
+    b.onclick = () => {
+      if (fin || b.disabled || ctx.locked) return;
+      if (i === st.a) { fin = true; b.classList.add('good'); b.insertAdjacentHTML('beforeend', '<small>' + st.en + '</small>'); EN.say(st.en); ctx.done(wrong === 0); }
+      else { wrong++; b.classList.add('bad'); b.disabled = true; ctx.miss(); EN.say(st.en, true); if (wrong >= hintAt()) g.querySelectorAll('.en-card').forEach((x, k) => { if (idx[k] === st.a) x.classList.add('heard'); }); }
+    };
+    g.append(b);
+  });
+  host.append(spk, g);
+  const t = setTimeout(() => EN.say(st.en), 500); ctx.onLeave(() => { clearTimeout(t); EN.stop(); });
+};
+
+/* 따라 말하기: 듣고 따라 말한다. 맞고 틀림을 기계가 따지지 않는다.
+   녹음은 이 기기 안에서만 하고(어디로도 보내지 않는다), 화면을 떠나면 지운다. */
+Steps.ensay = (st, host, ctx) => {
+  promptHead(host, Object.assign({ vc: 'sm' }, st));
+  const lines = st.lines.map(t => el('div', 'en-line', t)); lines.forEach(l => host.append(l));
+  const row = el('div', 'row'), hear = el('button', 'btn', '🔊 듣기'), slow = el('button', 'btn ghost', '🐢 천천히'), ok = el('button', 'btn', '따라 말했어요 ✓'); ok.disabled = true;
+  const play = s => { hear.disabled = slow.disabled = true; let i = 0; const nxt = () => { lines.forEach(l => l.classList.remove('on')); if (i >= st.lines.length) { hear.disabled = slow.disabled = false; ok.disabled = false; return; } lines[i].classList.add('on'); EN.say(st.lines[i++], s, () => setTimeout(nxt, 300)); }; nxt(); };
+  hear.onclick = () => play(false); slow.onclick = () => play(true); row.append(hear, slow); host.append(row);
+  if (st.tip) host.append(el('div', 'en-tip', st.tip));
+  /* 내 소리 녹음해서 들어 보기 (할 수 있는 기기에서만 보인다) */
+  let rec = null, stream = null, url = '', chunks = [], t0 = 0;
+  const stopAll = () => { try { if (rec && rec.state !== 'inactive') rec.stop(); } catch (e) {} try { if (stream) stream.getTracks().forEach(t => t.stop()); } catch (e) {} stream = null; };
+  ctx.onLeave(() => { clearTimeout(t0); EN.stop(); if (rec) rec.onstop = null; stopAll(); if (url) { try { URL.revokeObjectURL(url); } catch (e) {} } });
+  const canRec = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  if (canRec) {
+    const r2 = el('div', 'row'), rb = el('button', 'btn ghost', '🎤 내 소리 녹음'), pb = el('button', 'btn ghost', '▶ 내 소리 듣기'), note = el('div', 'en-rec', '녹음은 이 기기 안에서만 쓰고, 다음 화면으로 가면 지워져요.'); pb.disabled = true;
+    rb.onclick = () => {
+      if (rec && rec.state === 'recording') { stopAll(); return; }
+      EN.stop();
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(s => {
+        stream = s; chunks = []; rec = new MediaRecorder(s);
+        rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+        rec.onstop = () => { if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || 'audio/webm' })); pb.disabled = false; rb.textContent = '🎤 다시 녹음'; note.textContent = '내 소리와 화면 소리를 번갈아 들어 봐요.'; ok.disabled = false; };
+        rec.start(); rb.textContent = '⏹ 녹음 끝내기'; note.textContent = '말해 보세요… (끝나면 "녹음 끝내기"를 눌러요)';
+        setTimeout(() => { if (rec && rec.state === 'recording') stopAll(); }, 8000);
+      }).catch(() => { note.textContent = '마이크를 쓸 수 없어요. 녹음 없이 따라 말해도 괜찮아요.'; rb.disabled = true; });
+    };
+    pb.onclick = () => { if (!url) return; try { new Audio(url).play(); } catch (e) {} };
+    r2.append(rb, pb); host.append(r2, note);
+  }
+  const r3 = el('div', 'row'); ok.onclick = () => ctx.done('free'); r3.append(ok); host.append(r3);
+  t0 = setTimeout(() => play(false), 500);
+};
+
+/* 첫소리가 같은 낱말 찾기: 낱말을 귀로 듣고 고른다 */
+Steps.ensame = (st, host, ctx) => {
+  promptHead(host, st);
+  const tg = enCard(st.target, 'en-target'); tg.onclick = () => { wig(tg); EN.say(st.target.en); };
+  const g = el('div', 'en-grid'), cards = []; let wrong = 0, fin = false, armed = -1;
+  st.o.forEach((w, i) => {
+    const b = enCard(w); cards.push(b);
+    b.onclick = () => {
+      if (fin || b.disabled) return; wig(b);
+      if (armed !== i) { armed = i; cards.forEach(c => c.classList.remove('heard')); b.classList.add('heard'); EN.say(w.en); note.textContent = '이걸로 할까요? 한 번 더 누르면 정해져요.'; return; }
+      if (i === st.a) { fin = true; b.classList.add('good'); EN.seq([st.target.en, w.en], null, null, 200); noteNext(host, ctx, wrong === 0, st.tip); }
+      else { wrong++; armed = -1; b.classList.remove('heard'); b.classList.add('bad'); b.disabled = true; ctx.miss(); note.textContent = '첫소리를 잘 들어 봐요.'; EN.seq([st.target.en, w.en], null, null, 200); }
+    };
+    g.append(b);
+  });
+  const note = el('div', 'sub', '그림을 누르면 소리가 나요. 같은 그림을 한 번 더 누르면 정해져요.');
+  host.append(tg, el('div', 'en-vs', '첫소리가 같은 친구는?'), g, note);
+  const t = setTimeout(() => EN.seq([st.target.en].concat(st.o.map(w => w.en)), i => wig(i === 0 ? tg : cards[i - 1]), null, 450), 500);
+  ctx.onLeave(() => { clearTimeout(t); EN.stop(); });
+};
+
+/* Yes / No: 그림을 보고, 들은 말이 맞는지 가린다 */
+Steps.enyn = (st, host, ctx) => {
+  promptHead(host, Object.assign({ vc: 'sm' }, st));
+  const spk = el('button', 'en-big', '🔊'), line = el('div', 'en-line', st.en), yn = el('div', 'en-yn'), yes = el('button', '', '⭕ Yes!'), no = el('button', '', '❌ No!'); let wrong = 0, fin = false;
+  spk.onclick = () => EN.say(st.en);
+  const judge = (b, ans) => () => {
+    if (fin || b.disabled) return;
+    if (ans === !!st.ok) {
+      fin = true; b.classList.add('good');
+      if (st.ok) { EN.say('Yes! ' + st.en); noteNext(host, ctx, wrong === 0, '<b>Yes!</b> ' + st.en); }
+      else { line.textContent = st.fix; line.classList.add('on'); EN.say('No! ' + st.fix); noteNext(host, ctx, wrong === 0, '<b>No!</b> ' + st.fix); }
+    } else { wrong++; b.classList.add('bad'); b.disabled = true; ctx.miss(); EN.say(st.en, true); }
+  };
+  yes.onclick = judge(yes, true); no.onclick = judge(no, false); yn.append(yes, no);
+  host.append(spk, line, yn);
+  const t = setTimeout(() => EN.say(st.en), 500); ctx.onLeave(() => { clearTimeout(t); EN.stop(); });
+};
+
+/* 챈트: 한 줄씩 듣고, 같이 말한다 */
+Steps.enchant = (st, host, ctx) => {
+  promptHead(host, st);
+  const box = el('div', 'en-chant'), rows = st.lines.map(l => { const d = el('div', '', (l.v ? vis(l.v) : '') + '<span>' + l.t + '</span>'); box.append(d); return d; });
+  const row = el('div', 'row'), pl = el('button', 'btn', '▶ 챈트 듣기'), ok = el('button', 'btn', '같이 했어요 ✓'); ok.disabled = true; let times = 0;
+  pl.onclick = () => {
+    pl.disabled = true;
+    EN.seq(st.lines.map(l => l.t), i => { rows.forEach(r => r.classList.remove('on')); rows[i].classList.add('on'); }, () => { rows.forEach(r => r.classList.remove('on')); times++; pl.disabled = false; pl.textContent = '▶ 이번엔 같이 말해요'; ok.disabled = false; }, 250);
+  };
+  ok.onclick = () => ctx.done('free'); row.append(pl, ok);
+  host.append(box, el('div', 'sub', '손뼉을 치면서 박자에 맞춰 말해 봐요 👏'), row);
+  ctx.onLeave(() => EN.stop());
+};
+
+/* 듣고 움직이기: 영어로 들은 대로 몸으로 한다. 어른이 봐 준다 */
+Steps.endo = (st, host, ctx) => {
+  promptHead(host, st);
+  const pic = el('div', 'vis sm'), line = el('div', 'en-line'), row = el('div', 'row'), hear = el('button', 'btn ghost', '🔊 다시 듣기'), help = el('button', 'btn ghost', '도와줘요'), ok = el('button', 'btn', '했어요! ✓'), tip = el('div', 'en-tip'); let i = 0;
+  function show() { const c = st.cmds[i]; pic.innerHTML = vis(c.v); line.textContent = c.en; tip.style.display = 'none'; tip.textContent = c.ko; ok.textContent = '했어요! ✓ (' + (i + 1) + '/' + st.cmds.length + ')'; EN.say(c.en); }
+  hear.onclick = () => EN.say(st.cmds[i].en, true); help.onclick = () => { tip.style.display = ''; };
+  ok.onclick = () => { if (ctx.locked) return; SFX.pop(); i++; if (i >= st.cmds.length) ctx.done('free'); else show(); };
+  row.append(hear, help, ok); host.append(pic, line, tip, row);
+  show(); ctx.onLeave(() => EN.stop());
+};
+
+/* ===== 시안: 새 하루 네 편 (2026-12-03) =====
+   과목마다 "하루에 궁금증 하나"로 짠 하루 한 편. 구역(sec)은 기획서 4절 · 8절의 하루 흐름을 따른다.
+   글은 모두 새로 지었다. 과학 사실: 빛의 직진과 그림자, 해의 높이와 그림자 길이, 앙부일구(세종 때 만든 해시계). */
+
+const SianLessons = (() => {
+  const sec = (name, list) => list.filter(Boolean).map(s => Object.assign({}, s, { sec: name }));
+  const safe = (fn, fb) => { try { const r = fn(); return r && r.k && Steps[r.k] ? r : fb; } catch (e) { return fb; } };
+  const flat = a => [].concat.apply([], a);
+  /* 이야기 속 "빨간 장갑": 기기마다 장갑 그림 글자의 색이 달라서 직접 그렸다 */
+  const MITT = '<svg class="ico" viewBox="0 0 64 64"><path d="M20 30V16a10 10 0 0 1 20 0v6l6-5a6 6 0 0 1 8 9L42 40v8H20z" fill="#e03131" stroke="#a51111" stroke-width="2" stroke-linejoin="round"/><rect x="17" y="46" width="28" height="12" rx="4" fill="#fff5f5" stroke="#a51111" stroke-width="2"/><path d="M24 50v4M31 50v4M38 50v4" stroke="#e03131" stroke-width="2" stroke-linecap="round"/></svg>';
+
+  /* ---------------- 과학: 그림자는 왜 저녁에 길어질까? (힘 · 빛 · 소리 줄기) ---------------- */
+  function sci() {
+    const FL = (typeof GenS !== 'undefined' && GenS.FLOAT) || [];
+    const good = FL.filter(x => x[2] === 0).map(x => 'img:' + x[0]), bad = FL.filter(x => x[2] === 1).map(x => 'img:' + x[0]);
+    return flat([
+      sec('궁금증', [
+        { k: 'guess', key: 'sun', q: '저녁이 되면 내 그림자가 길어져요. 왜 그럴까요?', v: '🌇', o: ['해가 낮게 내려와서', '저녁에는 내 키가 커져서', '그림자도 저녁밥을 먹어서'] }
+      ]),
+      sec('해 보기', [
+        { k: 'sun', q: '해를 움직여서 그림자를 바꿔 봐요', at: 22, why: '<b>해가 높으면 그림자가 짧고, 해가 낮으면 그림자가 길어요.</b> 그림자는 늘 해의 반대쪽에 생겨요.',
+          tasks: [
+            { t: '그림자를 가장 짧게 만들어 봐요', hint: '해를 하늘 가장 높은 곳으로 올려 봐요.', ok: s => Math.abs(s.off) <= 9 },
+            { t: '그림자를 8칸보다 길게 만들어 봐요', hint: '해를 땅 가까이 낮춰 봐요.', ok: s => s.len >= 9 },
+            { t: '그림자가 왼쪽으로 가게 해 봐요', hint: '해를 오른쪽으로 옮겨 봐요.', ok: s => s.off <= -30 }
+          ] }
+      ]),
+      sec('알게 된 것', [
+        { k: 'reveal', key: 'sun', a: 0, v: '☀️', t: '<b>빛은 곧게 나아가요.</b> 빛이 물체에 막히면 그 뒤쪽에 그림자가 생겨요.<br>해가 높이 뜬 한낮에는 그림자가 짧고, 해가 낮은 아침과 저녁에는 길어요.' },
+        { k: 'choice', tag: 's.why', q: '그림자는 어느 쪽에 생길까요?', o: ['해의 반대쪽', '해가 있는 쪽', '아무 데나'], a: 0, oc: 'txt' },
+        { k: 'order', tag: 's.order', q: '해가 하늘을 지나가는 차례대로 놓아요', items: [['🌅', '아침'], ['☀️', '한낮'], ['🌇', '저녁']] },
+        { k: 'fix', tag: 's.why', q: '개구리가 한 말이 맞을까요?', who: 'img:frog', claim: '그림자는 해가 있는 쪽에 생겨!', ok: false, o: ['그림자는 해의 반대쪽에 생겨.', '그림자는 밤에만 생겨.', '그림자는 물속에만 생겨.'], a: 0, why: '빛이 물체에 막힌 뒤쪽, 그러니까 <b>해의 반대쪽</b>에 그림자가 생겨요.' },
+        { k: 'multi', tag: 's.multi', q: '그림자가 생기려면 무엇이 있어야 할까요? 모두 골라요', o: ['빛', '빛을 막는 물체', '바람', '소리'], a: [0, 1] },
+        { k: 'ask', tag: 's.why', q: '햇빛 아래에 놓았어요. 어느 것의 그림자가 더 진할까요?', o: ['나무 블록', '유리컵'], a: 0, why: '나무는 빛을 막아서 그림자가 진해요. 유리는 빛이 지나가서 그림자가 연해요.' }
+      ]),
+      sec('써먹기', [
+        { k: 'ask', tag: 's.why', q: '그림자 밟기 놀이를 해요. 언제 친구의 그림자를 밟기 쉬울까요?', v: '🏃', vc: 'sm', o: ['그림자가 긴 저녁', '그림자가 짧은 한낮'], a: 0, why: '저녁에는 그림자가 길게 늘어나서 멀리서도 밟을 수 있어요. 한낮에는 그림자가 발밑에 짧게 생겨요.' },
+        { k: 'sun', q: '그림자 끝을 별에 맞춰 봐요', at: 50, stars: [6, -3, 9], why: '해를 조금만 움직여도 그림자의 길이와 방향이 달라져요.' },
+        { k: 'card', v: '🕰️', t: '옛날 사람들은 <b>그림자로 시간을</b> 알았어요.<br>해가 움직이면 그림자도 움직이니까요.<br>이런 시계를 <b>해시계</b>라고 해요. 세종 임금 때 만든 해시계의 이름은 <b>앙부일구</b>예요.' }
+      ]),
+      sec('며칠 전 것 다시 (다른 놀이로)', [
+        good.length >= 4 && bad.length >= 3 ? { k: 'catch', tag: 's.catch', q: '지난주에 해 본 실험이에요. 물에 뜨는 것만 잡아요!', good, bad, need: 6 } : null,
+        { k: 'riddle', tag: 's.name', q: '나는 무엇일까요? 힌트를 보고 맞혀 봐요', clues: ['나는 속이 훤히 비쳐요.', '나는 딱딱하지만 떨어지면 깨져요.', '창문과 컵을 나로 만들어요.'], o: [['🪟', '유리'], ['🪵', '나무'], ['🔩', '쇠']], a: 0 }
+      ]),
+      sec('열린 과제', [
+        { k: 'diary', title: '그림자 괴물', q: '손으로 만든 그림자 괴물을 그리고 이름을 지어 줘요', guide: '정답은 없어요. 뿔이 있어도, 다리가 여덟 개여도 좋아요!', pads: [{ label: '그림자 괴물', h: 'draw' }, { label: '괴물의 이름', h: 'line' }], min: 100, btn: '다 그렸어요 ✓' }
+      ]),
+      sec('함께 말하기', [
+        { k: 'talk', v: '🔦', label: '집에서 해 보는 실험', btn: '해 볼게요 ✓', t: '불을 끄고 손전등으로 벽에 손 그림자를 만들어 봐요.<br>손을 손전등에 <b>가까이</b> 가져가면 그림자가 어떻게 될까요?<br>먼저 예상하고, 해 봐요.<br><small style="font-weight:600;color:#8a7a66">어른에게: 손이 손전등에 가까울수록 그림자가 커져요.</small>' }
+      ])
+    ]);
+  }
+
+  /* ---------------- 수학: 다리가 모두 12개면 누구누구일까? (수 이야기와 퍼즐 줄기) ---------------- */
+  function math() {
+    const WHO = [{ n: '개미', v: 'img:ant', legs: 6 }, { n: '거미', v: 'img:spider', legs: 8 }, { n: '개구리', v: 'img:frog', legs: 4 }, { n: '참새', v: 'img:sparrow', legs: 2 }];
+    const n1 = (q, expr, ans, hint) => ({ k: 'num', tag: 'm.add', q, expr, ans, hint });
+    return flat([
+      sec('궁금증', [
+        { k: 'guess', key: 'legs', q: '풀숲 아래로 다리가 12개 보여요. 누구누구일까요?', v: '🌿👀🌿', vc: 'sm', o: ['개미 2마리', '거미 1마리와 개구리 1마리', '둘 다 될 수 있다'] }
+      ]),
+      sec('해 보기', [
+        { k: 'legs', tag: 'm.story', q: '다리가 모두 12개가 되게 친구들을 불러요. 서로 다른 방법을 3가지 찾아봐요', target: 12, need: 3, who: WHO, why: '<b>답이 하나가 아닌 문제예요.</b> 6 + 6도, 8 + 4도, 4 + 4 + 4도 모두 12예요.' }
+      ]),
+      sec('알게 된 것', [
+        { k: 'reveal', key: 'legs', a: 2, v: '💡', t: '답이 여러 개인 문제도 있어요.<br>수학을 잘하는 사람은 답을 하나 찾고도<br><b>"다른 방법은 없을까?"</b> 하고 한 번 더 찾아봐요.' },
+        n1('개미 1마리와 거미 1마리의 다리는 모두 몇 개일까요?', '6 + 8 =', 14, '8에서 시작해서 6만큼 이어 세어 봐요.'),
+        { k: 'ask', tag: 'm.story', q: '다리가 모두 10개예요. 개미 1마리와 누가 있을까요?', v: 'img:ant', vc: 'sm', o: ['img:frog', 'img:spider', 'img:sparrow'], a: 0, oc: 'emo', why: '개미 다리 6개에 개구리 다리 4개를 더하면 10개예요. 6 + 4 = 10' },
+        { k: 'scale', tag: 'm.cmp', q: '어느 쪽의 다리가 더 많을까요?', l: '개미 2마리', r: '거미 1마리<br>개구리 1마리', a: 1, eq: true, o: ['왼쪽이 더 많아요', '똑같아요', '오른쪽이 더 많아요'], why: '6 + 6 = 12, 8 + 4 = 12. 둘 다 12개로 똑같아요.' },
+        { k: 'fix', tag: 'm.add', q: '거미가 한 말이 맞을까요?', who: 'img:spider', claim: '우리 거미 2마리가 모이면 다리가 12개야!', ok: false, o: ['거미 2마리면 다리가 16개야.', '거미 2마리면 다리가 10개야.', '거미 2마리면 다리가 8개야.'], a: 0, why: '거미 다리는 8개예요. 8 + 8 = 16' }
+      ]),
+      sec('써먹기 (골라 하기)', [
+        { k: 'branch', key: 'sock', q: '문어 아저씨의 양말', v: '🐙🧦', vc: 'sm', story: '문어 아저씨는 다리가 8개예요.<br>추운 날, 다리마다 양말을 한 짝씩 신으려고 해요.',
+          levels: [
+            n1('양말은 모두 몇 짝 있어야 할까요?', '양말 =', 8, '다리 하나에 양말 한 짝이에요.'),
+            { k: 'num', tag: 'm.sub', q: '양말을 3짝만 찾았어요. 몇 짝을 더 찾아야 할까요?', expr: '8 − 3 =', ans: 5, hint: '8에서 거꾸로 3만큼 세어 봐요.' },
+            n1('문어 아줌마도 함께 신으려고 해요. 양말은 모두 몇 짝 있어야 할까요?', '8 + 8 =', 16, '8에 2를 먼저 더해 10을 만들고, 남은 6을 더해요.')
+          ] }
+      ]),
+      sec('계산 체력 (날마다 5분, 형식을 바꿔 가며)', [
+        { k: 'catch', tag: 'm.catch', q: '답이 12가 되는 식만 잡아요!', txt: true, need: 6, good: ['6 + 6', '8 + 4', '10 + 2', '7 + 5', '9 + 3', '15 − 3'], bad: ['6 + 5', '8 + 3', '10 + 3', '7 + 6', '14 − 3', '9 + 4'] },
+        safe(() => GenM.X.make10(), n1('10을 만들어요', '7 + □ = 10', 3)),
+        safe(() => GenM.X.add20(), n1('덧셈을 하세요', '12 + 5 =', 17)),
+        safe(() => Mth.G.line(2, 6, 12), null),
+        safe(() => Mth.G.sub(3, 6, 12), null),
+        safe(() => GenM.cmp(3), null),
+        { k: 'match', tag: 'm.match', q: '식과 답을 이어요', pairs: [['6 + 6', '12'], ['8 + 2', '10'], ['7 + 7', '14'], ['9 + 9', '18']] }
+      ]),
+      sec('며칠 전 것 다시 (다른 놀이로)', [
+        safe(() => GenM.pat(3), null)
+      ]),
+      sec('열린 과제', [
+        { k: 'diary', title: '내가 낸 다리 문제', q: '이번에는 내가 다리 수 문제를 내요', guide: '예: "다리가 모두 10개예요. 누구누구일까요?" 그림을 그리고 문제를 써요.', pads: [{ label: '그림', h: 'draw' }, { label: '내가 낸 문제', h: 'line' }], min: 100, btn: '문제를 다 냈어요 ✓' }
+      ]),
+      sec('함께 말하기', [
+        { k: 'talk', v: '🪑', label: '집에서 하는 수학', btn: '세어 볼게요 ✓', t: '우리 집 식탁과 의자의 다리는 모두 몇 개일까요?<br>먼저 <b>어림</b>해서 말하고, 그다음에 세어 봐요.<br>어림한 수와 얼마나 가까웠나요?' }
+      ])
+    ]);
+  }
+
+  /* ---------------- 국어: 이야기 「잃어버린 장갑 한 짝」 (새로 지은 글) ---------------- */
+  const P1 = '눈이 펑펑 내린 아침이었어요. 솔이는 빨간 장갑을 끼고 놀이터로 달려갔어요. 눈사람을 다 만들고 보니, 장갑이 한 짝밖에 없었어요. 솔이는 눈밭을 두리번두리번 살폈어요.';
+  const P2 = '그때 작은 참새 한 마리가 포르르 날아왔어요. 참새는 눈사람 머리 위에 앉았어요. 어머나, 눈사람이 빨간 장갑을 모자처럼 쓰고 있었어요! 솔이가 눈사람 머리에 씌워 주고 깜빡 잊은 거예요. 솔이는 깔깔 웃으며 말했어요. "눈사람아, 오늘은 네가 써. 나는 주머니에 손을 넣을게."';
+  function kor() {
+    const REF = P1 + '<br><br>' + P2;
+    return flat([
+      sec('오늘의 글 (이야기)', [
+        { k: 'guess', key: 'glove', q: '오늘 이야기의 제목은 「잃어버린 장갑 한 짝」이에요. 장갑은 어디에 있을까요?', v: MITT + '❓', vc: 'sm', o: ['눈 속에 묻혀 있다', '강아지가 물고 갔다', '눈사람이 가지고 있다', '주머니 속에 있다'], after: '재미있는 예상이에요! 이야기를 읽으면서 맞는지 알아봐요.' },
+        { k: 'story', key: 'glove2', title: '잃어버린 장갑 한 짝', v: '⛄', parts: [P1, P2], mid: { q: '다음에 무슨 일이 일어날까요?', o: ['누군가 장갑을 찾아 준다', '눈 속에서 장갑이 나온다', '끝내 찾지 못한다'] } }
+      ]),
+      sec('이야기 나누기', [
+        { k: 'choice', tag: 'k.cloze', q: '장갑은 어디에 있었나요?', ref: REF, o: ['눈사람 머리 위', '참새 둥지 안', '솔이 주머니 속'], a: 0, oc: 'txt' },
+        { k: 'match', tag: 'k.match', q: '그때 솔이의 마음은 어땠을까요?', pairs: [['장갑이 한 짝뿐일 때', '😮 깜짝 놀랐어요'], ['눈밭을 살필 때', '😟 걱정됐어요'], ['장갑을 찾았을 때', '😄 웃음이 났어요']] },
+        { k: 'order', tag: 'k.order', q: '일이 일어난 차례대로 문장을 눌러요', tc: 'sentt', items: ['눈사람을 만들었어요', '장갑 한 짝이 없어졌어요', '참새가 날아왔어요', '눈사람 머리에서 찾았어요'] },
+        { k: 'talk', v: '⛄', label: '너라면?', t: '솔이는 장갑을 눈사람에게 주고 왔어요.<br><b>너라면 어떻게 했을까?</b><br>왜 그렇게 하고 싶은지도 말해 봐요.' }
+      ]),
+      sec('낱말', [
+        { k: 'match', tag: 'k.sound', q: '흉내 내는 말과 어울리는 것을 이어요', pairs: [['펑펑', '눈이 내려요'], ['두리번두리번', '이쪽저쪽 살펴요'], ['포르르', '작은 새가 날아요'], ['깔깔', '크게 웃어요']] },
+        { k: 'sent', tag: 'k.sentA', q: '낱말을 차례대로 눌러 문장을 만들어요', parts: ['_', '_', '_', '_'], words: ['참새가', '눈사람', '머리에', '앉았어요'], extra: ['먹었어요'] },
+        { k: 'ask', tag: 'k.word', q: '"장갑 한 짝"에서 "짝"은 무슨 뜻일까요?', o: ['둘이 모여 하나가 되는 것 가운데 한쪽', '아주 커다란 것', '새로 산 것'], a: 0, why: '장갑, 양말, 신발은 두 짝이 모여야 쓸 수 있어요. 그 한쪽이 "한 짝"이고, 두 짝이 모이면 <b>"한 켤레"</b>예요.' },
+        { k: 'multi', tag: 'k.word', q: '"켤레"로 세는 것을 모두 골라요', o: ['양말', '신발', '모자', '장갑', '우산'], a: [0, 1, 3] }
+      ]),
+      sec('글자와 소리', [
+        { k: 'coda', tag: 'k.build', q: '"장갑"을 만들어요. 첫 글자에 알맞은 받침을 붙여요', word: '장갑', pos: 0, o: ['ㅇ', 'ㄴ', 'ㅁ'] },
+        { k: 'coda', tag: 'k.build', q: '이번에는 둘째 글자에 받침을 붙여요', word: '장갑', pos: 1, o: ['ㅂ', 'ㄱ', 'ㄷ'] },
+        { k: 'ask', tag: 'k.spell', q: '"웃으며"를 소리 내어 읽으면 어떻게 들릴까요?', o: ['우스며', '욷으며', '웃며'], a: 0, why: '받침 ㅅ이 뒤의 ㅇ 자리로 넘어가서 [우스며]로 소리 나요. 쓸 때는 "웃으며"라고 써요.' }
+      ]),
+      sec('내 생각 쓰기', [
+        { k: 'diary', title: '뒷이야기', q: '다음 날, 눈사람은 어떻게 되었을까요? 뒷이야기를 지어요', guide: '한 문장이어도 좋아요. 소리 나는 대로 써도 괜찮아요.', pads: [{ label: '그림', h: 'draw' }, { label: '뒷이야기', h: 'line' }], min: 100, btn: '다 지었어요 ✓' }
+      ]),
+      sec('말놀이', [
+        { k: 'chain', tag: 'k.chain', q: '"장갑"으로 끝말잇기를 해요', start: '장갑', links: [{ o: ['갑옷', '옷장', '장미'], a: 0 }, { o: ['옷장', '갑옷', '미소'], a: 0 }, { o: ['장미', '옷장', '미술'], a: 0 }] },
+        { k: 'riddle', tag: 'k.riddle', q: '나는 누구일까요? 힌트를 보고 맞혀 봐요', clues: ['나는 겨울에만 만날 수 있어요.', '나는 눈으로 만들어요.', '해가 쨍쨍 나면 나는 녹아요.'], o: [['⛄', '눈사람'], [MITT, '장갑'], ['🐦', '참새']], a: 0 },
+        { k: 'talk', v: '🧦', label: '집에서 하는 말놀이', btn: '찾아볼게요 ✓', t: '집에서 <b>짝이 있는 것</b>을 세 가지 찾아봐요.<br>찾으면 "양말 한 켤레!" 하고 말해 봐요.' }
+      ])
+    ]);
+  }
+
+  /* ---------------- 영어: 박물관 친구들의 영어 이름 (1주차 · 만나서 말하기) ---------------- */
+  function eng() {
+    const W = { frog: { en: 'frog', v: 'img:frog' }, ant: { en: 'ant', v: 'img:ant' }, bee: { en: 'bee', v: 'img:bee' }, owl: { en: 'owl', v: 'img:owl' }, banana: { en: 'banana', v: 'img:banana' }, fly: { en: 'fly', v: 'img:fly' } };
+    const four = ['frog', 'ant', 'bee', 'owl'];
+    const pick1 = w => { const o = [w].concat(sample(four.filter(x => x !== w), 2)); return { k: 'enpick', tag: 'e.listen', q: '잘 듣고, 들은 친구를 골라요', en: W[w].en, o: o.map(x => W[x].v), a: 0 }; };
+    return flat([
+      sec('들어 볼까?', [
+        { k: 'guess', key: 'ribbit', en: true, q: '개구리는 우리말로 "개굴개굴" 울어요. 영어로는 어떻게 울까요?', v: 'img:frog', vc: 'sm', o: ['Ribbit, ribbit!', 'Moo, moo!', 'Quack, quack!'], lead: '눌러서 소리를 들어 보고, 네 생각을 골라요 🤔', after: '영어로는 <b>"Ribbit, ribbit!"</b> 하고 울어요. 같은 개구리 소리도 나라마다 다르게 흉내 내요.' }
+      ]),
+      sec('새 낱말 (그림과 소리로)', [
+        { k: 'enword', q: '그림을 눌러 박물관 친구들의 영어 이름을 들어 봐요', words: four.map(w => W[w]) }
+      ]),
+      sec('듣고 고르기', shuffle(four).map(pick1)),
+      sec('따라 말하기', [
+        { k: 'ensay', q: '듣고 따라 말해요. 묻고, 대답해요', v: 'img:frog', lines: ["What's this?", "It's a frog."] },
+        { k: 'ensay', q: '이번에는 부엉이예요', v: 'img:owl', lines: ["What's this?", "It's an owl."], tip: '귀 기울여 봐요. 부엉이와 개미 앞에서는 "a"가 "an"으로 바뀌어요: an owl, an ant' }
+      ]),
+      sec('소리 놀이 (첫소리)', [
+        { k: 'ensame', tag: 'e.sound', q: '"bee"와 첫소리가 같은 친구를 찾아요', target: W.bee, o: [W.banana, W.frog], a: 0, tip: '<b>bee</b>와 <b>banana</b>는 첫소리가 같아요. 두 입술을 붙였다가 떼면서 내는 소리예요.' },
+        { k: 'ensame', tag: 'e.sound', q: '"frog"와 첫소리가 같은 친구를 찾아요', target: W.frog, o: [W.owl, W.fly], a: 1, tip: '<b>frog</b>와 <b>fly</b>는 첫소리가 같아요. 윗니를 아랫입술에 살짝 대고 바람을 내보내요. 우리말에는 없는 소리라서 천천히 해 봐요.' }
+      ]),
+      sec('챈트와 몸으로', [
+        { k: 'enchant', q: '동물 소리 챈트를 들어 봐요', lines: [{ t: 'Frog, frog, ribbit, ribbit!', v: 'img:frog' }, { t: 'Bee, bee, buzz, buzz!', v: 'img:bee' }, { t: 'Owl, owl, hoot, hoot!', v: 'img:owl' }, { t: 'Ant, ant, march, march!', v: 'img:ant' }] },
+        { k: 'endo', q: '영어로 듣고, 몸으로 해 봐요', cmds: [{ en: 'Jump like a frog!', v: 'img:frog', ko: '개구리처럼 폴짝 뛰어요' }, { en: 'Fly like a bee!', v: 'img:bee', ko: '꿀벌처럼 날아요' }, { en: 'March like an ant!', v: 'img:ant', ko: '개미처럼 줄지어 걸어요' }, { en: 'Hoot like an owl!', v: 'img:owl', ko: '부엉이처럼 "후우" 울어요' }] }
+      ]),
+      sec('다시 만나기 (맞으면 Yes, 틀리면 No)', [
+        { k: 'enyn', tag: 'e.listen', q: '그림을 보고, 들은 말이 맞는지 골라요', v: 'img:bee', en: "It's a bee.", ok: true },
+        { k: 'enyn', tag: 'e.listen', q: '그림을 보고, 들은 말이 맞는지 골라요', v: 'img:owl', en: "It's a frog.", ok: false, fix: "It's an owl." },
+        { k: 'enyn', tag: 'e.listen', q: '그림을 보고, 들은 말이 맞는지 골라요', v: 'img:frog', en: "It's an ant.", ok: false, fix: "It's a frog." }
+      ]),
+      sec('가족 미션', [
+        { k: 'talk', v: '🏠', label: '집에서 하는 영어', btn: '물어볼게요 ✓', t: '집에 있는 물건 세 가지를 가리키며 물어봐요.<br><b>"What\'s this?"</b><br>영어 이름을 모르면 아빠와 같이 찾아봐요.' }
+      ])
+    ]);
+  }
+
+  return {
+    s: { k: 's', n: '과학', e: '🔬', title: '그림자는 왜 저녁에 길어질까?', strand: '힘 · 빛 · 소리', steps: sci },
+    m: { k: 'm', n: '수학', e: '🔢', title: '다리가 모두 12개면 누구누구일까?', strand: '수 이야기와 퍼즐', steps: math },
+    k: { k: 'k', n: '국어', e: '📖', title: '이야기 「잃어버린 장갑 한 짝」', strand: '이야기', steps: kor },
+    e: { k: 'e', n: '영어', e: '🔤', title: '박물관 친구들의 영어 이름', strand: '만나서 말하기', steps: eng }
+  };
+})();
+
+/* ===== 시안: 새 게임 네 가지 (2026-12-03) =====
+   과학 "불을 켜라! 전기 길 잇기" · 수학 "개미의 길 찾기" · 국어 "시장에 가면" · 영어 "Listen! Bingo"
+   앱 본체의 게임 틀과 같은 모양(run(a, api))으로 썼다. 반영하게 되면 GAMES 목록에 그대로 넣을 수 있다. */
+
+const SianGames = (() => {
+
+  /* ---------- 과학: 전기 길 잇기 ----------
+     건전지에서 나온 길이 전구를 지나 다시 건전지로 돌아오는 "한 바퀴"가 이어져야 불이 켜진다.
+     칸의 길 모양: 위 1 · 오른쪽 2 · 아래 4 · 왼쪽 8. 누르면 시계 방향으로 돈다. */
+  const rot = m => ((m << 1) & 15) | (m >> 3);
+  const wireSvg = m => '<svg viewBox="0 0 60 60">' + [[1, 30, 0], [2, 60, 30], [4, 30, 60], [8, 0, 30]].filter(d => m & d[0]).map(d => '<line class="wire" x1="30" y1="30" x2="' + d[1] + '" y2="' + d[2] + '"/>').join('') + '</svg>';
+  const circuit = {
+    id: 'sian_circuit', k: 's', n: '불을 켜라! 전기 길 잇기', e: '💡', d: '전선 조각을 돌려서 건전지와 전구를 한 바퀴로 이어요.',
+    run(a, api) {
+      const LV = [{ w: 3, h: 2 }, { w: 4, h: 2 }, { w: 4, h: 3 }]; let lv = 0, timer = 0;
+      const msg = el('div', 'cc-msg'), wrap = el('div', 'cc-wrap'), sub = el('div', 'sub', '전선 조각을 누르면 돌아가요. 끊어진 곳이 없게 이어 봐요.');
+      a.append(msg, wrap, sub); api.onLeave(() => clearTimeout(timer));
+      function round() {
+        const { w, h } = LV[lv], cells = []; wrap.className = 'cc-wrap'; wrap.innerHTML = ''; wrap.style.gridTemplateColumns = 'repeat(' + w + ',auto)';
+        msg.textContent = (lv + 1) + '판 · 전구에 불을 켜 봐요!';
+        const need = (x, y) => {
+          const L = x === 0, R = x === w - 1, T = y === 0, B = y === h - 1;
+          if (!(L || R || T || B)) return 0;
+          if (T && L) return 6; if (T && R) return 12; if (B && R) return 9; if (B && L) return 3;
+          return (T || B) ? 10 : 5;
+        };
+        const bat = [1, 0], bulb = [w - 2, h - 1];
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+          const nd = need(x, y), fixed = (x === bat[0] && y === bat[1]) ? '🔋' : (x === bulb[0] && y === bulb[1]) ? '💡' : '';
+          const c = { nd, m: nd, r: 0, fixed, b: el('button', 'cc-cell' + (nd ? '' : ' none') + (fixed ? ' fixd' : '')) };
+          if (nd) {
+            c.b.innerHTML = wireSvg(nd) + (fixed ? '<span class="ico ' + (fixed === '💡' ? 'bulb' : 'bat') + '"><b>' + fixed + '</b></span>' : '');
+            if (!fixed) {
+              const k = rint(1, 3); for (let i = 0; i < k; i++) c.m = rot(c.m); c.r = k;
+              c.b.firstChild.style.transform = 'rotate(' + (c.r * 90) + 'deg)';
+              c.b.onclick = () => { if (api.over() || wrap.classList.contains('lit')) return; c.m = rot(c.m); c.r++; c.b.firstChild.style.transform = 'rotate(' + (c.r * 90) + 'deg)'; SFX.tap(); check(); };
+            }
+          } else c.b.disabled = true;
+          cells.push(c); wrap.append(c.b);
+        }
+        /* 처음부터 다 이어져 있으면 한 칸을 돌려 놓는다 */
+        const movable = cells.filter(c => c.nd && !c.fixed);
+        if (movable.every(c => c.m === c.nd)) { const c = movable[0]; c.m = rot(c.m); c.r++; c.b.firstChild.style.transform = 'rotate(' + (c.r * 90) + 'deg)'; }
+        function check() {
+          if (!cells.every(c => !c.nd || c.m === c.nd)) return;
+          wrap.classList.add('lit'); SFX.win(); api.score(10);
+          msg.textContent = '불이 켜졌어요! 전기는 한 바퀴 길이 이어져야 흘러요.';
+          timer = setTimeout(() => { lv++; if (lv >= LV.length) api.end(true); else round(); }, 2400);
+        }
+      }
+      round();
+    }
+  };
+
+  /* ---------- 수학: 개미의 길 찾기 ----------
+     화살표 명령을 차례로 놓고 "출발"을 누르면 개미가 그대로 간다. 돌에 부딪히지 않게 미리 생각한다. 가장 짧은 길이면 덤 점수. */
+  const DIRS = { '↑': [0, -1], '→': [1, 0], '↓': [0, 1], '←': [-1, 0] };
+  const antpath = {
+    id: 'sian_antpath', k: 'm', n: '개미의 길 찾기', e: 'img:ant', d: '화살표를 차례로 놓아 개미를 과자까지 보내요. 돌은 피해야 해요.',
+    run(a, api) {
+      const W = 5, H = 4, ROUNDS = 4; let rd = 0, timer = 0, running = false;
+      const msg = el('div', 'cc-msg'), grid = el('div', 'ap-grid'), strip = el('div', 'ap-cmds'), pad = el('div', 'ap-pad');
+      grid.style.gridTemplateColumns = 'repeat(' + W + ',auto)'; a.append(msg, grid, strip, pad); api.onLeave(() => clearTimeout(timer));
+      const key = (x, y) => x + ',' + y;
+      function bfs(st, go, rocks) {
+        const seen = {}, q = [[st[0], st[1], 0]]; seen[key(st[0], st[1])] = 1;
+        while (q.length) { const c = q.shift(); if (c[0] === go[0] && c[1] === go[1]) return c[2]; Object.keys(DIRS).forEach(d => { const x = c[0] + DIRS[d][0], y = c[1] + DIRS[d][1], k = key(x, y); if (x < 0 || y < 0 || x >= W || y >= H || rocks[k] || seen[k]) return; seen[k] = 1; q.push([x, y, c[2] + 1]); }); }
+        return -1;
+      }
+      function round() {
+        let st, go, rocks, best, guard = 0;
+        do {
+          st = [0, rnd(H)]; go = [W - 1, rnd(H)]; rocks = {};
+          const n = 3 + rd; let tries = 0;
+          while (Object.keys(rocks).length < n && tries++ < 60) { const x = rint(1, W - 2), y = rnd(H); rocks[key(x, y)] = 1; }
+          best = bfs(st, go, rocks);
+        } while ((best < 0 || best < 5) && guard++ < 80);
+        if (best < 0) { rocks = {}; best = bfs(st, go, rocks); }      // 길이 막힌 판은 내지 않는다
+        const cmds = []; let pos = st.slice(); running = false;
+        msg.textContent = (rd + 1) + ' / ' + ROUNDS + '판 · 길을 미리 생각하고 화살표를 놓아요';
+        const cells = {};
+        function draw() {
+          grid.innerHTML = '';
+          for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+            const k = key(x, y), c = el('div', 'ap-cell' + (rocks[k] ? ' rock' : ''), rocks[k] ? '🪨' : (x === pos[0] && y === pos[1]) ? pic('ant', 'vimg') : (x === go[0] && y === go[1]) ? pic('cookie', 'vimg') : '');
+            cells[k] = c; grid.append(c);
+          }
+        }
+        function strip1(at) { strip.innerHTML = ''; if (!cmds.length) strip.append(el('em', '', '여기에 화살표가 차례로 놓여요')); cmds.forEach((c, i) => strip.append(el('span', i === at ? 'run' : '', c))); go1.disabled = !cmds.length || running; }
+        pad.innerHTML = '';
+        Object.keys(DIRS).forEach(d => { const b = el('button', '', d); b.onclick = () => { if (running || cmds.length >= 14) return; cmds.push(d); SFX.tap(); strip1(-1); }; pad.append(b); });
+        const del = el('button', '', '⌫'), go1 = el('button', 'go', '출발! ▶');
+        del.onclick = () => { if (running) return; cmds.pop(); strip1(-1); };
+        go1.onclick = () => {
+          if (running || !cmds.length) return; running = true; pos = st.slice(); draw(); let i = 0;
+          const step = () => {
+            if (api.over()) return;
+            if (i >= cmds.length) {
+              running = false;
+              if (pos[0] === go[0] && pos[1] === go[1]) return win(cmds.length);
+              api.miss(); msg.textContent = '과자까지 못 갔어요. 화살표를 더 놓거나 고쳐 봐요.'; pos = st.slice(); draw(); strip1(-1); return;
+            }
+            strip1(i); const d = DIRS[cmds[i]], x = pos[0] + d[0], y = pos[1] + d[1], k = key(x, y);
+            if (x < 0 || y < 0 || x >= W || y >= H || rocks[k]) {
+              running = false; api.miss(); if (cells[k]) cells[k].classList.add('bump'); else shake(grid);
+              msg.textContent = (i + 1) + '번째 화살표에서 막혔어요. ⌫ 로 지우고 고쳐 봐요.';
+              timer = setTimeout(() => { pos = st.slice(); draw(); strip1(-1); }, 700); return;
+            }
+            cells[key(pos[0], pos[1])].classList.add('trail'); pos = [x, y]; const tr = Object.keys(cells).filter(q => cells[q].classList.contains('trail')); draw(); tr.forEach(q => cells[q].classList.add('trail')); SFX.tap();
+            if (pos[0] === go[0] && pos[1] === go[1]) { running = false; return win(i + 1); }
+            i++; timer = setTimeout(step, 380);
+          };
+          step();
+        };
+        function win(used) {
+          SFX.win(); const short = used === best; api.score(10); if (short) { api.score(5); api.note('가장 짧은 길! 덤 5점'); }
+          msg.textContent = short ? '도착! 가장 짧은 길로 왔어요 (' + best + '걸음)' : '도착! ' + used + '걸음에 왔어요. 가장 짧은 길은 ' + best + '걸음이에요.';
+          go1.disabled = true; timer = setTimeout(() => { rd++; if (rd >= ROUNDS) api.end(true); else round(); }, 2200);
+        }
+        pad.append(del, go1); draw(); strip1(-1);
+      }
+      round();
+    }
+  };
+
+  /* ---------- 국어: 시장에 가면 (말 덧붙이기) ----------
+     "시장에 가면 사과도 있고, 생선도 있고…" 한 가지씩 늘어나는 말을 차례대로 기억해 누른다. 넷째부터는 그림 없이 글자만 보고 고른다. */
+  const GOODS = [['🍎', '사과'], ['🍇', '포도'], ['🍉', '수박'], ['🥕', '당근'], ['🌽', '옥수수'], ['🍠', '고구마'], ['🍄', '버섯'], ['🥚', '달걀'], ['🐟', '생선'], ['🍌', '바나나'], ['🥛', '우유'], ['🍓', '딸기']];
+  const market = {
+    id: 'sian_market', k: 'k', n: '시장에 가면', e: '🧺', d: '하나씩 늘어나는 말을 차례대로 기억해요. 나중에는 글자만 보고 골라요.',
+    run(a, api) {
+      const MAX = 6, seq = [], pool = sample(GOODS, 8); let timer = 0, misses = 0;
+      const say = el('div', 'mk-say'), msg = el('div', 'cc-msg'), grid = el('div', 'mk-grid'); a.append(say, msg, grid); api.onLeave(() => { clearTimeout(timer); TTS.stop(); });
+      const sentence = list => '시장에 가면 ' + list.map(g => g[1] + '도 있고').join(', ');
+      function show() {
+        const cand = pool.filter(g => seq.indexOf(g) < 0); seq.push(pick(cand));
+        grid.innerHTML = ''; msg.textContent = '잘 보고 기억해요!';
+        say.innerHTML = '시장에 가면<br>' + seq.map(g => '<span class="it">' + g[0] + '<small>' + g[1] + '</small></span>').join(''); koSay(sentence(seq));
+        timer = setTimeout(ask, 1500 + seq.length * 1100);
+      }
+      function ask() {
+        if (api.over()) return; TTS.stop();
+        const wordsOnly = seq.length >= 4; let pos = 0;
+        const slots = () => { say.innerHTML = '시장에 가면<br>' + seq.map((g, i) => i < pos ? '<span class="q ok">' + g[0] + '</span>' : '<span class="q"></span>').join(''); };
+        slots(); msg.textContent = wordsOnly ? '차례대로 눌러요. 이번에는 글자만 보여요!' : '차례대로 눌러요';
+        grid.className = 'mk-grid' + (wordsOnly ? ' words' : ''); grid.innerHTML = '';
+        shuffle(pool).forEach(g => {
+          const b = el('button', '', wordsOnly ? g[1] : g[0] + '<small>' + g[1] + '</small>');
+          b.onclick = () => {
+            if (api.over() || b.disabled) return;
+            if (g === seq[pos]) {
+              b.classList.add('ok'); b.disabled = true; pos++; SFX.tap(); slots();
+              if (pos === seq.length) {
+                api.score(seq.length);
+                if (seq.length >= MAX) { msg.textContent = '여섯 가지를 모두 기억했어요!'; api.score(5); timer = setTimeout(() => api.end(true), 1200); }
+                else { msg.textContent = '좋아요! 하나 더 늘어나요'; timer = setTimeout(show, 1100); }
+              }
+            } else {
+              api.miss(); misses++; shake(b);
+              if (misses >= 4) { msg.textContent = '오늘은 ' + (seq.length - 1) + '가지까지 기억했어요!'; timer = setTimeout(() => api.end(true), 1300); return; }
+              msg.textContent = '다시 한번 보여 줄게요'; grid.innerHTML = '';
+              say.innerHTML = '시장에 가면<br>' + seq.map(q => '<span class="it">' + q[0] + '<small>' + q[1] + '</small></span>').join(''); koSay(sentence(seq));
+              timer = setTimeout(ask, 1500 + seq.length * 1100);
+            }
+          };
+          grid.append(b);
+        });
+      }
+      show();
+    }
+  };
+
+  /* ---------- 영어: Listen! Bingo ----------
+     먼저 판의 친구들 이름을 눌러서 들어 본다. 시작하면 들리는 이름의 그림을 누른다. 두 줄을 만들면 끝. */
+  const ANIM = [['frog', 'frog'], ['ant', 'ant'], ['bee', 'bee'], ['owl', 'owl'], ['whale', 'whale'], ['crab', 'crab'], ['shark', 'shark'], ['penguin', 'penguin'], ['rabbit', 'rabbit'], ['monkey', 'monkey'], ['snail', 'snail'], ['spider', 'spider'], ['octopus', 'octopus'], ['squirrel', 'squirrel']];
+  const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+  const bingo = {
+    id: 'sian_bingo', k: 'e', n: 'Listen! Bingo', e: '🎯', d: '영어 이름을 듣고 그림을 눌러요. 두 줄을 만들면 빙고!',
+    run(a, api) {
+      const must = ANIM.slice(0, 4), board = shuffle(must.concat(sample(ANIM.slice(4), 5))), hit = {}; let cur = -1, order = [], timer = 0, wrong = 0, playing = false, lines = 0;
+      const top = el('div', 'bg-top'), spk = el('button', 'en-big', '🔊'), msg = el('div', 'bg-msg', '먼저 그림을 눌러 이름을 들어 봐요'), grid = el('div', 'bg-grid'), row = el('div', 'row'), start = el('button', 'btn', '준비됐어요! 시작 ▶');
+      top.append(spk); a.append(msg, grid, top, row, enVoiceNote()); row.append(start); spk.style.visibility = 'hidden';
+      api.onLeave(() => { clearTimeout(timer); EN.stop(); });
+      const cells = board.map((w, i) => {
+        const b = el('button', 'bg-cell', pic(w[0], 'vimg') + '<small>' + w[1] + '</small>');
+        b.onclick = () => {
+          if (api.over()) return;
+          if (!playing) { EN.say(w[1]); wig(b); return; }
+          if (hit[i] || cur < 0) return;
+          if (i === cur) {
+            hit[i] = 1; b.classList.add('hit'); cells.forEach(c => c.classList.remove('hint')); api.score(1); SFX.pop();
+            const n = LINES.filter(L => L.every(k => hit[k])); n.forEach(L => L.forEach(k => cells[k].classList.add('line')));
+            if (n.length > lines) { lines = n.length; api.score(5); api.note(lines >= 2 ? 'BINGO! BINGO!' : 'BINGO!'); SFX.win(); }
+            cur = -1;
+            if (lines >= 2 || Object.keys(hit).length === 9) { msg.textContent = 'BINGO! 잘 들었어요!'; timer = setTimeout(() => api.end(true), 1500); }
+            else timer = setTimeout(call, 900);
+          } else { api.miss(); wrong++; shake(b); EN.say(board[cur][1], true); if (wrong >= 2) cells[cur].classList.add('hint'); }
+        };
+        grid.append(b); return b;
+      });
+      function call() {
+        if (api.over()) return; const left = order.filter(i => !hit[i]); if (!left.length) return;
+        cur = left[0]; order = left.slice(1).concat([]); wrong = 0; msg.textContent = '잘 들어 봐요… 누구일까요?'; EN.say(board[cur][1]);
+      }
+      spk.onclick = () => { if (cur >= 0) EN.say(board[cur][1], true); };
+      start.onclick = () => {
+        playing = true; row.remove(); spk.style.visibility = ''; grid.querySelectorAll('small').forEach(s => { s.style.visibility = 'hidden'; });
+        order = shuffle(board.map((_, i) => i)); call();
+      };
+    }
+  };
+
+  return { s: circuit, m: antpath, k: market, e: bingo };
+})();
+
+/* ===== 시안: 목록 화면 · 수업 진행 · 게임 진행 (2026-12-03) =====
+   시험판(test_sian.html): 어른이 견주어 보는 목록이 바로 열리고, 저장소는 kkoma.t.sian 으로 따로 쓰인다.
+   앱 본체(index.html 등, 12/3 형님 "반영해 보고 써 볼게"): 홈에 "새 탐험 맛보기" 입구가 생기고, 아이용 목록(openKid)이 열린다.
+     · 날마다 하는 학습 · 별 · 도감 기록은 건드리지 않는다. 맛보기 기록은 S.sian 에만 적는다.
+     · 용돈은 과목마다 처음 끝냈을 때 한 번만(GIFT), 게임은 아빠 화면의 하루 게임 시간(S.gcap · S.gt)과 "학습 뒤에 게임 열기"(S.glock)를 따른다.
+   바로 가기: 주소 끝에 #run=s (과학 새 하루) · #run=m&i=4 (수학 5번째 화면부터) · #game=e (영어 게임) · &mute (소리 끔) */
+
+(() => {
+  const L = SianLessons, G = SianGames, ORDER = ['s', 'm', 'k', 'e'];
+  const REAL = !/\/test_sian\.html/.test(location.pathname), TESTSTORE = /^kkoma\.t\./.test(KK), GIFT = 50;
+  const FEEL = [['😆', '재미있었어'], ['😐', '그냥 그랬어'], ['🥵', '어려웠어']];
+  const rec = () => { const o = S.sian || (S.sian = {}); ['done', 'feel', 'game', 'gift'].forEach(k => { if (!o[k] || typeof o[k] !== 'object') o[k] = {}; }); return o; };
+  let backTo = null;                                     // 수업 · 게임에서 나갈 때 돌아갈 목록 (아이용 / 어른용)
+  const listName = () => (backTo === openKid ? '맛보기 목록으로' : '시안 목록으로');
+  const INFO = {
+    s: {
+      now: ['1주차 7일이 모두 "나무 · 철 · 유리 · 플라스틱"', '1~5일차는 하루 23~25문제가 같은 순서', '3~13주는 "이름 · 먹이 · 크기 · 한살이" 틀에 생물만 바뀜'],
+      next: ['날마다 다른 궁금증. 닷새가 다섯 줄기', '예상 → 직접 해 보기 → 짧은 설명', '지난 내용은 다른 놀이로 다시 만남', '하루에 열린 과제 하나, 집에서 하는 실험 하나'],
+      wk: '2주차', days: [['생물', '애벌레는 어떻게 나비가 될까?'], ['물질', '설탕은 물에서 어디로 사라질까?'], ['힘 · 빛 · 소리', '그림자는 왜 저녁에 길어질까?', 1], ['땅 · 하늘 · 날씨', '달은 왜 날마다 모양이 바뀔까?'], ['몸 · 생활 · 발명', '심장은 왜 뛸까?']],
+      old: 1
+    },
+    m: {
+      now: ['1~14일차가 14일 내내 뺄셈', '하루 약 40문제가 거의 "□ − □ =" 꼴', '도형 · 측정 · 자료 · 퍼즐이 거의 없음'],
+      next: ['닷새가 다섯 줄기 (연산 · 도형 · 측정 · 규칙과 자료 · 퍼즐)', '계산은 날마다 5분, 형식을 바꿔 가며', '답이 여러 개인 문제, 틀린 풀이 고쳐 주기', '쉬움 · 보통 · 어려움을 아이가 골라 풀기'],
+      wk: '1주차', days: [['수와 연산', '10이 되는 짝'], ['도형과 공간', '굴러갈까, 쌓일까?'], ['측정', '누가 더 길까?'], ['규칙과 자료', '되풀이되는 규칙 잇기'], ['수 이야기와 퍼즐', '다리가 모두 12개면 누구누구일까?', 1]],
+      old: 1
+    },
+    k: {
+      now: ['읽기 글 85편이 모두 "동물 한 마리를 설명하는 글"', '글마다 빈칸 2개 + "까닭은?" 1개', '이야기 · 동시 · 편지 · 옛이야기가 0편'],
+      next: ['닷새가 다섯 갈래 (이야기 · 동시 · 설명 · 생활 글 · 옛이야기)', '읽기 전에 예상하고, 읽다가 또 예상', '낱말 → 글자와 소리 → 내 생각 쓰기 → 말놀이', '외워 쓰는 받아쓰기 시험은 없음'],
+      wk: '1주차', days: [['이야기', '잃어버린 장갑 한 짝', 1], ['동시와 말놀이', '흉내 내는 말 동시'], ['설명하는 글', '연필은 어떻게 만들까'], ['생활 글', '생일 초대장'], ['옛이야기', '해와 달이 된 오누이']],
+      old: 1
+    },
+    e: {
+      now: ['과목이 없음'],
+      next: ['날마다 10분쯤. 귀와 입부터, 글자는 천천히', '새 낱말은 한글 뜻 없이 그림과 소리로', '따라 말하기는 점수 없이. 녹음은 기기 안에서만', '첫소리 놀이 · 챈트 · 몸으로 하기 · 게임'],
+      wk: '1주차', days: [['만나서 말하기', '박물관 친구들의 영어 이름', 1], ['소리 놀이', '첫소리가 같은 친구'], ['노래 · 챈트 · 몸으로', '동물 소리 챈트'], ['이야기 듣기', 'Who is it?'], ['다시 만나기', '다리가 몇 개? (수학과 이어짐)']],
+      old: 0
+    }
+  };
+
+  /* ---------- 목록 ---------- */
+  function open() { (backTo || (REAL ? openKid : openList))(); }
+
+  /* ---------- 아이용 목록 (앱 본체) ---------- */
+  function openKid() {
+    if (leaveSession) { leaveSession(); leaveSession = null; }
+    TTS.stop(); EN.stop(); backTo = openKid; Sian.skip = false;
+    const r = screen('sian sn-kid'), R = rec();
+    r.append(back('홈으로'));
+    r.append(el('div', 'sn-top', '<h1>🌟 새 탐험 맛보기</h1><p>새로 만든 <b>하루</b>와 <b>게임</b>을 먼저 해 볼 수 있어요. 과목마다 한 편씩 있어요.</p>'));
+    ORDER.forEach(k => {
+      const les = L[k], gm = G[k], d = R.done[k], lock = !!S.glock && !d, c = el('div', 'sn-card s-' + k);
+      c.append(el('h2', '', les.e + ' ' + les.n + (k === 'e' ? ' <small>새 과목</small>' : '')), el('p', 'sn-ttl', les.title));
+      const row = el('div', 'row'), go = el('button', 'btn', d ? '▶ 또 해 보기' : '▶ 시작'), gb = el('button', 'btn' + (lock ? ' ghost' : ''), (lock ? '🔒 ' : '🎮 ') + gm.n);
+      go.onclick = () => run(les); gb.onclick = () => play(gm); gb.disabled = lock; row.append(go, gb); c.append(row);
+      const notes = [];
+      if (d) notes.push('✅ ' + d.n + '번 끝냈어요'); else if (!R.gift[k]) notes.push('🎁 처음 끝내면 용돈 ' + won(GIFT));
+      if (lock) notes.push('새 하루를 끝내면 게임이 열려요'); else if (R.game[k]) notes.push('게임 최고 ' + R.game[k].best + '점');
+      if (notes.length) c.append(el('p', 'sn-meta', notes.join(' · ')));
+      r.append(c);
+    });
+    const det = el('details', 'sn-box sn-par'); det.append(el('summary', '', '👨‍👧 어른이 보는 칸'));
+    det.append(el('p', 'sn-meta', '새 구성 시안(2026-12-03)을 앱 안에서 해 보는 칸이에요. 날마다 하는 학습 · 별 · 도감 기록은 바뀌지 않아요.<br>용돈은 과목마다 <b>처음 끝냈을 때 한 번만 ' + won(GIFT) + '</b>이 들어가요(용돈 기입장에 "새 탐험 맛보기"로 적혀요).<br>게임은 ' + S.who + ' 화면에서 정한 <b>하루 게임 시간</b>에 함께 들어가고, "학습 뒤에 게임 열기"가 켜져 있으면 그 과목의 새 하루를 한 번 끝내야 열려요.'));
+    const rows = ORDER.map(k => { const d = R.done[k], f = R.feel[k]; return '<tr><td>' + L[k].e + ' ' + L[k].n + '</td><td>' + (d ? d.n + '번 · ' + d.d : '아직') + '</td><td>' + (d && d.c ? d.f + ' / ' + d.c : '-') + '</td><td>' + (d && d.t ? mmss(d.t) : '-') + '</td><td>' + (f != null && FEEL[f] ? FEEL[f][0] + ' ' + FEEL[f][1] : '-') + '</td><td>' + (R.game[k] ? R.game[k].best + '점 · ' + R.game[k].n + '판' : '-') + '</td></tr>'; }).join('');
+    det.append(el('div', 'sn-tblw', '<table class="sn-tbl"><tr><th>과목</th><th>끝낸 횟수 · 마지막 날</th><th>바로 맞힘</th><th>걸린 시간</th><th>아이 반응</th><th>게임</th></tr>' + rows + '</table>'));
+    const pr = el('div', 'row'), b1 = el('button', 'btn ghost sm', '📋 지금과 바뀌는 점 보기'), b2 = el('button', 'btn ghost sm', '맛보기 기록 지우기');
+    b1.onclick = () => openList();
+    b2.onclick = () => {
+      if (!b2.dataset.arm) { b2.dataset.arm = 1; b2.textContent = '한 번 더 누르면 지워요'; setTimeout(() => { if (b2.isConnected) { delete b2.dataset.arm; b2.textContent = '맛보기 기록 지우기'; } }, 4000); return; }
+      const g = rec().gift; S.sian = { gift: g }; save(); openKid();          // 처음 끝낸 선물을 받았다는 표시는 남긴다 (용돈이 두 번 들어가지 않게)
+    };
+    pr.append(b1, b2); det.append(pr); r.append(det);
+  }
+
+  /* ---------- 어른용 목록: 지금과 바뀌면을 견주어 본다 ---------- */
+  function openList() {
+    if (leaveSession) { leaveSession(); leaveSession = null; }
+    TTS.stop(); EN.stop(); backTo = openList; Sian.skip = true;
+    const r = screen('sian');
+    if (REAL) { const bb = el('button', 'backbtn', '◀ 맛보기 목록으로'); bb.onclick = () => openKid(); r.append(bb); }
+    r.append(el('div', 'sn-top', '<h1>🧪 꼬마 탐험대 · 새 구성 시안</h1><p>과목마다 <b>지금</b>과 <b>바뀌면</b>을 견주어 보고, <b>새 하루 한 편</b>과 <b>새 게임 한 판</b>을 직접 해 볼 수 있어요.</p>' + (REAL ? '<p>어른이 보는 화면이에요. 여기서 시작하면 오른쪽 위에 <b>⏭</b>(건너뛰기)가 보여요. 건너뛴 판과 중간부터 본 판은 기록 · 용돈에 들어가지 않아요.</p>' : '<p>이 화면에서 한 것은 시험용 저장소에만 남아요. 아이의 기록과 앱 본체는 그대로예요.</p><p>새 하루를 보는 동안 오른쪽 위의 <b>⏭</b> 를 누르면 그 화면을 풀지 않고 넘어가요(시안에만 있는 단추).</p>')));
+    const box = el('div', 'sn-box', '<h3>한 주의 짜임</h3><div class="sn-week"><div>1일<br>궁금증</div><div>2일<br>궁금증</div><div>3일<br>궁금증</div><div>4일<br>궁금증</div><div>5일<br>궁금증</div><div class="p">6일<br>놀이 · 만들기</div><div class="f">7일<br>가족 미션</div></div>' +
+      '<p class="sn-meta" style="margin:8px 0 10px">닷새는 과목마다 영역이 모두 달라요. 요일마다 같은 틀(새 내용 · 놀이 · 쓰기 …)은 없어져요.</p>' +
+      '<h3>하루 한 과목의 흐름</h3><div class="sn-flow"><span>궁금증</span><i>➜</i><span>해 보기</span><i>➜</i><span>알게 된 것</span><i>➜</i><span>써먹기</span><i>➜</i><span>며칠 전 것 다시</span><i>➜</i><span>열린 과제 · 함께 말하기</span></div>');
+    r.append(box);
+    ORDER.forEach(k => {
+      const I = INFO[k], les = L[k], gm = G[k], c = el('div', 'sn-card s-' + k);
+      let steps = []; try { steps = les.steps(); } catch (e) {}
+      const kinds = {}; steps.forEach(s => { kinds[s.k] = 1; });
+      const secs = []; steps.forEach((s, i) => { if (!secs.length || secs[secs.length - 1][0] !== s.sec) secs.push([s.sec, i]); });
+      c.append(el('h2', '', les.e + ' ' + les.n + (k === 'e' ? ' <small>새 과목</small>' : '')));
+      c.append(el('div', 'sn-ba', '<div class="b"><b>지금</b><ul>' + I.now.map(t => '<li>' + t + '</li>').join('') + '</ul></div><div class="a"><b>바뀌면</b><ul>' + I.next.map(t => '<li>' + t + '</li>').join('') + '</ul></div>'));
+      c.append(el('p', 'sn-meta', '<b>' + I.wk + '의 닷새</b> — 색칠한 날이 아래 "새 하루"예요'));
+      c.append(el('div', 'sn-days', I.days.map(d => '<div class="' + (d[2] ? 'on' : '') + '"><b>' + d[0] + '</b>' + d[1] + (d[2] ? '<em>▶ 시안</em>' : '') + '</div>').join('')));
+      const row = el('div', 'row'), go = el('button', 'btn', '▶ 새 하루 해 보기'), gb = el('button', 'btn', '🎮 새 게임: ' + gm.n);
+      go.onclick = () => run(les); gb.onclick = () => play(gm); row.append(go, gb);
+      if (I.old && !REAL) { const ob = el('button', 'btn ghost', '지금 것 보기 (1일차)'); ob.onclick = () => { try { runSession(1, k, 'new'); } catch (e) { alert('열지 못했어요: ' + e.message); } }; row.append(ob); }
+      c.append(row);
+      c.append(el('p', 'sn-meta', '새 하루: <b>' + les.title + '</b> · 화면 ' + steps.length + '개 · 서로 다른 화면 종류 ' + Object.keys(kinds).length + '가지'));
+      const jr = el('div', 'sn-flow'); jr.append(el('i', '', '구역으로 바로 가기'));
+      secs.forEach(sc => { const b = el('span', '', sc[0]); b.style.cursor = 'pointer'; b.setAttribute('role', 'button'); b.onclick = () => { const st = les.steps(), at = Math.max(0, st.findIndex(x => x.sec === sc[0])); run(les, at, st); }; jr.append(b); });
+      c.append(jr);
+      r.append(c);
+    });
+    r.append(el('div', 'sn-box', '<h3>보신 뒤에 정해 주실 것</h3><p class="sn-meta" style="margin:0;font-size:14.5px;line-height:1.7">① 이 구성으로 13주 내용을 만들지 (과목별로 따로 정하셔도 됩니다)<br>② 영어 소리: 지금 시안은 <b>기기에 들어 있는 영어 목소리</b>를 써요. 정식으로는 만든 목소리 파일이나 사람 녹음도 고를 수 있어요.<br>③ 영어를 날마다 할지, 주에 몇 번 할지<br><br>기획서: <b>교육과정_기획서_2026-12-03_r2.md</b></p>'));
+    const hb = el('button', 'btn ghost', REAL ? '🏠 홈으로' : '🏠 지금 쓰는 첫 화면 보기 (시험용 기록)'); hb.onclick = () => Home(); const hr = el('div', 'row'); hr.append(hb); r.append(hr);
+  }
+
+  /* ---------- 새 하루 진행: 앱 본체의 진행기와 같은 약속(ctx)을 쓴다. 학습 기록 · 별은 건드리지 않고, 끝까지 한 판만 S.sian 에 적는다 ---------- */
+  function run(les, at, pre) {
+    if (leaveSession) { leaveSession(); leaveSession = null; }
+    let steps; try { steps = pre || les.steps(); } catch (e) { alert('시안을 만들지 못했어요: ' + e.message); return; }
+    let i = clamp(at || 0, 0, steps.length - 1), firsts = 0, counted = 0, leave = null, timer = 0, ended = false, skipped = i > 0; const seenKinds = {}, t0 = Date.now(), canSkip = !REAL || !!Sian.skip;
+    const r = screen('sess sn-run s-' + les.k);
+    const bar = el('div', 'bar'), x = el('button', 'x', '✕'), prog = el('div', 'prog'), pf = el('i'), lab = el('span', 'plab'), secEl = el('div', 'sn-sec'), host = el('div', 'host');
+    const skip = el('button', 'x sn-skip', '⏭'); skip.title = '이 화면 건너뛰기 (시안에만 있는 단추)'; skip.setAttribute('aria-label', '이 화면 건너뛰기');
+    prog.append(pf); bar.append(x, prog, lab); if (canSkip) bar.append(skip); r.append(bar, secEl, host);
+    const cleanup = () => { ended = true; clearTimeout(timer); if (leave) { try { leave(); } catch (e) {} leave = null; } TTS.stop(); EN.stop(); };
+    leaveSession = cleanup;
+    x.onclick = () => { cleanup(); leaveSession = null; open(); };
+    const praise = first => { const p = el('div', 'praise', (first === false ? pick(['맞았어요!', '해냈어요!', '끝까지 잘했어요!']) : first === 'free' ? pick(['멋져요!', '좋아요!', '잘했어요!']) : pick(['딩동댕!', '멋져요!', '잘했어요!', '생각을 잘했어요!'])) + ' ⭐'); document.body.append(p); setTimeout(() => p.remove(), 900); };
+    function show() {
+      if (leave) { try { leave(); } catch (e) {} leave = null; }
+      const st = steps[i]; seenKinds[st.k] = 1;
+      host.innerHTML = ''; host.className = 'host k-' + st.k; secEl.textContent = st.sec || '';
+      pf.style.width = (i / steps.length * 100) + '%'; lab.textContent = (i + 1) + ' / ' + steps.length;
+      const tally = first => { counted++; if (first) firsts++; };
+      const ctx = {
+        locked: false,
+        done(first) {
+          if (ctx.locked || ended) return; ctx.locked = true;
+          if (first !== null) { SFX.ok(); praise(first); if (first !== 'free') tally(first); }
+          timer = setTimeout(next, first === null ? 120 : st.k === 'num' ? 650 : 1100);
+        },
+        count(first) { tally(first); },
+        result(first) { if (first !== 'free') tally(first); SFX.ok(); praise(first); },
+        ink() {},
+        miss() { SFX.no(); },
+        onLeave(fn) { leave = fn; },
+        insert(list) { steps.splice.apply(steps, [i + 1, 0].concat(list)); }
+      };
+      try { Steps[st.k](st, host, ctx); }
+      catch (e) { host.append(el('div', 'lead', '이 화면을 그리지 못했어요 (' + st.k + '): ' + e.message)); const b = el('button', 'btn', '다음 ▶'); b.onclick = () => ctx.done(null); host.append(b); }
+      if (!Sian.mute) TTS.say(st.say || st.q || '', false);
+      host.scrollTop = 0; window.scrollTo(0, 0);
+    }
+    function next() { if (ended) return; clearTimeout(timer); i++; if (i >= steps.length) { finish(); return; } show(); }
+    skip.onclick = () => { if (!ended) { skipped = true; next(); } };
+    function finish() {
+      cleanup(); leaveSession = null;
+      const used = Math.round((Date.now() - t0) / 1000), R = rec(); let gift = 0;
+      if (!skipped) {                                      // 처음부터 끝까지 건너뛰지 않고 한 판만 적는다
+        const d = R.done[les.k] || (R.done[les.k] = { n: 0 }); d.n++; d.d = today(); d.f = firsts; d.c = counted; d.t = used;
+        if (REAL && !R.gift[les.k]) { R.gift[les.k] = 1; gift = money(GIFT, les.n + ' 새 탐험 맛보기'); }
+        save();
+      }
+      const secs = []; steps.forEach(s => { if (secs.indexOf(s.sec) < 0) secs.push(s.sec); });
+      const rr = screen('result sn-run s-' + les.k); SFX.win();
+      rr.append(el('div', 'rs', '<span>' + les.e + '</span>'), el('h2', '', '오늘의 궁금증을 풀었어요!'), el('p', 'sub', les.title));
+      rr.append(el('div', 'sn-end', '지나온 구역 <b>' + secs.length + '곳</b>: ' + secs.join(' → ') + '<br>화면 <b>' + steps.length + '개</b> · 서로 다른 화면 종류 <b>' + Object.keys(seenKinds).length + '가지</b><br>' + (counted ? '처음에 바로 맞힌 문제 <b>' + firsts + ' / ' + counted + '</b><br>' : '') + '걸린 시간 <b>' + mmss(used) + '</b>'));
+      if (gift) rr.append(el('p', 'sn-gift', '🎁 처음 끝낸 선물! 용돈 <b>' + won(gift) + '</b>'));
+      rr.append(el('p', 'sub', '오늘 어땠어?'));
+      const feel = el('div', 'sn-feel');
+      FEEL.forEach((f, n) => { const b = el('button', '', '<span>' + f[0] + '</span>' + f[1]); b.onclick = () => { feel.querySelectorAll('button').forEach(z => z.classList.remove('on')); b.classList.add('on'); R.feel[les.k] = n; save(); SFX.tap(); }; feel.append(b); });
+      rr.append(feel);
+      const row = el('div', 'row'), ag = el('button', 'btn ghost', '한 번 더'), bk = el('button', 'btn', listName()); ag.onclick = () => run(les); bk.onclick = open; row.append(ag, bk); rr.append(row);
+    }
+    show();
+  }
+
+  /* ---------- 새 게임 진행: 채집 · 용돈은 없다. 앱 본체에서는 쓴 시간을 하루 게임 시간에 더한다 ---------- */
+  function play(g) {
+    if (leaveSession) { leaveSession(); leaveSession = null; }
+    if (REAL && !Sian.skip && S.glock && !rec().done[g.k]) { open(); return; }
+    if (REAL && gLeft() <= 0) {                             // 하루 게임 시간을 다 썼다 (아빠 화면에서 정한 시간)
+      const q = screen('sian'), bb = el('button', 'backbtn', '◀ ' + listName()); bb.onclick = open;
+      q.append(bb, el('div', 'glockbox', '오늘 게임 시간 <b>' + S.gcap + '분</b>을 다 썼어요.<br>내일 또 만나요!')); return;
+    }
+    let score = 0, over = false, leave = null, tick = 0, left = 0, hit = 0, missN = 0, streak = 0, billed = false; const g0 = Date.now();
+    const r = screen('game sn-run s-' + g.k);
+    const bar = el('div', 'bar'), x = el('button', 'x', '✕'), nm = el('b', 'gnm', vis(g.e) + ' ' + g.n), sc = el('span', 'gsc', '⭐ 0'), tm = el('span', 'gtm', '');
+    bar.append(x, nm, tm, sc); const arena = el('div', 'garena'); r.append(bar, arena);
+    const cleanup = () => {
+      over = true; clearInterval(tick); if (leave) { try { leave(); } catch (e) {} leave = null; } TTS.stop(); EN.stop();
+      if (REAL && !billed) { billed = true; S.gt = { d: today(), s: gUsed() + Math.round((Date.now() - g0) / 1000) }; save(); }   // 이번 판에 쓴 시간을 오늘 게임 시간에 더한다
+    };
+    leaveSession = cleanup;
+    x.onclick = () => { cleanup(); leaveSession = null; open(); };
+    const api = {
+      score(n) { score = Math.max(0, score + n); if (n > 0) { hit++; streak++; } sc.textContent = '⭐ ' + score; try { again(sc, 'bump'); } catch (e) {} },
+      miss() { streak = 0; missN++; SFX.no(); },
+      think() {},
+      note(t) { r.querySelectorAll('.gflash').forEach(e => e.remove()); const f = el('div', 'gflash', t); r.append(f); setTimeout(() => f.remove(), 1300); },
+      gold: () => false, lv: 2, sp: 1, star: false,
+      over: () => over,
+      onLeave(fn) { leave = fn; },
+      timer(s) { left = s; tm.textContent = '⏱ ' + left; tick = setInterval(() => { left--; tm.textContent = '⏱ ' + Math.max(0, left); if (left <= 0) api.end(true); }, 1000); },
+      end(win) {
+        if (over) return; cleanup(); leaveSession = null;
+        { const R = rec(), o = R.game[g.k] || (R.game[g.k] = { best: 0, n: 0 }); o.n++; if (score > o.best) o.best = score; save(); }
+        setTimeout(() => {
+          const rr = screen('result sn-run s-' + g.k); if (win !== false) SFX.win();
+          rr.append(el('div', 'rs gcup', '<span>' + vis(g.e) + '</span>'), el('h2', '', g.n + ' 끝!'), el('p', 'gscore', '<b>' + score + '</b>점'), el('p', 'sub', missN ? '틀린 것 ' + missN + '번' : '하나도 안 틀렸어요!'));
+          const row = el('div', 'row'), ag = el('button', 'btn', '한 번 더'), bk = el('button', 'btn ghost', listName()); ag.onclick = () => play(g); bk.onclick = open; row.append(ag, bk); rr.append(row);
+        }, 600);
+      }
+    };
+    arena.append(el('p', 'sub', g.d));
+    try { g.run(arena, api); } catch (e) { arena.append(el('div', 'lead', '게임을 열지 못했어요: ' + e.message)); }
+  }
+
+  Sian.open = open; Sian.run = run; Sian.play = play;
+
+  if (!REAL) {
+    /* 시험판: 앱 본체 화면(지금 쓰는 첫 화면 · 지금의 1일차)으로 나갔을 때 시안 목록으로 돌아오는 단추 */
+    const pill = el('button', 'sn-pill', '🧪 시안 목록'); pill.onclick = () => open(); pill.style.display = 'none'; document.body.append(pill);
+    const sync = () => { pill.style.display = /\b(sian|sn-run)\b/.test(app.className) ? 'none' : ''; };
+    try { new MutationObserver(sync).observe(app, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+    const h = location.hash || '', arg = n => { const m = new RegExp('[#&]' + n + '=([^&]*)').exec(h); return m ? m[1] : null; };
+    if (/[#&]mute\b/.test(h)) { Sian.mute = true; S.sfx = false; S.bgm = false; try { BGM.stop(); } catch (e) {} }
+    const rk = arg('run'), gk = arg('game');
+    backTo = openList; Sian.skip = true;
+    if (rk && L[rk]) run(L[rk], parseInt(arg('i') || '0', 10) || 0);
+    else if (gk && G[gk]) play(G[gk]);
+    else open();
+    sync();
+    return;
+  }
+
+  /* 앱 본체: 홈 화면의 "게임 나라" 위에 맛보기 입구를 끼워 넣는다 (홈을 다시 그릴 때마다) */
+  if (TESTSTORE && /[#&]mute\b/.test(location.hash || '')) { Sian.mute = true; S.sfx = false; S.bgm = false; try { BGM.stop(); } catch (e) {} }   // 시험용 저장소에서만 통한다
+  function gate() {
+    if (!app.classList.contains('home') || app.querySelector('.sn-gate')) return;
+    const gh = app.querySelector('.gamehead'); if (!gh) return;
+    const R = S.sian || {}, n = ORDER.filter(k => (R.done || {})[k]).length;
+    const b = el('button', 'sn-gate', '<span class="g1">🌟</span><span class="g2"><b>새 탐험 맛보기</b><small>새로 만든 하루와 게임 · 과학 · 수학 · 국어 · 영어' + (n ? ' · ' + n + ' / 4 해 봤어요' : '') + '</small></span><span class="g3">열기 ▶</span>');
+    b.onclick = () => openKid();
+    app.insertBefore(b, gh);
+  }
+  try { new MutationObserver(gate).observe(app, { attributes: true, attributeFilter: ['class'], childList: true }); } catch (e) {}
+  gate();
+})();
 
 </script>
 </body>
