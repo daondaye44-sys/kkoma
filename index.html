@@ -3813,7 +3813,7 @@ function stageRange(sp, si, P) {
 function curMM(p) {
   const sp = spOf(p.sp), s = stgOf(p);
   if (s.ph === 'adult') return p.mm || potMM(p);
-  const r = stageRange(sp, p.si || 0, potMM(p)), need = needOf(sp);
+  const r = stageRange(sp, p.si || 0, potMM(p)), need = needAt(sp, p.si || 0);
   return r[0] + (r[1] - r[0]) * Math.max(0, Math.min(1, (p.g || 0) / need));
 }
 /* 화면 크기(px, 화면 배율 1 기준). 3mm 벌레부터 1m 거북까지 한 화면에 담으려고 큰 것은 덜 커지게 눌러 담는다. */
@@ -3827,6 +3827,20 @@ function needOf(sp) {
   if (sp._need) return sp._need;
   const a = stagesOf(sp), eat = a.filter(s => s.ph === 'young').length, rest = RAR[sp.r].egg + a.filter(s => s.ph === 'pupa').length * RAR[sp.r].pupa;
   return (sp._need = Math.max(4, Math.round((GDAYS[sp.r] - rest) / eat * 5.6)));
+}
+/* 단계마다 필요한 성장 수치 (12/6 형님: "클수록 더 많이 먹어야 다음 단계로 가게").
+   needOf 는 어린 단계의 평균이다. 여기서 그것을 단계마다 나눈다: 첫 단계는 평균의 절반, 마지막 단계는 평균의 1.5배(첫 단계의 세 배)까지 고르게 늘어난다.
+   어린 단계 전체의 합은 예전과 같아서, 알에서 어른까지 걸리는 날(GDAYS)은 그대로다.
+   개구리의 마지막 어린 단계(꼬리가 짧아지는 때)는 입과 창자가 바뀌느라 거의 먹지 않으므로 가장 적게 둔다. */
+function needAt(sp, si) {
+  const a = stagesOf(sp), s = a[si]; if (!s || s.ph !== 'young') return needOf(sp);
+  if (!sp._needs) {
+    const ny = a.filter(x => x.ph === 'young').length, avg = needOf(sp), frog = growKind(sp).key === 'frog', n = frog ? ny - 1 : ny, w = [];
+    for (let i = 0; i < ny; i++) w.push(frog && i === ny - 1 ? 0.5 : n > 1 ? 0.5 + i / (n - 1) : 1);
+    const sum = w.reduce((x, y) => x + y, 0);
+    sp._needs = w.map(x => Math.max(2, Math.round(avg * ny * x / sum)));
+  }
+  return sp._needs[s.yi];
 }
 /* 단계 전용 그림 (11/29 에 그린 성장 그림): 사마귀 1~7령, 풍뎅이 · 사슴벌레 애벌레 1~3령과 번데기방 · 번데기, 무당벌레 애벌레 · 번데기,
    호랑나비 어린 애벌레, 갓 깨어난 올챙이, 꼬리 달린 어린 개구리, 어린 금붕어, 반딧불이 · 길앞잡이 애벌레, 메뚜기 어린벌레 */
@@ -7997,8 +8011,9 @@ function checkLegends() { const got = []; SPEC.forEach(s => { if (s.cond && S.de
 /* ---------- 생물 한 마리 ---------- */
 function petInfo(p) {
   growMigrate(p);
-  const sp = spOf(p.sp), t = today(), s = stgOf(p);
-  return { sp, s, egg: s.ph === 'egg', pupa: s.ph === 'pupa', cell: s.n === '번데기방', adult: s.ph === 'adult', eats: s.ph === 'young' || (s.ph === 'adult' && !sp.noeat), live: sp.life === 'livefish', stage: s.n, need: needOf(sp), mm: curMM(p),
+  const sp = spOf(p.sp), t = today(), s = stgOf(p), need = needAt(sp, p.si || 0);
+  if (!p.nv) { p.nv = 1; if (s.ph === 'young' && p.g) p.g = Math.round(p.g * need / needOf(sp) * 10) / 10; }   // 단계마다 필요한 양이 달라진 날(12/6): 그때까지 채운 비율은 그대로 둔다
+  return { sp, s, egg: s.ph === 'egg', pupa: s.ph === 'pupa', cell: s.n === '번데기방', adult: s.ph === 'adult', eats: s.ph === 'young' || (s.ph === 'adult' && !sp.noeat), live: sp.life === 'livefish', stage: s.n, need, mm: curMM(p),
     fed: p.fd === t ? p.fn : 0, wet: p.wd === t, days: dayGap(p.born, t) + 1, love: Math.min(5, Math.floor((p.love || 0) / 6)) };
 }
 const decKey = d => (d && d.k) || d;
