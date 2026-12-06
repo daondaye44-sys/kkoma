@@ -23,10 +23,19 @@
     window.KKZ = { s: s, tab: tab, pref: pref, dev: Math.round(LO) + ' × ' + Math.round(SH) };
     if (c !== last) { last = c; m.setAttribute('content', c); }
   }
-  window.kkScreen = function (p) { try { localStorage.setItem(KEY, p); } catch (e) {} apply(); };
-  apply();
-  window.addEventListener('orientationchange', function () { setTimeout(apply, 60); });
-  window.addEventListener('resize', apply);
+  /* 12/6 고침: 학습·게임 화면 높이를 "지금 실제로 보이는 높이"로 맞춘다. 태블릿을 가로로 돌렸을 때 브라우저가 알려 주는 100dvh 가
+     보이는 곳보다 커서 맨 아래(채점하기 단추)가 화면 밖으로 잘리는 일이 있었다. 휴대폰은 두 값이 같아서 달라지는 것이 없다. */
+  function fitH() {
+    var vv = window.visualViewport, h = window.innerHeight; if (vv && vv.height > 0) h = Math.min(h, Math.round(vv.height));
+    if (h > 200) document.documentElement.style.setProperty('--vh', h + 'px');
+    if (window.KKZ) window.KKZ.h = h;
+  }
+  function both() { apply(); fitH(); }
+  window.kkScreen = function (p) { try { localStorage.setItem(KEY, p); } catch (e) {} both(); };
+  both();
+  window.addEventListener('orientationchange', function () { [60, 350, 800].forEach(function (t) { setTimeout(both, t); }); });   // 돌린 뒤 화면 크기가 늦게 자리 잡는 기기가 있어서 몇 번 다시 잰다
+  window.addEventListener('resize', both);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fitH);
 })();
 </script>
 <meta name="theme-color" content="#fff8e8">
@@ -83,7 +92,7 @@ h2{font-size:26px}h2 small{font-size:16px;color:#8a7a66;font-weight:600;margin-l
 .warn{background:#fff3bf;border-radius:14px;padding:10px 14px;font-size:14px}
 
 /* ---------- 학습 화면 ---------- */
-#app.sess{height:100vh;height:100dvh;min-height:0;gap:10px}
+#app.sess{height:100vh;height:100dvh;height:var(--vh,100dvh);min-height:0;gap:10px}
 .bar{display:flex;align-items:center;gap:10px}
 .bar .x{width:48px;height:48px;border-radius:14px;background:#fff;border:3px solid #eadfca;font-size:20px;font-weight:800;flex:none}
 .prog{flex:1;height:16px;background:#fff;border-radius:999px;border:3px solid #eadfca;overflow:hidden}
@@ -428,7 +437,7 @@ textarea{width:100%;font-size:13px}
 .gcard:active{transform:translateY(3px);box-shadow:0 2px 0 var(--c)}
 .gcard .ge{font-size:56px;line-height:1}
 .gt{display:flex;flex-direction:column;gap:3px}.gt b{font-size:22px}.gt small{font-size:14.5px;color:#6b5d4a;line-height:1.4}.gt em{font-style:normal;font-size:13px;color:var(--c);font-weight:700}
-#app.game{height:100vh;height:100dvh;min-height:0;gap:10px}
+#app.game{height:100vh;height:100dvh;height:var(--vh,100dvh);min-height:0;gap:10px}
 .gnm{flex:1;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gsc,.gtm{background:#fff;border:3px solid #eadfca;border-radius:999px;padding:6px 12px;font-weight:800;font-size:16px;white-space:nowrap}
 .gtm:empty{display:none}
@@ -4744,7 +4753,7 @@ Steps.sheet = (st, host, ctx) => {
   promptHead(host, st);
   const list = el('div', 'sheet'), note = el('div', 'sub', '칸 안에 답을 써요. 잘못 쓰면 ↺ 를 눌러 지워요.'), go = el('button', 'btn', '채점하기');
   let phase = 0; go.disabled = true;
-  const upd = () => { if (phase !== 1) go.disabled = !rows.every(x => x.out || x.pad.len > 10); };
+  const upd = () => { if (phase === 1) return; const was = go.disabled; go.disabled = !rows.every(x => x.out || x.pad.len > 10); if (was && !go.disabled) showEnd(rw); };   // 다 쓰면 채점 단추가 보이게 내린다
   const rows = st.rows.map((r, i) => {
     const parts = (r.expr.indexOf('□') >= 0 ? r.expr : r.expr + ' □').split('□');
     const row = el('div', 'srow'), box = el('div', 'wbox'), ans = el('b', 'wans'), mark = el('button', 'wmark'), clr = el('button', 'wclr', '↺');
@@ -11997,7 +12006,7 @@ function Parent(tab) {
   if (Z && Z.tab) {
     const zs = mSel([['s', '작게'], ['m', '보통 (권장)'], ['l', '크게'], ['off', '키우지 않기']]); zs.value = Z.pref in { s: 1, m: 1, l: 1, off: 1 } ? Z.pref : 'm';
     zs.onchange = () => { window.kkScreen(zs.value); alog('화면 크기를 "' + zs.options[zs.selectedIndex].text + '"로 바꿈'); setTimeout(() => Parent('set'), 250); };
-    chkBox.append(mLine('화면 크기', zs), el('p', 'sub', '태블릿으로 알아봤어요(기기 화면 ' + Z.dev + '). 지금 ' + (Z.s > 1 ? Z.s.toFixed(2) + '배로 키워서' : '키우지 않고') + ' 보여 주고 있어요. 이 설정은 이 기기에만 저장됩니다.'));
+    chkBox.append(mLine('화면 크기', zs), el('p', 'sub', '태블릿으로 알아봤어요(기기 화면 ' + Z.dev + (Z.h ? ', 보이는 높이 ' + Z.h : '') + '). 지금 ' + (Z.s > 1 ? Z.s.toFixed(2) + '배로 키워서' : '키우지 않고') + ' 보여 주고 있어요. 이 설정은 이 기기에만 저장됩니다.'));
   }
   sec('기기 점검', chkBox);
 
