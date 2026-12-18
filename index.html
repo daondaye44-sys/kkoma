@@ -962,6 +962,9 @@ table.hz td,table.hz th{text-align:center;font-size:13px;white-space:nowrap}
 .hname b{font-size:14.5px;color:#4a3300}.hname span{font-size:12px;color:#6b4e12}
 .sbub.diary{max-height:32vh;overflow:auto;text-align:left;font-size:14.5px;line-height:1.55}
 .mevent .incoin{display:inline-block}
+/* 12/18 액자는 걸었지만 집에서 지내는 친구 */
+.hname em.hhm{font-style:normal;font-size:11.5px;font-weight:700;color:#1d6b2f;background:#e6f6df;border-radius:10px;padding:0 7px;margin-top:2px}
+.sbub.hhome{background:#eaf7e4;border-color:#9fd38c}
 
 /* ================= 새 사육장 (11/29) ================= */
 .hab2{isolation:isolate}
@@ -8165,10 +8168,39 @@ function buyEgg(sp) {
   money(-price, sp.n + (sp.life === 'livefish' ? ' 새끼' : ' 알')); const t = today();
   const p = { id: S.pid++, sp: sp.id, born: t, st: 0, si: 0, g: 0, hab: h, log: [[t, sp.life === 'livefish' ? '갓 태어난 새끼를 데려왔어요' : '알을 데려왔어요']], nut: 0, meals: 0, love: 0 }; S.pets.push(p); markSeen(p); curHabOf[sp.w] = h; save(); return '';
 }
-function exhibit(p) {
-  const i = petInfo(p);
-  S.hall.push({ sp: p.sp, mm: p.mm, medal: p.medal, days: i.days, date: today(), nm: p.nm || '', gen: p.gen || 1, log: (p.log || []).slice(-14) });   // 성장 일기도 함께 남긴다
-  S.pets = S.pets.filter(x => x !== p); const got = checkLegends(); save(); return got;
+/* ---------- 전시관 액자 · 보내기 · 데려오기 (12/18 형님) ----------
+   액자 걸기 = 전시관에 기록(점수 · 전설 조건 반영)만 하고, 친구는 집에서 계속 지낸다.
+   보내기   = 집 자리를 비우고 전시관에서 지낸다(친구 전체를 x.pet 에 담아 둔다).
+   데려오기 = 맞는 집에 자리가 있으면 다시 집으로. 액자는 친구 한 마리에 하나만(넣었다 뺐다 해도 점수가 늘지 않음). */
+const frameOf = p => S.hall.find(x => x.pid === p.id);
+function hangFrame(p) {
+  const i = petInfo(p), rec = { sp: p.sp, mm: p.mm, medal: p.medal, days: i.days, nm: p.nm || '', gen: p.gen || 1, log: (p.log || []).slice(-14) };   // 성장 일기도 함께 남긴다
+  let x = frameOf(p);
+  if (x) Object.assign(x, rec);
+  else { x = Object.assign({ date: today(), pid: p.id, home: true }, rec); S.hall.push(x); p.log.push([today(), '전시관에 액자가 걸렸어요']); }
+  const got = checkLegends(); save(); return got;
+}
+function exhibit(p) {                                       // 전시관으로 보내기 (집 자리가 빈다)
+  const got = hangFrame(p), x = frameOf(p);
+  p.log.push([today(), '전시관으로 이사했어요']); x.log = p.log.slice(-14);
+  delete p.px; delete p.py; x.home = false; x.pet = JSON.parse(JSON.stringify(p));
+  S.pets = S.pets.filter(y => y !== p); save(); return got;
+}
+function hallRoom(sp) { return habsOf(sp.w).filter(i => (sp.w !== 'sea' || !!HAB[S.habs[i].t].salt === !!sp.salt) && S.pets.filter(y => y.hab === i).length < HAB[S.habs[i].t].cap); }
+function bringHome(x) {                                     // 성공하면 '' , 안 되면 까닭
+  if (x.home) return '이미 집에서 지내고 있어요.';
+  const sp = spOf(x.sp); if (!sp) return '이 친구의 정보를 찾을 수 없어요.';
+  const room = hallRoom(sp); if (!room.length) return sp.salt ? '바닷물 수조에 빈자리가 없어요. 다른 친구를 전시관에 보내거나 집을 더 마련해요.' : '맞는 집에 빈자리가 없어요. 다른 친구를 전시관에 보내거나 집을 더 마련해요.';
+  const t = today(); let p;
+  if (x.pet) p = x.pet;
+  else {                                                    // 12/18 이전에 보낸 친구: 남아 있는 기록으로 어른 모습을 다시 꾸린다 (마음은 처음부터)
+    const a = stagesOf(sp), days = Math.max(1, x.days || 1), b = new Date(); b.setDate(b.getDate() - (days - 1));
+    p = { sp: x.sp, born: b.getFullYear() + '-' + (b.getMonth() + 1) + '-' + b.getDate(), st: 5, si: a.length - 1, g: 0, mm: x.mm, pm: x.mm, medal: x.medal || 1, nm: x.nm || '', gen: x.gen || 1, chg: x.date, log: (x.log || []).slice(), nut: 0, meals: 0, love: 0, nv: 1 };
+  }
+  if (p.id == null || S.pets.some(y => y.id === p.id) || S.hall.some(y => y !== x && y.pid === p.id)) p.id = S.pid++;
+  p.hab = room.indexOf(curHabOf[sp.w]) >= 0 ? curHabOf[sp.w] : room[0]; delete p.px; delete p.py;
+  (p.log || (p.log = [])).push([t, '전시관에서 집으로 돌아왔어요']);
+  S.pets.push(p); x.pid = p.id; x.home = true; delete x.pet; x.log = p.log.slice(-14); save(); return '';
 }
 
 /* ---------- 화면: 박물관 입구 ---------- */
@@ -8373,7 +8405,7 @@ function HallScreen() {
     const xs = S.hall.filter(x => spOf(x.sp).w === w); if (!xs.length) return;
     const wall = el('section', 'hwall w-' + w); wall.append(el('div', 'hplate', WORLD[w].n + ' · ' + xs.length + '마리')); const g = el('div', 'hallgrid');
     xs.slice().reverse().forEach(x => {
-      const sp = spOf(x.sp), c = el('button', 'hcard', '<div class="hframe' + (w === 'sea' ? ' aq' : '') + '" style="background-image:url(' + IMG.frame + ')"><span>' + pic(sp.img || x.sp) + '</span></div>' + pic(['', 'bronze', 'silver', 'gold'][x.medal], 'hmedal') + '<div class="hname"><b>' + (x.nm || sp.n) + '</b><span>' + x.mm + 'mm' + (x.gen > 1 ? ' · ' + x.gen + '세대' : '') + '</span></div>');
+      const sp = spOf(x.sp), c = el('button', 'hcard', '<div class="hframe' + (w === 'sea' ? ' aq' : '') + '" style="background-image:url(' + IMG.frame + ')"><span>' + pic(sp.img || x.sp) + '</span></div>' + pic(['', 'bronze', 'silver', 'gold'][x.medal], 'hmedal') + '<div class="hname"><b>' + (x.nm || sp.n) + '</b><span>' + x.mm + 'mm' + (x.gen > 1 ? ' · ' + x.gen + '세대' : '') + '</span>' + (x.home ? '<em class="hhm">🏠 집에 있어요</em>' : '') + '</div>');
       c.onclick = () => hallDetail(x); g.append(c);
     });
     wall.append(g); r.append(wall);
@@ -8384,6 +8416,13 @@ function hallDetail(x) {
   const b = el('button', 'sx', '✕'); b.onclick = () => w.remove();
   c.append(b, el('div', 'shead', '<div class="sport' + (sp.w === 'sea' ? ' aq' : '') + '">' + pic(sp.img || x.sp) + '</div><div class="sinfo"><b>' + (x.nm || sp.n) + '</b><span style="color:' + RAR[sp.r].c + '">' + RAR[sp.r].s + ' ' + RAR[sp.r].n + '</span><span>' + (x.nm ? sp.n + ' · ' : '') + x.date.split('-').slice(1).join('월 ') + '일 전시' + (x.gen > 1 ? ' · ' + x.gen + '세대' : '') + '</span></div>'));
   c.append(el('div', 'sgrow', pic(['', 'bronze', 'silver', 'gold'][x.medal]) + '<span>몸길이 <b>' + x.mm + 'mm</b> (이 종은 ' + sp.mm[0] + '~' + sp.mm[1] + 'mm) · ' + x.days + '일 동안 키움' + (rec.best ? '<br>내 최고 기록 ' + rec.best + 'mm · 지금까지 ' + rec.n + '마리 키움' : '') + '</span>'));
+  const who = x.nm || sp.n;
+  if (x.home) c.append(el('div', 'sbub hhome', '🏠 ' + josa(who, '은', '는') + ' 지금 집에서 지내고 있어요. 집에 가면 만날 수 있어요.'));
+  else {
+    const msg = el('div', 'sbub', '🏛️ ' + josa(who, '은', '는') + ' 전시관에서 지내고 있어요.'), b = el('button', 'btn', '🏠 집으로 데려오기');
+    b.onclick = () => { const m = bringHome(x); if (m) { msg.textContent = m; return; } SFX.win(); w.remove(); toast('🏠 ' + josa(who, '이', '가') + ' 집으로 돌아왔어요!'); HallScreen(); };
+    c.append(msg, b);
+  }
   if (x.log && x.log.length) c.append(el('div', 'sbub diary', '<b>성장 일기</b><br>' + x.log.map(l => l[0].split('-').slice(1).join('월 ') + '일 · ' + l[1]).join('<br>')));
   c.append(el('p', 'sub', sp.real || '')); document.body.append(w);
 }
@@ -10313,8 +10352,13 @@ function PetDetail(p) {
     card.append(el('h4', '', '🖼️ 성장 앨범'), al);
     if (K.note) card.append(el('p', 'sub', K.note));
     /* 전시 · 세대 잇기 · 이름 · 일기 */
-    if (i.adult && dayGap(p.chg, today()) >= 2) { const b = el('button', 'btn', '🏅 전시관에 등록하기'); b.onclick = () => { if (!confirm(sp.n + (jong(sp.n) ? '을' : '를') + ' 전시관으로 옮길까요?\n전시관에서는 언제든 볼 수 있고, 집에 자리가 비어요.')) return; const got = exhibit(p); wrap.remove(); ZSEL = null; SFX.win(); HallScreen(); got.forEach(g => toast('전설의 친구 발견! ' + pic(g.img || g.id) + ' ' + g.n)); }; card.append(b); }
-    else if (i.adult) card.append(el('p', 'sub', '어른이 된 지 이틀이 지나면 전시관에 등록할 수 있어요.'));
+    if (i.adult && dayGap(p.chg, today()) >= 2) {
+      const who = p.nm || sp.n, fr = frameOf(p), legend = got => got.forEach(g => toast('전설의 친구 발견! ' + pic(g.img || g.id) + ' ' + g.n));
+      if (!fr) { const b = el('button', 'btn', '🏅 전시관에 액자 걸기'); b.onclick = () => { const got = hangFrame(p); SFX.win(); note = '🏅 전시관에 ' + who + '의 액자를 걸었어요! ' + josa(who, '은', '는') + ' 집에서 계속 함께 지내요.'; draw(); legend(got); }; card.append(b, el('p', 'sub', '액자를 걸어도 ' + josa(who, '은', '는') + ' 집에 그대로 있어요. 계속 먹이를 주고 이야기할 수 있어요.')); }
+      else card.append(el('p', 'sub', '🏅 전시관에 액자가 걸려 있어요. (' + fr.date.split('-').slice(1).join('월 ') + '일)'));
+      const s = el('button', 'btn ghost', '🏛️ 전시관으로 보내기 (집 자리 비우기)'); s.onclick = () => { if (!confirm(josa(who, '을', '를') + ' 전시관으로 보낼까요?\n집에 자리가 비어요. 보고 싶으면 전시관에서 언제든 다시 데려올 수 있어요.')) return; const got = exhibit(p); wrap.remove(); ZSEL = null; SFX.win(); HallScreen(); legend(got); }; card.append(s);
+    }
+    else if (i.adult) card.append(el('p', 'sub', '어른이 된 지 이틀이 지나면 전시관에 액자를 걸 수 있어요.'));
     if (canLay(p)) { const b = el('button', 'btn egg', '🥚 ' + (i.live ? '새끼를 낳았어요! 돌봐 주기' : '알을 낳았어요! 알 받기')); b.onclick = () => { const m = layEgg(p); if (m) { note = m; draw(); return; } SFX.win(); note = (i.live ? '새끼' : '알') + '를 집에 두었어요. 잘 돌봐 주세요!'; draw(); toast('🥚 ' + sp.n + ' ' + ((p.gen || 1) + 1) + '세대가 태어날 거예요!'); }; card.append(b); }
     else if (i.adult && !p.laid) card.append(el('p', 'sub', '어른이 된 지 사흘이 지나고 마음이 ❤️ 세 개가 되면 ' + (i.live ? '새끼' : '알') + '를 낳아요. 그 뒤에 전시하면 대를 이을 수 있어요.'));
     const more = el('div', 'row'), nm = el('button', 'btn ghost', '이름 지어 주기'); nm.onclick = () => { const v = prompt('이름을 지어 주세요', p.nm || ''); if (v != null) { p.nm = v.trim().slice(0, 8); save(); draw(); } }; more.append(nm); card.append(more);
@@ -10996,13 +11040,26 @@ function masterMuseum(sec) {
     row.append(el('div', 'mpi', petPic(p)), el('div', 'mpt', '<b>' + (p.nm ? p.nm + ' (' + i.sp.n + ')' : i.sp.n) + '</b><small>' + i.stage + ' · ' + i.days + '일째 · 오늘 먹이 ' + i.fed + '/2' + (i.adult ? ' · ' + p.mm + 'mm' : '') + '</small>'));
     const bs = el('div', 'mline');
     if (!i.adult) bs.append(mBtn('한 단계 자라게', () => { const how = forceGrow(p); alog(i.sp.n + ' 한 단계 자라게 함' + (how ? ' (' + how + ')' : '')); save(); re(); }));
-    else if (dayGap(p.chg, today()) < 2) bs.append(mBtn('지금 전시 가능하게', () => { p.chg = '2000-1-1'; alog(i.sp.n + ' 바로 전시할 수 있게 함'); save(); re(); }));
+    else if (dayGap(p.chg, today()) < 2) bs.append(mBtn('지금 액자 걸 수 있게', () => { p.chg = '2000-1-1'; alog(i.sp.n + ' 바로 전시관 액자를 걸 수 있게 함'); save(); re(); }));
     bs.append(mBtn('오늘 돌봄 다시', () => { p.fd = null; p.fn = 0; p.wd = null; p.td = null; p.tn = 0; alog(i.sp.n + ' 오늘 먹이·물 횟수를 되돌림'); save(); re(); }),
-      mBtn('돌려보내기', () => { if (!confirm(josa(p.nm || i.sp.n, '을', '를') + ' 돌려보낼까요?\n알 값 ' + RAR[i.sp.r].p + '원을 돌려받습니다.')) return; keepUndo(); S.pets = S.pets.filter(x => x !== p); money(RAR[i.sp.r].p, i.sp.n + ' 돌려보냄 (알 값 돌려받음)'); alog(i.sp.n + ' 돌려보냄 (용돈 +' + RAR[i.sp.r].p + ')'); save(); re(); }, 'danger'));
+      mBtn('돌려보내기', () => { if (!confirm(josa(p.nm || i.sp.n, '을', '를') + ' 돌려보낼까요?\n알 값 ' + RAR[i.sp.r].p + '원을 돌려받습니다.')) return; keepUndo(); S.pets = S.pets.filter(x => x !== p); { const fr = frameOf(p); if (fr) fr.home = false; } money(RAR[i.sp.r].p, i.sp.n + ' 돌려보냄 (알 값 돌려받음)'); alog(i.sp.n + ' 돌려보냄 (용돈 +' + RAR[i.sp.r].p + ')'); save(); re(); }, 'danger'));
     row.append(bs); pt.append(row);
   });
   pt.append(el('p', 'sub', '"한 단계 자라게"는 하루 한 단계 제한과 먹이 조건을 건너뜁니다. 여행 등으로 오래 쉬었거나, 잘못 산 알을 물릴 때 쓰세요.'));
   sec('키우는 생물', pt);
+  // 4-2) 전시관 (12/18): 액자 걸린 친구 · 전시관에서 지내는 친구
+  const hl = el('div', '');
+  if (!S.hall.length) hl.append(el('p', 'sub', '전시관에 걸린 액자가 없어요.'));
+  S.hall.forEach(x => {
+    const sp = spOf(x.sp); if (!sp) return; const who = x.nm ? x.nm + ' (' + sp.n + ')' : sp.n, row = el('div', 'mpet');
+    row.append(el('div', 'mpi', pic(sp.img || x.sp)), el('div', 'mpt', '<b>' + who + '</b><small>' + x.date + ' 액자 · ' + x.mm + 'mm · ' + (x.home ? '집에서 지내는 중' : '전시관에서 지내는 중' + (x.pet ? '' : ' (예전 기록, 데려오면 마음은 처음부터)')) + '</small>'));
+    const bs = el('div', 'mline');
+    if (!x.home) bs.append(mBtn('집으로 데려오기', () => { const m = bringHome(x); if (m) { alert(m); return; } alog(who + ' 전시관에서 집으로 데려옴'); re(); }, 'pri'));
+    bs.append(mBtn('액자 기록 지우기', () => { if (!confirm(who + '의 전시관 액자를 지울까요?' + (x.home ? '\n친구는 집에 그대로 있어요.' : '\n전시관에서 지내던 친구도 함께 사라져요.') + '\n박물관 점수가 2점 줄어요.')) return; keepUndo(); S.hall = S.hall.filter(y => y !== x); alog(who + ' 전시관 액자 지움'); save(); re(); }, 'danger'));
+    row.append(bs); hl.append(row);
+  });
+  hl.append(el('p', 'sub', '액자를 걸어도 친구는 집에 남습니다. "전시관으로 보내기"를 한 친구만 집 자리가 비고, 여기나 전시관 액자에서 다시 데려올 수 있어요.'));
+  sec('전시관', hl);
   // 5) 출석과 오늘 제한
   const at = el('div', ''), di = el('input'); di.type = 'date'; di.className = 'num'; di.style.width = '160px';
   at.append(mLine(di, mBtn('이날 출석 도장 넣기', () => {
