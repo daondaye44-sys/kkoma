@@ -606,7 +606,7 @@ textarea{width:100%;font-size:13px}
 
 /* ---------- 찍기 막기 (12/6): 틀리면 잠깐 잠그고 다시 읽게 한다 ---------- */
 .host.cool{pointer-events:none}
-.host.cool .opts,.host.cool .en-grid,.host.cool .en-yn,.host.cool .em-opts,.host.cool .pool,.host.cool .words{opacity:.45;transition:opacity .2s}
+.host.cool .opts,.host.cool .en-grid,.host.cool .en-yn,.host.cool .em-opts,.host.cool .ec-pots,.host.cool .pool,.host.cool .words{opacity:.45;transition:opacity .2s}
 .coolbar{position:fixed;left:0;right:0;top:44%;margin:0 auto;width:max-content;z-index:60;background:#fff;border:3px solid #fab005;border-radius:18px;padding:10px 18px 14px;font-size:18px;font-weight:800;box-shadow:0 5px 0 #f59f00;white-space:nowrap;max-width:92vw;overflow:hidden;animation:pop .25s;pointer-events:none}
 .coolbar.big{top:38%;font-size:clamp(20px,5.6vmin,28px);padding:18px 24px 22px;border-width:4px;color:#e8590c}
 .coolbar i{position:absolute;left:0;bottom:0;height:6px;width:100%;background:#fab005;transform-origin:left;animation:coolrun linear forwards}
@@ -715,6 +715,75 @@ table.hz td,table.hz th{text-align:center;font-size:13px;white-space:nowrap}
   .hcol .subs.games .gsub{min-height:84px}
   .hcol .musgate{min-height:104px}
 }
+
+/* --- 영어 2~13주 (12/19): 색 물감 방울 · 크기 · 세는 그림 · 듣고 색칠 · 듣고 담기 · 손뼉 · 차례 --- */
+.en-dab{display:inline-block;width:1em;height:1em;border-radius:50%;box-shadow:inset 0 -.1em 0 rgba(0,0,0,.12)}
+.en-sz{display:flex;align-items:center;justify-content:center;width:clamp(84px,24vmin,130px);height:clamp(84px,24vmin,130px)}
+.en-card .en-sz.b .vimg{width:100%;height:100%}.en-card .en-sz.s .vimg{width:36%;height:36%}
+.vis.en-many{gap:6px;font-size:clamp(34px,10vmin,54px);max-width:600px;margin:0 auto;background:#fff;border-radius:20px;padding:10px 12px}
+.vis.en-many .vimg{width:clamp(44px,13vmin,74px);height:clamp(44px,13vmin,74px);object-fit:contain}
+.ec-pic{flex:none;position:relative;align-self:center;width:clamp(150px,44vmin,260px);height:clamp(130px,38vmin,220px);background:#fff;border-radius:24px;box-shadow:0 3px 0 #eadfca}
+.ec-pic .vimg{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain;filter:grayscale(1)}
+.ec-tint{position:absolute;inset:8px;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat;background-color:transparent;mix-blend-mode:color;transition:background-color .5s}
+.ec-line{flex:none}
+.ec-pots{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.ec-pot{width:clamp(70px,20vmin,100px);height:clamp(70px,20vmin,100px);border-radius:26px;background:#fff;border:4px solid #eadfca;box-shadow:0 5px 0 #eadfca;display:flex;align-items:center;justify-content:center}
+.ec-pot i{width:64%;height:64%;border-radius:50%;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+.ec-pot.good{border-color:#37b24d;box-shadow:0 5px 0 #37b24d}.ec-pot.bad{opacity:.35;box-shadow:none}.ec-pot.hint{border-color:#fab005;box-shadow:0 5px 0 #fab005}
+.host:has(.eb-grid),.host:has(.en-big){overflow-x:hidden}.en-big{flex:none}
+@media (min-width:700px){.en-grid:not(.eb-grid):has(> :nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}}
+.eb-grid{gap:10px}.eb-grid.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.eb-grid.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.eb-grid.n5,.eb-grid.n6{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:700px){.eb-grid.n5{grid-template-columns:repeat(5,minmax(0,1fr))}.eb-grid.n6{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.eb-grid .en-card{padding:8px 2px;min-width:0;min-height:88px;justify-content:center;font-size:clamp(46px,14vmin,80px);border-width:3px;border-radius:18px}
+.eb-grid .en-card .vimg{width:clamp(50px,16vmin,92px);height:clamp(50px,16vmin,92px)}
+.eb-grid .en-card[data-n].heard::after{content:"×" attr(data-n);width:auto;padding:0 8px;border-radius:13px;font-weight:800}
+.eb-bag{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:72px;background:#fff9db;border:3px dashed #ffd43b;border-radius:22px;padding:8px 12px;font-size:34px}
+.eb-bag b{font-size:38px;line-height:1}.eb-bag i{font-style:normal;line-height:1;display:inline-flex}.eb-bag .vimg{width:44px;height:44px;object-fit:contain}
+.eb-bag.good{border:3px solid #37b24d;background:#d3f9d8}
+.en-claps{display:flex;justify-content:center;align-items:center;gap:12px;min-height:56px;font-size:clamp(26px,7vmin,38px);font-weight:800}
+.en-claps i{width:30px;height:30px;border-radius:50%;background:var(--c)}.en-claps b{background:var(--cl);color:var(--c);border-radius:14px;padding:4px 14px}
+.en-clap{flex:none;align-self:center;width:clamp(104px,30vmin,150px);height:clamp(104px,30vmin,150px);border-radius:50%;background:#fff;border:5px solid var(--c);box-shadow:0 6px 0 var(--c);font-size:clamp(50px,14vmin,74px);line-height:1}
+.en-clap:active{transform:translateY(4px);box-shadow:0 2px 0 var(--c)}
+.en-slots{display:flex;justify-content:center;gap:10px}
+.en-slots i{font-style:normal;width:clamp(54px,16vmin,80px);height:clamp(54px,16vmin,80px);border-radius:18px;border:3px dashed #ced4da;color:#adb5bd;background:#fff;display:flex;align-items:center;justify-content:center;font-size:clamp(26px,7vmin,38px);font-weight:800}
+.en-slots i.on{border:3px solid var(--c);background:var(--cl);color:#495057}.en-slots .vimg{width:84%;height:84%;object-fit:contain}
+.engnext{background:#fff;border:2px solid var(--c);border-radius:16px;padding:10px 14px;font-size:15px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.engnext span{flex:1 1 200px}
+/* 낮은 가로 화면(주소창이 보이는 태블릿): 🔊와 그림을 왼쪽에, 고르는 것을 오른쪽에 두어 스크롤 없이 한눈에 */
+@media (min-width:700px) and (max-height:800px){
+  .en-big{width:76px;height:76px;font-size:34px}
+  .en-grid:not(.eb-grid):has(> :nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}
+  .host:has(.ec-pic),.host:has(.en-clap),.host:has(.eb-grid),.host:has(.en-many){display:grid;gap:12px 18px;align-content:start;align-items:center}
+  .host:has(.ec-pic)>*,.host:has(.en-clap)>*,.host:has(.eb-grid)>*,.host:has(.en-many)>*{grid-column:2;min-width:0}
+  .host:has(.ec-pic)>:first-child,.host:has(.en-clap)>:first-child,.host:has(.eb-grid)>:first-child,.host:has(.en-many)>:first-child{grid-column:1/-1}
+  .host:has(.ec-pic){grid-template-columns:260px 76px 1fr}.host:has(.ec-pic) .ec-pic{grid-column:1;grid-row:2/4;justify-self:center}.host:has(.ec-pic) .en-big{grid-column:2;grid-row:2}.host:has(.ec-pic) .ec-line{grid-column:3;grid-row:2}.host:has(.ec-pic) .ec-pots{grid-column:2/4;grid-row:3}
+  .host:has(.en-clap){grid-template-columns:260px 1fr}.host:has(.en-clap)>.en-card{grid-column:1;grid-row:2/6;justify-self:center}.host:has(.en-clap) .en-clap{justify-self:center;width:116px;height:116px;font-size:56px}.host:has(.en-clap){gap:8px 18px}.host:has(.eb-grid){gap:6px 18px}.eb-grid .en-card{min-height:80px}.eb-grid .en-card .vimg{width:76px;height:76px}.eb-grid .en-card{font-size:60px}
+  .host:has(.eb-grid){grid-template-columns:90px 1fr}.host:has(.eb-grid) .en-big{grid-column:1;grid-row:2}
+  .host:has(.en-many){grid-template-columns:90px 1fr}.host:has(.en-many) .en-big{grid-column:1;grid-row:2}.host:has(.en-many) .en-grid{grid-column:1/-1}
+  .vis.en-many{font-size:36px;gap:4px 8px;margin:0;max-width:none}.vis.en-many .vimg{width:48px;height:48px}
+  .eb-bag{min-height:60px;padding:4px 12px}.eb-bag b{font-size:30px}.en-claps{min-height:44px}
+}
+@media (min-width:700px) and (max-height:800px){
+  /* 따라 말하기 · 첫소리(끝소리) · Yes/No: 그림은 왼쪽, 나머지는 오른쪽 */
+  .host:has(.sayl),.host:has(.en-target),.host:has(.en-yn){display:grid;grid-template-columns:260px 1fr;gap:0 18px;align-content:start;align-items:center}
+  .host:has(.sayl)>*,.host:has(.en-target)>*,.host:has(.en-yn)>*{grid-column:2;margin-bottom:10px;min-width:0}
+  .host:has(.sayl)>:first-child,.host:has(.en-target)>:first-child,.host:has(.en-yn)>:first-child{grid-column:1/-1}
+  .host:has(.sayl)>.vis,.host:has(.en-target)>.en-target,.host:has(.en-yn)>.vis{grid-column:1;grid-row:2/span 9;align-self:start;justify-self:center}
+  .host:has(.en-yn) .en-big{justify-self:center}.host:has(.sayl) .en-line{padding:4px 12px;font-size:34px}.host:has(.sayl)>*{margin-bottom:8px}
+  .sess.s-e .host .vis:not(.en-many) .vimg{max-width:240px;max-height:200px;object-fit:contain}.sess.s-e .host .vis:not(.en-many) .vimg:nth-last-child(n+2),.sess.s-e .host .vis:not(.en-many) .vimg:nth-last-child(n+2)~.vimg{max-width:150px;max-height:150px}
+  .sess.s-e .opts:has(> :nth-child(3)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sess.s-e .opts:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .en-chant div{padding:6px 14px}
+}
+/* 낱말 카드가 많은 날(복습): 칸을 늘리고 그림을 줄여 한눈에 */
+.en-grid:not(.eb-grid):has(> :nth-child(7)){grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.en-grid:not(.eb-grid):has(> :nth-child(7)) .en-card{padding:6px 2px;border-width:3px;font-size:44px}
+.en-grid:not(.eb-grid):has(> :nth-child(7)) .en-card .vimg{width:60px;height:60px}.en-grid:not(.eb-grid):has(> :nth-child(7)) .en-card small{font-size:clamp(15px,3.4vmin,22px);letter-spacing:0}
+@media (min-width:700px){
+  .en-grid:not(.eb-grid):has(> :nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}
+  .en-grid:not(.eb-grid):has(> :nth-child(6):last-child),.en-grid:not(.eb-grid):has(> :nth-child(11)){grid-template-columns:repeat(6,minmax(0,1fr))}
+  .en-grid:not(.eb-grid):has(> :nth-child(7):last-child),.en-grid:not(.eb-grid):has(> :nth-child(8):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* 영어 "알게 된 것"에 그림이 둘 이상이면 줄여서, 글과 단추가 함께 보이게 */
+.sess.s-e .card .cv .vimg:nth-last-child(n+2),.sess.s-e .card .cv .vimg:nth-last-child(n+2)~.vimg{width:auto;height:auto;max-width:min(26vw,170px);max-height:min(24vh,150px);object-fit:contain}
 
 /* ===== 곤충 박물관 ===== */
 .pimg{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
@@ -4709,12 +4778,12 @@ Steps.part = (st, host, ctx) => {
   host.append(line);
 };
 
-/* 손글씨 판. 손가락과 펜 모두 되고, 펜을 쓰기 시작하면 손바닥이 닿아도 그려지지 않는다. */
-let penSeen = false;
+/* 손글씨 판. 손가락과 펜을 가리지 않고 닿은 대로 그린다 (12/19 형님: 손바닥 막기를 없앰, 잘못 그려지면 ↺ 로 지운다).
+   예전에는 펜이 한 번 닿으면 앱을 다시 열 때까지 손가락이 무시되어 글씨가 안 써졌다. 닿은 것마다 따로 그려서, 손바닥이 닿아도 쓰던 획이 끊기지 않는다. */
 function mkPad(box) {
   const cv = el('canvas'); box.append(cv);
-  let g = null, last = null, locked = false, pid = null;
-  const api = { len: 0, onink: null, reset, lock() { locked = true; last = null; }, unlock() { locked = false; }, shot };
+  let g = null, lasts = {}, locked = false;
+  const api = { len: 0, onink: null, reset, lock() { locked = true; lasts = {}; }, unlock() { locked = false; }, busy: () => Object.keys(lasts).length > 0, shot };
   function shot(hh, ww) {                             // 검사함에 넣을 작은 그림 (흰 바탕, 높이 72. 관찰 일기는 더 크게)
     try {
       if (!cv.width || !cv.height || api.len < 3) return '';
@@ -4731,20 +4800,19 @@ function mkPad(box) {
   const pt = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
   cv.addEventListener('pointerdown', e => {
     e.preventDefault(); if (!g || locked) return;
-    if (e.pointerType === 'pen') penSeen = true; else if (penSeen && e.pointerType === 'touch') return;
-    last = pt(e); pid = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+    const last = lasts[e.pointerId] = pt(e); try { cv.setPointerCapture(e.pointerId); } catch (x) {}
     g.beginPath(); g.arc(last.x, last.y, g.lineWidth / 2, 0, 7); g.fill(); api.len += 3; if (api.onink) api.onink();
   });
   cv.addEventListener('pointermove', e => {
-    if (!last || !g || locked || e.pointerId !== pid) return; e.preventDefault();
+    let last = lasts[e.pointerId]; if (!last || !g || locked) return; e.preventDefault();
     const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : null;
     (evs && evs.length ? evs : [e]).forEach(m => {
       const p = pt(m); g.beginPath(); g.moveTo(last.x, last.y); g.lineTo(p.x, p.y); g.stroke();
       api.len += Math.hypot(p.x - last.x, p.y - last.y); last = p;
     });
-    if (api.onink) api.onink();
+    lasts[e.pointerId] = last; if (api.onink) api.onink();
   });
-  const up = () => { last = null; pid = null; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  const up = e => { delete lasts[e.pointerId]; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   requestAnimationFrame(() => { if (!g) reset(); }); setTimeout(() => { if (!g) reset(); }, 60);   // 준비는 한 번만 (늦게 다시 돌면 쓴 글씨가 지워진다)
   return api;
 }
@@ -4755,8 +4823,10 @@ const showEnd = e => setTimeout(() => { try { e.scrollIntoView({ block: 'end', b
 Steps.sheet = (st, host, ctx) => {
   promptHead(host, st);
   const list = el('div', 'sheet'), note = el('div', 'sub', '칸 안에 답을 써요. 잘못 쓰면 ↺ 를 눌러 지워요.'), go = el('button', 'btn', '채점하기');
-  let phase = 0; go.disabled = true;
-  const upd = () => { if (phase === 1) return; const was = go.disabled; go.disabled = !rows.every(x => x.out || x.pad.len > 10); if (was && !go.disabled) showEnd(rw); };   // 다 쓰면 채점 단추가 보이게 내린다
+  let phase = 0, endT = 0, endWant = false; go.disabled = true;
+  /* 다 쓰면 채점 단추가 보이게 내린다. 쓰는 도중에 화면이 밀리면 글씨가 어긋나므로, 손을 떼고 1초 동안 더 쓰지 않을 때만 (12/19) */
+  const endSoon = () => { clearTimeout(endT); endT = setTimeout(() => { if (!endWant || go.disabled || !rw.isConnected) return; if (rows.some(x => x.pad.busy())) { endSoon(); return; } endWant = false; showEnd(rw); }, 1000); };
+  const upd = () => { if (phase === 1) return; const was = go.disabled; go.disabled = !rows.every(x => x.out || x.pad.len > 10); if (was && !go.disabled) endWant = true; if (endWant) endSoon(); };
   const rows = st.rows.map((r, i) => {
     const parts = (r.expr.indexOf('□') >= 0 ? r.expr : r.expr + ' □').split('□');
     const row = el('div', 'srow'), box = el('div', 'wbox'), ans = el('b', 'wans'), mark = el('button', 'wmark'), clr = el('button', 'wclr', '↺');
@@ -4775,6 +4845,7 @@ Steps.sheet = (st, host, ctx) => {
     return x;
   });
   go.onclick = () => {
+    clearTimeout(endT); endWant = false;
     if (phase === 0) {
       phase = 1;
       rows.forEach(x => { x.shot = x.pad.shot(); x.pad.lock(); x.ans.textContent = x.r.ans; x.row.classList.add('graded'); x.mark.textContent = '○'; x.mark.className = 'wmark o'; });
@@ -10868,6 +10939,7 @@ function masterStudy(sec) {
     for (let d = w * 7 - 6; d <= w * 7; d++) {
       const row = el('div', 'pvrow', '<b>' + d + '일째<small>' + (dayKind(d) || '공부하는 날') + '</small></b>');
       K.forEach(k => { const p = Course.peek(k[0], d); row.append(el('div', 'pvs', '<i>' + ({ m: '🔢', s: '🔬', k: '📖' })[k[0]] + ' ' + Course.title(k[0], d) + ' <em>(활동 ' + p.n + '개)</em></i><small>' + p.kinds.join(' · ') + '</small>')); });
+      if (hasEng() && d <= Eng.LAST) { const p = Eng.peek(d); row.append(el('div', 'pvs', '<i>🔤 ' + Eng.title(d) + ' <em>(활동 ' + p.n + '개)</em></i><small>' + p.kinds.join(' · ') + '</small>')); }
       pv.append(row);
     }
   };
@@ -11192,9 +11264,558 @@ const Sync = (() => {
 })();
 Sync.start();
 
+/* ================= 영어 화면 종류 네 가지 (2026-12-19, 2~13주와 함께) =================
+   듣고 색칠(encolor) · 듣고 담기(enbasket) · 박수로 마디 세기(enclap) · 들은 차례대로(enseq)
+   글자를 읽지 않아도 할 수 있다. 소리는 다른 영어 화면과 같이 기기의 영어 목소리(EN). */
+const enAsk = (st, host, ctx) => {                                           // 큰 🔊 단추: 누르면 다시, 한 번 더 누르면 천천히
+  const spk = el('button', 'en-big', '🔊'); let n = 0; spk.setAttribute('aria-label', '다시 듣기');
+  spk.onclick = () => { n++; EN.say(st.en, n % 2 === 0); };
+  const t = setTimeout(() => EN.say(st.en), 500); ctx.onLeave(() => { clearTimeout(t); EN.stop(); });
+  return spk;
+};
+/* 듣고 색칠: 색이 사라진 사진에, 들은 색을 칠한다. st.v 'img:이름' · st.o [[색 이름, 색], …] · 정답은 0번 */
+Steps.encolor = (st, host, ctx) => {
+  promptHead(host, { q: st.q });
+  const box = el('div', 'ec-pic', vis(st.v)), img = box.querySelector('img'), tint = el('i', 'ec-tint'), pots = el('div', 'ec-pots'), idx = shuffle(st.o.map((_, i) => i)); let wrong = 0, fin = false;
+  if (img) { const u = 'url("' + img.src + '")'; tint.style.webkitMaskImage = u; tint.style.maskImage = u; box.append(tint); }
+  idx.forEach(i => {
+    const b = el('button', 'ec-pot', '<i style="background:' + st.o[i][1] + '"></i>'); b.setAttribute('aria-label', st.o[i][0]);
+    b.onclick = () => {
+      if (fin || b.disabled || ctx.locked) return;
+      if (i === 0) { fin = true; b.classList.add('good'); tint.style.backgroundColor = st.o[0][1]; box.classList.add('on'); line.textContent = st.en; line.classList.add('on'); EN.say(st.ok || st.en); ctx.done(wrong === 0); }
+      else { wrong++; b.classList.add('bad'); b.disabled = true; ctx.miss(); EN.say(st.en, true); if (wrong >= hintAt()) pots.children[idx.indexOf(0)].classList.add('hint'); }
+    };
+    pots.append(b);
+  });
+  const line = el('div', 'en-line ec-line', '🎨');
+  host.append(enAsk(st, host, ctx), box, line, pots);
+};
+/* 듣고 담기: 들은 물건을 들은 수만큼 바구니에 담는다. st.items [낱말] · st.want { 번호: 개수 } */
+Steps.enbasket = (st, host, ctx) => {
+  promptHead(host, { q: st.q });
+  const g = el('div', 'en-grid eb-grid n' + st.items.length), bag = el('div', 'eb-bag'), row = el('div', 'row'), clr = el('button', 'btn ghost', '비우기 ↺'), ok = el('button', 'btn', '다 담았어요 ✓'), line = el('div', 'en-line', st.en); let got = {}, wrong = 0, fin = false;
+  line.style.display = 'none';
+  const draw = () => { const n = Object.keys(got).reduce((a, k) => a + got[k], 0); bag.innerHTML = '<b>🧺</b>' + st.items.map((w, i) => ('<i>' + vis(w.v) + '</i>').repeat(got[i] || 0)).join(''); ok.disabled = !n; return n; };
+  const btns = st.items.map((w, i) => { const b = enCard({ v: w.v, hide: 1 }); b.setAttribute('aria-label', w.en); b.onclick = () => { if (fin || ctx.locked) return; const n = Object.keys(got).reduce((a, k) => a + got[k], 0); if (n >= 12) return; got[i] = (got[i] || 0) + 1; wig(b); SFX.tap(); draw(); }; g.append(b); return b; });
+  clr.onclick = () => { if (fin) return; got = {}; draw(); };
+  ok.onclick = () => {
+    if (fin || ctx.locked) return;
+    if (st.items.every((_, i) => (got[i] || 0) === (st.want[i] || 0))) { fin = true; line.style.display = ''; line.classList.add('on'); bag.classList.add('good'); EN.say(st.ok || 'Thank you!'); ctx.done(wrong === 0); return; }
+    wrong++; got = {}; draw(); ctx.miss(); shake(bag); EN.say(st.en, true);
+    if (wrong >= hintAt()) { line.style.display = ''; btns.forEach((b, i) => { if (st.want[i]) { b.classList.add('heard'); b.setAttribute('data-n', st.want[i]); } }); }
+  };
+  row.append(clr, ok); host.append(enAsk(st, host, ctx), g, bag, line, row); draw();
+};
+/* 박수로 마디 세기: 낱말을 듣고, 소리 마디만큼 손뼉 단추를 누른다. st.w 낱말 · st.p ['ba','na','na'] */
+Steps.enclap = (st, host, ctx) => {
+  promptHead(host, { q: st.q });
+  const n = st.p.length, c = enCard(st.w, 'en-target'), dots = el('div', 'en-claps', '&nbsp;'), clap = el('button', 'en-clap', '👏'), row = el('div', 'row'), clr = el('button', 'btn ghost', '다시 ↺'), ok = el('button', 'btn', '다 쳤어요 ✓'); let k = 0, wrong = 0, fin = false, sn = 0;
+  const draw = () => { dots.innerHTML = k ? '<i></i>'.repeat(k) : '&nbsp;'; ok.disabled = !k; };
+  c.onclick = () => { sn++; wig(c); EN.say(st.w.en, sn % 2 === 0); };
+  clap.onclick = () => { if (fin || k >= 6) return; k++; SFX.tap(); draw(); }; clr.onclick = () => { if (fin) return; k = 0; draw(); };
+  ok.onclick = () => {
+    if (fin || ctx.locked) return;
+    if (k === n) { fin = true; dots.innerHTML = st.p.map(x => '<b>' + x + '</b>').join(''); EN.say(st.w.en, true); ctx.done(wrong === 0); return; }
+    wrong++; k = 0; draw(); ctx.miss(); EN.say(st.w.en, true); if (wrong >= hintAt()) dots.innerHTML = st.p.map(x => '<b>' + x + '</b>').join('');
+  };
+  row.append(clr, ok); host.append(c, dots, clap, row); draw();
+  const t = setTimeout(() => EN.say(st.w.en), 500); ctx.onLeave(() => { clearTimeout(t); EN.stop(); });
+};
+/* 들은 차례대로: 두세 가지를 이어서 듣고, 그 차례대로 누른다. st.o [낱말] · st.s [차례 번호] */
+Steps.enseq = (st, host, ctx) => {
+  promptHead(host, { q: st.q });
+  const slots = el('div', 'en-slots'), g = el('div', 'en-grid eb-grid n' + st.o.length), idx = shuffle(st.o.map((_, i) => i)), btn = {}; let pos = 0, wrong = 0, fin = false;
+  const draw = () => { slots.innerHTML = st.s.map((x, i) => '<i class="' + (i < pos ? 'on' : '') + '">' + (i < pos ? vis(st.o[x].v) : i + 1) + '</i>').join(''); };
+  idx.forEach(i => {
+    const b = enCard({ v: st.o[i].v, hide: 1 }); btn[i] = b; b.setAttribute('aria-label', st.o[i].en);
+    b.onclick = () => {
+      if (fin || ctx.locked) return;
+      if (st.s[pos] === i) { Object.keys(btn).forEach(k => btn[k].classList.remove('heard')); wig(b); SFX.tap(); pos++; draw(); if (pos === st.s.length) { fin = true; line.textContent = st.en; line.style.display = ''; line.classList.add('on'); EN.say(st.en); ctx.done(wrong === 0); } }
+      else { wrong++; pos = 0; draw(); ctx.miss(); shake(b); EN.say(st.en, true); if (wrong >= hintAt()) btn[st.s[0]].classList.add('heard'); }
+    };
+    g.append(b);
+  });
+  const line = el('div', 'en-line', ''); line.style.display = 'none';
+  host.append(enAsk(st, host, ctx), slots, g, line); draw();
+};
+Object.assign(TIPS, {
+  encolor: '색 이름을 듣고 물감을 고르는 놀이예요. 색 이름을 우리말로 알려 주기보다 다시 듣게 해 주세요.',
+  enbasket: '무엇을 몇 개 담으라는지 듣는 놀이예요. 다 담으면 같이 영어로 세어 보세요. One, two, three!',
+  enclap: '낱말을 소리 마디로 나누는 놀이예요. ba-na-na 는 세 번! 같이 손뼉을 치며 말해 주세요. 글자 수와는 다릅니다.',
+  enseq: '두세 가지를 이어서 듣고 차례를 기억하는 놀이예요. 🔊 를 누르면 다시 들을 수 있어요.'
+});
+
+/* 영어 8~13주 (2026-12-19). 틀과 설명은 english_weeks.js */
+const EngWeeks2 = K => {
+  const { W, A, pickQ, yn, say, missing, page, words, open, ch, act, rid, snd, rhy, color, bask, clap, seq, cnt, size, sz, ord, rev, D, week, day } = K;
+  return [
+/* ---------- 8주 장난감 · 과학 "민물 친구 돌보기" ---------- */
+week(8, ['Do you have a ball?', '자동차 소리, 인형 소리', '정리 챈트', '이야기 "Who Has My Kite?"', '물고기를 돌봐요', '장난감 가게', '가족과 보물찾기'], i => {
+  const T6 = ['ball', 'car', 'doll', 'robot', 'kite', 'train'];
+  const c1 = () => ch('장난감 챈트예요. 소리를 흉내 내요', [['Car, car, beep, beep, beep!', '🚗'], ['Train, train, choo, choo, choo!', 'img:loco'], ['Robot, robot, beep, boop, bop!', '🤖'], ['Kite, kite, up, up, up!', '🪁']]);
+  const clean = () => ch('정리 챈트예요', [['Pick up the ball! In the box!', 'img:f_ball'], ['Pick up the car! In the box!', '🚗'], ['Pick up the doll! In the box!', '🪆'], ['All clean! Good job!', '✨']]);
+  return day(i, {
+    1: () => ({ o: open('w8a', '"공 있니?"는 영어로 어떤 소리일까요?', 'img:f_ball', ['Do you have a ball?', 'Can you swim?', 'Wake up!'], '<b>"Do you have a ball?"</b> 이에요. 있으면 <b>"Yes, I do!"</b> 라고 해요.'), w: T6, s: [say('장난감이 있는지 물어봐요', 'img:f_ball', ['Do you have a ball?', 'Yes, I do!']), say('없으면 이렇게 말해요', '🪁', ['Do you have a kite?', "No, I don't."])],
+      p: [bask('One robot and two cars, please!', ['robot', 'car', 'doll'], { 0: 1, 1: 2 }, '장난감 가게예요. 잘 듣고 담아요'), seq('Ball, train, kite!', T6, [0, 5, 4])], c: c1(), a: act('장난감이 되어 움직여요', [['Walk like a robot!', '🤖', '로봇처럼 뻣뻣하게 걸어요'], ['Drive the car!', '🚗', '자동차를 운전하는 흉내를 내요'], ['Fly the kite!', '🪁', '연을 날리는 흉내를 내요']]),
+      y: [yn('🤖', "It's a robot.", true), yn('🚗', "It's a train.", false, "It's a car."), yn('🪁', "It's a kite.", true)], m: '장난감 상자 앞에서 ' + D() + '가 물어봐요.<br><b>"Do you have a car?"</b><br>있으면 꺼내 보이며 <b>"Yes, I do!"</b>' }),
+    2: () => ({ o: open('w8b', '"car"와 첫소리가 같은 말은 어느 것일까요?', '🚗', ['cat', 'dog', 'ball'], '<b>car</b>와 <b>cat</b>은 첫소리가 같아요. 목구멍 쪽에서 "크" 하고 터뜨려요.'), w: ['cat', 'key', 'cup', 'door'],
+      g: [snd('car', 'cup', 'door', '<b>car</b>, <b>cup</b>. 목구멍에서 터지는 소리예요.'), snd('kite', 'key', 'doll', '<b>kite</b>, <b>key</b>. 글자는 달라도 "car"와 소리가 같아요.'), snd('doll', 'door', 'cat', '<b>doll</b>, <b>door</b>. 혀끝이 윗니 뒤에 닿아요.'), snd('dog', 'doll', 'key', '<b>dog</b>, <b>doll</b>. 혀끝이 윗니 뒤에 닿아요.'), snd('cookie', 'kite', 'duck', '<b>cookie</b>, <b>kite</b>. 목구멍에서 터지는 소리예요.')],
+      c: ch('첫소리 챈트를 들어 봐요', [['Cat in a car, vroom, vroom!', '🐱'], ['Key in a cup, clink, clink!', 'img:f_key'], ['Dog at the door, ding, dong!', '🐶'], ['Doll and a duck, dance, dance!', '🪆']]), a: act('영어로 듣고, 몸으로 해 봐요', [['Turn the key!', 'img:f_key', '열쇠를 돌리는 흉내를 내요'], ['Ding, dong! Open the door!', '🚪', '초인종을 누르고 문을 열어요'], ['Dance, doll, dance!', '🪆', '인형처럼 춤을 춰요']]), r: ['jump', 'swim', 'vfly', 'run', 'walk', 'sleep'],
+      m: '장난감의 이름에서 첫소리를 찾아봐요.<br>car, kite, cat은 같은 소리로 시작해요.<br>우리 집 장난감에서도 같은 소리를 찾아봐요.' }),
+    3: () => ({ o: open('w8c', '장난감을 정리하자는 말은 어느 것일까요?', 'img:box', ["Let's clean up!", "Let's have a picnic!", 'Wake up!'], '<b>"Let\'s clean up!"</b> 이에요. 오늘은 정리하면서 부르는 챈트를 배워요.'), w: [words('눌러서 들어 봐요', [A('beep, beep!', '🚗'), A('choo, choo!', 'img:loco'), A('bounce, bounce!', 'img:f_ball'), A('up, up, up!', '🪁')])],
+      h: [rid('train', ['car', 'ball', 'kite'], 'Choo, choo!', '소리를 듣고, 어떤 장난감인지 골라요'), rid('kite', ['train', 'doll', 'ball'], 'I go up, up, up in the sky!', '잘 듣고, 어떤 장난감인지 골라요'), rid('ball', ['car', 'robot', 'kite'], 'Bounce, bounce! I am round.', '잘 듣고, 어떤 장난감인지 골라요')], c: [clean()],
+      a: act('정리 놀이예요. 듣고 움직여요', [['Pick up the ball!', 'img:f_ball', '공을 줍는 흉내를 내요'], ['Put it in the box!', 'img:box', '상자에 넣는 흉내를 내요'], ['Wipe the table!', '🧽', '탁자를 닦는 흉내를 내요'], ['All clean! Hooray!', '✨', '두 팔을 들고 만세!']]), s: [say('찾던 것을 찾았을 때 말해요', '🚗', ['Where is my car?', 'Here it is!'])], p: [bask('Put two balls and one doll in the box!', ['ball', 'doll', 'train'], { 0: 2, 1: 1 }, '정리 시간! 들은 대로 상자에 담아요', 'All clean! Good job!')],
+      y: [yn('img:loco', 'Choo, choo! I am a train.', true), yn('🪆', 'Beep, beep! I am a car.', false, "It's a doll.")], m: '오늘 장난감을 정리할 때 챈트를 해요.<br><b>"Pick up the car! In the box!"</b><br>다 하면 다 같이 <b>"All clean!"</b>' }),
+    4: () => ({ o: open('w8d', '토끼가 연을 잃어버렸어요. 영어로 "내 연 어디 있지?"는 어떤 소리일까요?', '🪁', ['Where is my kite?', 'I like eggs!', 'Good night!'], '<b>"Where is my kite?"</b> 예요. 누가 갖고 있을까요?'),
+      t: [page('img:rabbit', ['Where is my kite?', 'Oh, where is my kite?'], '내 연 어디 있지? 어디 있지?'), page('img:monkey', ['Do you have my kite?', "No, I don't. I have a car. Beep, beep!"], '내 연 갖고 있니? 아니. 나는 자동차가 있어. 빵빵!'), pickQ('car', ['kite', 'doll', 'train'], '원숭이가 갖고 있던 것은 무엇일까요?', 'I have a car. Beep, beep!'), page('img:penguin', ['Do you have my kite?', "No, I don't. I have a robot. Beep, boop!"], '내 연 갖고 있니? 아니. 나는 로봇이 있어. 삐빅!'), pickQ('robot', ['car', 'ball', 'kite'], '펭귄이 갖고 있던 것은 무엇일까요?', 'I have a robot. Beep, boop!'),
+        page('img:snail', ['Do you have my kite?', "No… I don't… Look up!"], '내 연 갖고 있니? 아니… 위를 봐!'), page('img:tree 🪁', ['Up, up, up!', 'In the tree!'], '위로, 위로! 나무 위에 있네!'), page('img:owl', ['Hoot! I have your kite!', 'Here you are!'], '후우! 내가 네 연을 갖고 있어! 자, 여기!'), page('img:rabbit img:owl', ['Thank you, owl!', "Let's fly the kite!"], '고마워, 부엉이야! 같이 연 날리자!')],
+      s: [say('물건을 주고받을 때 하는 말이에요', '🪁', ['Here you are!', 'Thank you!'])], r: ['monkey', 'penguin', 'snail', 'owl'], a: act('이야기 속 말을 듣고, 몸으로 해 봐요', [['Where is my kite?', '🔍', '두리번두리번 찾아요'], ['Look up!', '⬆️', '위를 봐요'], ['Here you are!', '🤲', '두 손으로 물건을 건네요']]),
+      m: '물건을 건넬 때마다 영어로 말해요.<br>주는 사람은 <b>"Here you are!"</b><br>받는 사람은 <b>"Thank you!"</b>' }),
+    5: () => ({ o: open('w8e', '물고기 밥은 한 번에 얼마나 주는 것이 좋을까요?', 'img:flake', ['금방 다 먹을 만큼 조금', '남을 만큼 듬뿍', '어항이 가득 차게'], null, 1), w: ['water', 'food', 'tank', 'net'],
+      h: [rid('food', ['water', 'net', 'tank'], "I'm hungry! Fish food, please!", '물고기가 바라는 것을 듣고 골라요'), rid('tank', ['net', 'food', 'kite'], 'This is my home. It has water.', '무엇일까요? 듣고 골라요')], s: [say('물고기를 돌보며 말해요', 'img:goldfish', ['Are you hungry?', 'Yes! Food, please!'])],
+      v: rev('w8e', 0, 'img:goldfish', '물고기 밥은 금방 다 먹을 만큼만 조금 줘요. 남은 밥이 물에서 썩으면 물이 더러워져요. 물을 갈아 줄 때도 한꺼번에 다 갈지 않고 조금씩 갈아 줘요. <b>A little food!</b>'), y: [yn('img:goldfish', 'Fish need water.', true), yn('🪁', 'Fish need a kite.', false, 'Fish need clean water.'), yn('img:tank', "It's a fish tank.", true)],
+      p: [seq('Fish food, water, net!', ['food', 'water', 'net', 'tank'], [0, 1, 2])], r: [rid('turtle', ['fish', 'frog', 'bee'], 'I can swim. I can walk. I have a hard shell.')], a: act('물고기를 돌보는 흉내를 내요', [['Feed the fish. A little!', 'img:flake', '손끝으로 밥을 조금만 솔솔 뿌려요'], ['Clean the tank!', 'img:tank', '어항을 쓱쓱 닦아요'], ['Say hello to the fish!', '👋', '물고기에게 인사해요']]), m: '박물관의 친구에게 먹이를 주며 영어로 말해요.<br><b>"Are you hungry?"</b> <b>"Here you are!"</b>' }),
+    6: () => ({ w: T6, r: ['jump', 'swim', 'vfly', 'run', 'walk', 'sleep'], p: [bask('Three balls and two kites, please!', ['ball', 'kite', 'car'], { 0: 3, 1: 2 }, '장난감 가게예요. 잘 듣고 담아요'), seq('Robot, doll, car, ball!', T6, [3, 2, 1, 0]), clap('robot', 'ro-bot')], g: [snd('car', 'key', 'ball', '<b>car</b>, <b>key</b>. 목구멍에서 터지는 소리예요.'), rhy('car', 'star', 'doll')],
+      t: [page('img:rabbit', ['Where is my kite?', 'Oh, where is my kite?'], '내 연 어디 있지?'), page('img:snail', ['Do you have my kite?', "No… I don't… Look up!"], '아니… 위를 봐!'), page('img:owl', ['Hoot! I have your kite!', 'Here you are!'], '내가 네 연을 갖고 있어! 자, 여기!')], c: clean() }),
+    7: () => ({ w: T6, s: [say('장난감이 있는지 묻고, 대답해요', '🚗', ['Do you have a car?', 'Yes, I do!'])], c: c1(),
+      m: ['장난감 보물찾기를 해요. ' + D() + '가 장난감 하나를 숨겨요.<br><b>"Where is my robot?"</b> 하고 찾다가<br>찾으면 <b>"Here it is!"</b>', '장난감 가게 놀이를 해요. 내가 주인이에요.<br>손님이 <b>"One car, please!"</b> 하면<br><b>"Here you are!"</b> 하고 건네줘요.'] })
+  });
+}),
+/* ---------- 9주 날씨 · 과학 "바닷물에 사는 친구" ---------- */
+week(9, ["How's the weather?", '날씨 낱말 손뼉 치기', '날씨 몸짓 챈트', '이야기 "No Picnic Today"', '파도는 왜 생길까?', '날씨 놀이', '우리 집 날씨 방송'], i => {
+  const S5 = ['sunny', 'rainy', 'cloudy', 'windy', 'snowy'];
+  const c1 = () => ch('날씨 챈트예요. 소리를 흉내 내요', [['Sunny, sunny, shine, shine, shine!', '☀️'], ['Rainy, rainy, drip, drip, drop!', '🌧️'], ['Windy, windy, whoosh, whoosh, whoosh!', '🌬️'], ['Snowy, snowy, brr, brr, brr!', '❄️']]);
+  const cl = () => ch('날씨와 옷 챈트예요', [['Rainy day? Umbrella up!', '☂️'], ['Sunny day? Sunglasses on!', '🕶️'], ['Snowy day? Boots on!', '🥾'], ["Let's go out and play!", '🌈']]);
+  return day(i, {
+    1: () => ({ o: open('w9a', '"날씨가 어때?"는 영어로 어떤 소리일까요?', '🌤️', ["How's the weather?", 'What color is it?', 'Where is my car?'], '<b>"How\'s the weather?"</b> 예요. 창밖을 보며 물어봐요.'), w: S5, s: [say('날씨를 묻고, 대답해요', '☀️', ["How's the weather?", "It's sunny."]), say('이번에는 비가 와요', '🌧️', ["How's the weather?", "It's rainy."])],
+      p: [seq('Sunny, cloudy, rainy!', S5, [0, 2, 1]), rid('umbrella', ['sunglasses', 'kite', 'ball'], "It's rainy! I need an umbrella.", '무엇이 필요한지 듣고 골라요')], c: c1(), a: act('날씨를 몸으로 나타내요', [["It's sunny!", '☀️', '두 팔로 커다란 해를 만들어요'], ["It's rainy!", '🌧️', '손가락으로 비가 내리는 모양을 만들어요'], ["It's windy!", '🌬️', '바람에 흔들리듯 몸을 흔들어요'], ["It's snowy! Brr!", '❄️', '추워서 떠는 흉내를 내요']]),
+      y: [yn('❄️', "It's snowy.", true), yn('☀️', "It's rainy.", false, "It's sunny."), yn('🌬️', "It's windy.", true)], m: '창밖을 보고 오늘 날씨를 말해요.<br>' + D() + '가 <b>"How\'s the weather?"</b> 하고 물으면<br><b>"It\'s sunny!"</b> 처럼 대답해요.' }),
+    2: () => ({ o: open('w9b', '"umbrella"를 천천히 말하면 손뼉을 몇 번 칠까요?', '☂️', ['세 번', '한 번', '두 번'], '<b>um · brel · la</b>, 세 번이에요! 오늘은 날씨 낱말을 손뼉으로 나눠요.', 1), w: ['umbrella', 'sunglasses', 'boots', 'rainbow'],
+      g: [clap('umbrella', 'um-brel-la'), clap('sunny', 'sun-ny'), clap('boots', 'boots'), clap('rainbow', 'rain-bow'), clap('sunglasses', 'sun-glass-es'), snd('rainbow', 'rabbit', 'boots', '<b>rainbow</b>, <b>rabbit</b>. 입술을 동그랗게 모아요.')], c: ch('손뼉 챈트예요', [['Boots! Boots! One clap!', '🥾'], ['Rainbow! Rainbow! Two claps!', '🌈'], ['Umbrella! Umbrella! Three claps!', '☂️'], ['Clap the rain away!', '👏']]),
+      a: act('영어로 듣고, 몸으로 해 봐요', [['Open your umbrella!', '☂️', '우산을 펴는 흉내를 내요'], ['Jump in the puddle! Splash!', '💦', '물웅덩이에서 첨벙 뛰어요'], ['Look! A rainbow!', '🌈', '손으로 무지개를 크게 그려요']]), r: ['ball', 'car', 'doll', 'robot', 'kite', 'train'], m: '비 오는 소리를 만들어요. 손가락 하나로 톡톡, 둘로 토독토독,<br>손바닥으로 쏴아! 점점 크게 해요.<br><b>"Drip, drip, drop!"</b>' }),
+    3: () => ({ o: open('w9c', '눈이 올 때 추워서 내는 소리는 영어로 어떤 소리일까요?', '❄️', ['Brr!', 'Choo, choo!', 'Ribbit!'], '추울 때 <b>"Brr!"</b> 하고 떨어요. 더울 때는 <b>"Phew!"</b> 라고 해요.'), w: [words('눌러서 들어 봐요', [A('hot!', '🥵'), A('cold!', '🥶'), A('wet!', '💦'), A('windy!', '🌬️')])],
+      h: [rid('snowy', ['sunny', 'rainy', 'windy'], "Brr! It's cold. Let's make a snowman!", '어떤 날씨인지 듣고 골라요'), rid('windy', ['sunny', 'snowy', 'rainy'], "Whoosh! My hat! Let's fly a kite!", '어떤 날씨인지 듣고 골라요'), rid('rainy', ['sunny', 'snowy', 'windy'], 'Drip, drop! Where is my umbrella?', '어떤 날씨인지 듣고 골라요')], c: [cl()],
+      a: act('날씨에 맞게 움직여요', [["It's hot! Phew!", '🥵', '손으로 부채질을 해요'], ["It's cold! Jump, jump!", '🥶', '추우니까 제자리에서 뛰어요'], ['Make a snowball! Throw it!', '❄️', '눈덩이를 만들어 던져요'], ['Hold on to your hat!', '🧢', '모자를 꼭 잡아요']]), s: [say('날씨 방송을 해요', '📺', ['Good morning!', "It's sunny today!"])], p: [seq('Rainy, windy, sunny!', S5, [1, 3, 0]), rid('sunglasses', ['umbrella', 'boots', 'gloves'], "It's sunny! I need my sunglasses.", '무엇이 필요한지 듣고 골라요')],
+      y: [yn('🥶', "It's cold.", true), yn('☂️', "It's a kite.", false, "It's an umbrella.")], m: '날씨 방송 놀이를 해요. 내가 날씨 아나운서예요.<br><b>"Good morning! It\'s cloudy today!"</b><br>내일 날씨도 상상해서 말해 봐요.' }),
+    4: () => ({ o: open('w9d', '비가 와서 소풍을 못 가요. 영어로 "오늘은 소풍 못 가"는 어떤 소리일까요?', '🧺', ['No picnic today.', 'Yes, I can!', 'High five!'], '<b>"No picnic today."</b> 예요. 달팽이는 소풍을 갈 수 있을까요?'),
+      t: [page('img:snail 🧺', ["Let's have a picnic!", "How's the weather?"], '소풍 가자! 날씨가 어때?'), page('🌧️', ["It's rainy! Drip, drop!", 'No picnic today.'], '비가 와! 뚝뚝! 오늘은 소풍 못 가.'), pickQ('rainy', ['sunny', 'windy', 'snowy'], '첫째 날의 날씨는 어땠나요?', "It's rainy! Drip, drop!"), page('🌬️', ["It's windy! Whoosh!", 'Oh, my hat! No picnic today.'], '바람이 불어! 휭! 내 모자! 오늘은 소풍 못 가.'), page('❄️', ["It's snowy! Brr!", 'No picnic today.'], '눈이 와! 덜덜! 오늘은 소풍 못 가.'), pickQ('snowy', ['rainy', 'windy', 'sunny'], '셋째 날의 날씨는 어땠나요?', "It's snowy! Brr!"),
+        page('☀️', ["Look! It's sunny!", 'Picnic day! Hooray!'], '봐! 해가 나왔어! 소풍 가는 날! 만세!'), page('img:snail ☀️', ['I like sunny days!', 'I like rainy days, too!'], '나는 맑은 날이 좋아! 비 오는 날도 좋아!')],
+      s: [say('이야기에 나온 말이에요', '🌧️', ["How's the weather?", "It's rainy. No picnic today."])], r: ['rainy', 'windy', 'snowy', 'sunny'], a: act('이야기 속 날씨를 몸으로 해 봐요', [["It's rainy! Run!", '🌧️', '머리를 가리고 뛰어요'], ['Oh, my hat!', '🧢', '날아가는 모자를 잡아요'], ['Picnic day! Hooray!', '☀️', '두 팔을 들고 만세!']]),
+      m: '소풍 놀이를 해요. ' + D() + '가 날씨를 말하면<br><b>"It\'s rainy!"</b> — <b>"No picnic today!"</b><br><b>"It\'s sunny!"</b> — <b>"Hooray!"</b> 하고 뛰어요.' }),
+    5: () => ({ o: open('w9e', '바람이 세게 불면 바다의 파도는 어떻게 될까요?', '🌊', ['커져요', '작아져요', '그대로예요'], null, 1), w: ['wave', 'shell', 'starfish', 'crab'], wq: '바다에서 만나는 것들을 눌러 들어 봐요',
+      h: [rid('starfish', ['crab', 'shell', 'frog'], 'I live in the sea. I look like a star.', '바다 친구를 듣고 골라요'), rid('crab', ['starfish', 'shell', 'bee'], 'I live in the sea. Snap, snap! I have two claws.', '바다 친구를 듣고 골라요')], s: [say('바닷가에서 말해요', '🌊', ["How's the weather?", "It's windy. Big waves!"])],
+      v: rev('w9e', 0, '🌊', '파도는 거의 바람이 만들어요. 바람이 세게, 오래 불수록 파도가 커져요. <b>Big waves!</b> 그래서 바람이 세게 부는 날에는 바닷가에서 조심해야 해요.'), y: [yn('img:starfish', 'A starfish lives in the sea.', true), yn('img:frog', 'This frog lives in the sea.', false, 'This frog lives by the pond.'), yn('🌊', "It's a wave.", true)],
+      p: [bask('Three shells and one starfish, please!', ['shell', 'starfish', 'crab'], { 0: 3, 1: 1 }, '바닷가 놀이예요. 잘 듣고 담아요')], r: [rid('whale', ['crab', 'frog', 'starfish'], "I live in the sea. I'm very, very big!")], a: act('바다를 몸으로 만들어요', [['Small waves…', '🌊', '두 손으로 작은 파도를 만들어요'], ['Big, big waves!', '🌊', '온몸으로 큰 파도를 만들어요'], ['Walk like a crab!', 'img:crab', '게처럼 옆으로 걸어요']]), m: '대야에 물을 받아 입으로 "후" 불어 봐요.<br>살살 불 때와 세게 불 때 물결이 어떻게 다른가요?<br><b>"Small waves!"</b> <b>"Big waves!"</b>' }),
+    6: () => ({ w: S5, r: ['ball', 'car', 'doll', 'robot', 'kite', 'train'], p: [seq('Snowy, sunny, cloudy, windy!', S5, [4, 0, 2, 3]), rid('boots', ['sunglasses', 'kite', 'ball'], "It's snowy! I need my boots.", '무엇이 필요한지 듣고 골라요'), clap('cloudy', 'cloud-y')], g: [snd('sunny', 'sock', 'windy', '<b>sunny</b>, <b>sock</b>. 이 사이로 바람이 "스" 새요.'), snd('cloudy', 'car', 'rainy', '<b>cloudy</b>, <b>car</b>. 목구멍에서 터지는 소리예요.')],
+      t: [page('🌧️', ["It's rainy! Drip, drop!", 'No picnic today.'], '비가 와! 오늘은 소풍 못 가.'), page('🌬️', ["It's windy! Whoosh!", 'Oh, my hat!'], '바람이 불어! 내 모자!'), page('☀️', ["Look! It's sunny!", 'Picnic day! Hooray!'], '해가 나왔어! 만세!')], c: cl() }),
+    7: () => ({ w: S5.concat(['umbrella', 'rainbow']), s: [say('날씨를 묻고, 대답해요', '☁️', ["How's the weather?", "It's cloudy."])], c: c1(),
+      m: ['우리 집 날씨 방송을 해요. 종이를 말아 마이크를 만들어요.<br><b>"Good morning! It\'s windy today!"</b><br>필요한 물건도 알려 줘요. <b>"Umbrella, please!"</b>', '한 사람이 날씨를 몸으로 나타내면 다른 사람이 맞혀요.<br><b>"How\'s the weather?"</b> — <b>"It\'s snowy!"</b>'] })
+  });
+}),
+/* ---------- 10주 바다 친구와 크기 · 과학 "뼈가 없는 바다 친구" ---------- */
+week(10, ['Big whale, small crab', '"스" 소리와 "쉬" 소리', '크게! 작게!', '이야기 "I\'m Too Big!"', '문어는 뼈가 몇 개?', '바다 놀이', '바다 인형극'], i => {
+  const O5 = ['whale', 'shark', 'crab', 'octopus', 'jellyfish'];
+  const c1 = () => ch('크게, 작게 챈트예요. 목소리도 바꿔요', [['Big, big whale! Boom, boom!', 'img:whale'], ['Small, small crab! Tip, tip…', 'img:crab'], ['Big, big shark! Swish, swish!', 'img:shark'], ['Small, small shell! Shh…', 'img:shell']]);
+  const sea = () => ch('바다 친구 챈트예요', [['Octopus, octopus, wiggle, wiggle!', 'img:octopus'], ['Jellyfish, jellyfish, up and down!', 'img:jellyfish'], ['Crab, crab, side to side!', 'img:crab'], ['Splash, splash, under the sea!', '🌊']]);
+  return day(i, {
+    1: () => ({ o: open('w10a', '아주 큰 고래! "커요"는 영어로 어떤 소리일까요?', 'img:whale', ['Big!', 'Small!', 'Red!'], '<b>big</b>은 크다, <b>small</b>은 작다예요. 큰 소리와 작은 소리로 말해 봐요.'), w: O5, s: [say('크다고 말해요', 'img:whale', ['Look at the whale!', "It's big!"]), say('작다고 말해요', 'img:crab', ['Look at the crab!', "It's small!"])],
+      p: [size('whale', true), size('crab', false), size('shark', false)], c: c1(), a: act('크게, 작게 움직여요', [['Be a big whale!', 'img:whale', '두 팔을 크게 벌려요'], ['Be a small crab!', 'img:crab', '몸을 작게 웅크려요'], ['Swim like a shark!', 'img:shark', '두 손을 머리 위에 모아 상어처럼 헤엄쳐요']]), y: [yn('img:whale', 'A whale is big.', true), yn('img:shark', "It's an octopus.", false, "It's a shark."), yn('img:jellyfish', "It's a jellyfish.", true)],
+      m: '집에서 큰 것과 작은 것을 하나씩 찾아봐요.<br><b>"It\'s big!"</b> <b>"It\'s small!"</b><br>' + D() + '와 번갈아 찾아요.' }),
+    2: () => ({ o: open('w10b', '"shark"와 첫소리가 같은 말은 어느 것일까요?', 'img:shark', ['sheep', 'sun', 'crab'], '<b>shark</b>와 <b>sheep</b>은 첫소리가 같아요. 조용히 하라고 할 때의 "쉬!" 소리예요.'), w: ['sheep', 'shell', 'sun', 'sock'],
+      g: [snd('shark', 'shell', 'sun', '<b>shark</b>, <b>shell</b>. 입술을 내밀고 "쉬".'), snd('seahorse', 'sock', 'sheep', '<b>seahorse</b>, <b>sock</b>. 이 사이로 "스".'), snd('sheep', 'shark', 'sock', '<b>sheep</b>, <b>shark</b>. "쉬" 소리예요.'), snd('sun', 'six', 'shell', '<b>sun</b>, <b>six</b>. "스" 소리예요.'), snd('shell', 'shoes', 'seahorse', '<b>shell</b>, <b>shoes</b>. "쉬" 소리예요.')],
+      c: ch('첫소리 챈트를 들어 봐요', [['Shh, shh, the shark is sleeping!', 'img:shark'], ['Sheep and a shell, shh, shh, shh!', '🐑'], ['Sun and a sock, so, so silly!', '☀️'], ['Seahorse, seahorse, sing, sing, sing!', 'img:seahorse']]), a: act('영어로 듣고, 몸으로 해 봐요', [['Shh! Be quiet!', '🤫', '손가락을 입에 대고 "쉬" 해요'], ['Listen to the shell!', 'img:shell', '소라를 귀에 대고 듣는 흉내를 내요'], ['Put on your socks!', '🧦', '양말을 신는 흉내를 내요']]), r: ['rainy', 'cloudy', 'windy', 'snowy', 'umbrella'],
+      m: '"스" 소리와 "쉬" 소리를 번갈아 내 봐요. 입 모양이 어떻게 다른가요?<br>거울을 보며 ' + D() + '와 해 봐요.<br><b>sun — shark — sun — shark</b>' }),
+    3: () => ({ o: open('w10c', '큰 소리로 말하라는 말은 어느 것일까요?', '📣', ['Say it loud!', 'Say it softly…', 'Good night.'], '<b>"Say it loud!"</b> 이면 큰 소리로, <b>"Say it softly…"</b> 이면 작은 소리로 말해요.'), w: [words('눌러서 들어 봐요', [A('wiggle, wiggle!', 'img:octopus'), A('snap, snap!', 'img:crab'), A('up and down!', 'img:jellyfish'), A('splash!', 'img:whale')])],
+      h: [rid('crab', ['whale', 'octopus', 'jellyfish'], 'Snap, snap! I walk side to side.', '누구일까요? 듣고 골라요'), rid('octopus', ['crab', 'whale', 'shark'], 'Wiggle, wiggle! I have eight arms.', '누구일까요? 듣고 골라요'), rid('jellyfish', ['crab', 'shark', 'whale'], 'Up and down, up and down. I am soft.', '누구일까요? 듣고 골라요')], c: [sea()],
+      a: act('크게, 작게! 잘 듣고 따라 해요', [['Say it loud: HELLO!', '📣', '아주 큰 소리로 "HELLO!"'], ['Say it softly: hello…', '🤫', '아주 작은 소리로 "hello…"'], ['Big steps!', '🦶', '성큼성큼 크게 걸어요'], ['Small steps…', '🐾', '살금살금 작게 걸어요']]), s: [say('크기를 묻고, 대답해요', 'img:whale', ['Is it big?', 'Yes! It is very big!'])], p: [seq('Crab, whale, octopus!', O5, [2, 0, 3]), size('octopus', true)], y: [yn('img:crab', 'A crab is bigger than a whale.', false, 'A crab is small.')],
+      m: '소리 크기 놀이를 해요. ' + D() + '가 <b>"Loud!"</b> 하면 큰 소리로,<br><b>"Softly!"</b> 하면 작은 소리로 바다 친구 이름을 말해요.<br><b>"OCTOPUS!"</b> <b>"octopus…"</b>' }),
+    4: () => ({ o: open('w10d', '구멍에 들어가려는데 몸이 너무 커요. 영어로 어떻게 말할까요?', 'img:whale', ["I'm too big!", "I'm hungry!", "I'm here!"], '<b>"I\'m too big!"</b> 은 "나는 너무 커!"라는 말이에요.'),
+      t: [page('img:f_ball 🕳️', ['Oh, no! My ball!', 'It is in the small hole!'], '어, 안 돼! 내 공! 작은 구멍에 들어갔어!'), page('img:whale', ['I can help!', "Oh… I'm too big!"], '내가 도와줄게! 어… 나는 너무 커!'), pickQ('whale', ['crab', 'shark', 'octopus'], '누가 처음에 도와주러 왔나요?', "I'm a whale. I'm too big!"), page('img:shark', ['I can help!', "Oh… I'm too big, too!"], '내가 도와줄게! 어… 나도 너무 커!'), page('img:seaturtle', ['I can help!', 'Oh… my shell is too big!'], '내가 도와줄게! 어… 내 등딱지가 너무 커!'), page('img:crab', ["I'm small.", 'Can I try?'], '나는 작아. 내가 해 봐도 돼?'), size('crab', false),
+        page('img:crab 🕳️', ['Tip, tip, tip…', 'Snap! I have the ball!'], '살금살금… 잡았다! 공을 찾았어!'), page('img:whale img:shark img:seaturtle img:crab', ['Hooray for the small crab!', 'Small is great!'], '작은 게 만세! 작은 것도 멋져!')],
+      s: [say('이야기에 나온 말이에요', 'img:crab', ['Can I try?', 'Yes! Go, crab, go!'])], r: ['whale', 'shark', 'seaturtle', 'crab'], a: act('이야기 속 친구가 되어 봐요', [["I'm too big!", 'img:whale', '몸을 크게 부풀려요'], ['Tip, tip, tip…', 'img:crab', '게처럼 살금살금 옆으로 걸어요'], ['Hooray!', '🎉', '두 팔을 들고 만세!']]),
+      m: '방석으로 작은 굴을 만들고 들어가 봐요.<br>' + D() + '는? <b>"I\'m too big!"</b><br>나는? <b>"I\'m small! I can go in!"</b>' }),
+    5: () => ({ o: open('w10e', '문어는 뼈가 몇 개일까요?', 'img:octopus', ['하나도 없어요', '여덟 개예요', '백 개쯤 있어요'], null, 1), w: ['arms8', 'arms5', 'claws', 'jellyfish'], wq: '친구를 눌러, 몸에 무엇이 있는지 들어 봐요',
+      h: [rid('octopus', ['starfish', 'crab', 'shark'], 'Eight arms!', '팔의 수를 듣고, 누구인지 골라요'), rid('starfish', ['octopus', 'crab', 'shark'], 'Five arms!', '팔의 수를 듣고, 누구인지 골라요')], s: [say('문어가 되어서 말해요', 'img:octopus', ['How many arms?', 'Eight arms! No bones!'])],
+      v: rev('w10e', 0, 'img:octopus', '문어는 뼈가 하나도 없어요. <b>No bones!</b> 그래서 좁은 틈으로도 쏙 들어갈 수 있어요. 몸에서 딱딱한 곳은 새 부리처럼 생긴 입이에요. 해파리도 뼈가 없고, 몸이 거의 물로 되어 있어요.'), y: [yn('img:octopus', 'An octopus has eight arms.', true), yn('img:jellyfish', 'A jellyfish has bones.', false, 'A jellyfish has no bones.'), yn('img:starfish', 'This starfish has five arms.', true)],
+      p: [cnt('img:jellyfish', 3, 'jellyfish'), clap('octopus', 'oc-to-pus')], r: [rid('jellyfish', ['crab', 'shark', 'seaturtle'], 'I have no bones. I am soft. I go up and down.')], a: act('뼈가 없는 친구가 되어 봐요', [['Wiggle like an octopus!', 'img:octopus', '온몸을 흐물흐물 흔들어요'], ['Float like a jellyfish!', 'img:jellyfish', '두둥실 떠 있는 흉내를 내요']]), m: '내 팔과 다리의 뼈를 만져 봐요. 딱딱한 곳이 있나요?<br>문어처럼 흐물흐물 움직이며 말해요.<br><b>"No bones! Wiggle, wiggle!"</b>' }),
+    6: () => ({ w: O5, r: ['sunny', 'rainy', 'cloudy', 'windy', 'snowy'], p: [seq('Jellyfish, shark, crab!', O5, [4, 1, 2]), size('whale', false), size('jellyfish', true)], g: [snd('shark', 'sheep', 'sock', '<b>shark</b>, <b>sheep</b>. "쉬" 소리예요.'), snd('sun', 'sock', 'shark', '<b>sun</b>, <b>sock</b>. "스" 소리예요.')],
+      t: [page('img:f_ball 🕳️', ['Oh, no! My ball!', 'It is in the small hole!'], '내 공이 작은 구멍에 들어갔어!'), page('img:whale', ['I can help!', "Oh… I'm too big!"], '내가 도와줄게! 어… 나는 너무 커!'), page('img:crab 🕳️', ['Tip, tip, tip…', 'Snap! I have the ball!'], '살금살금… 공을 찾았어!')], c: sea() }),
+    7: () => ({ w: O5.concat(['shell', 'starfish']), s: [say('바다 친구를 소개해요', 'img:octopus', ["It's an octopus.", 'It has eight arms.'])], c: c1(),
+      m: ['바다 인형극을 해요. 손가락이나 인형으로 고래와 게가 돼요.<br>고래: <b>"I\'m big!"</b> 게: <b>"I\'m small!"</b><br>목소리도 크게, 작게 바꿔요.', '바다 친구 맞히기를 해요. 내가 수수께끼를 내요.<br><b>"Eight arms! Who am I?"</b>'] })
+  });
+}),
+/* ---------- 11주 옷 · 과학 "집게발과 껍데기" ---------- */
+week(11, ['Put on your hat!', '끝소리 짝꿍', '옷 입기 놀이', '이야기 "Whose Hat Is This?"', '소라게의 집', '옷장 놀이', '가족 패션쇼'], i => {
+  const K5 = ['hat', 'shoes', 'socks', 'coat', 'gloves'];
+  const c1 = () => ch('옷 입기 챈트예요. 입는 흉내를 내요', [['Hat on, hat on, tap, tap, tap!', '🧢'], ['Socks on, socks on, pull, pull, pull!', '🧦'], ['Shoes on, shoes on, stomp, stomp, stomp!', '👟'], ['Coat on, coat on, zip, zip, zip!', '🧥']]);
+  const off = () => ch('벗기 챈트예요', [['Hat off, hat off, whee!', '🧢'], ['Gloves off, gloves off, wiggle, wiggle!', '🧤'], ['Shoes off, shoes off, ah!', '👟'], ["I'm home! I'm home!", '🏠']]);
+  return day(i, {
+    1: () => ({ o: open('w11a', '"모자를 써요"는 영어로 어떤 소리일까요?', '🧢', ['Put on your hat!', 'Open your mouth!', 'Drink some milk!'], '<b>"Put on your hat!"</b> 이에요. 입고, 신고, 끼고, 쓰는 것을 모두 <b>put on</b> 이라고 해요.'), w: K5, s: [say('듣고 따라 말해요', '🧢', ['Put on your hat!', 'OK! My hat is on!']), say('이번에는 신발이에요', '👟', ['Put on your shoes!', "OK! Let's go!"])],
+      p: [seq('Put on your socks, then your shoes!', ['socks', 'shoes', 'hat', 'gloves'], [0, 1], '잘 듣고, 입는 차례대로 눌러요'), seq('Put on your coat, then your hat, then your gloves!', K5, [3, 0, 4], '잘 듣고, 입는 차례대로 눌러요')], c: c1(), a: act('영어로 듣고, 입는 흉내를 내요', [['Put on your hat!', '🧢', '모자를 써요'], ['Put on your gloves!', '🧤', '장갑을 껴요'], ['Put on your coat! Zip it up!', '🧥', '외투를 입고 지퍼를 올려요']]),
+      y: [yn('🧤', 'These are gloves.', true), yn('🧦', 'These are shoes.', false, 'These are socks.'), yn('🧥', "It's a coat.", true)], m: '내일 나갈 때 옷을 입으며 영어로 말해요.<br>' + D() + '가 <b>"Put on your shoes!"</b> 하면<br>신으면서 <b>"OK!"</b>' }),
+    2: () => ({ o: open('w11b', '"hat"과 끝소리가 닮은 말은 어느 것일까요?', '🧢', ['cat', 'shoe', 'box'], '<b>hat</b>과 <b>cat</b>은 끝이 닮았어요. 오늘은 끝소리 짝꿍을 찾아요.'), w: ['cat', 'box', 'boat', 'goat'],
+      g: [rhy('hat', 'cat', 'boat'), rhy('coat', 'boat', 'box'), rhy('fox', 'box', 'cat'), rhy('goat', 'coat', 'cat'), rhy('socks', 'fox', 'boat')],
+      c: ch('끝소리 챈트를 들어 봐요', [['A cat in a hat!', '🐱'], ['A goat in a coat!', '🐐'], ['A fox in a box!', '🦊'], ['A goat on a boat! Ha, ha!', '⛵']]), a: act('챈트 속 친구가 되어 봐요', [['Be a cat in a hat! Meow!', '🐱', '모자를 쓴 고양이처럼 걸어요'], ['Be a goat in a coat! Maa!', '🐐', '외투를 입은 염소가 돼요'], ['Be a fox in a box! Pop!', '🦊', '웅크렸다가 상자에서 튀어나와요']]), r: ['whale', 'shark', 'crab', 'octopus', 'jellyfish'],
+      m: '"a cat in a hat"처럼 웃긴 그림을 상상해요.<br>"a goat in a ___" 빈칸에 무엇이 들어갈까요?<br>가장 웃긴 것을 ' + D() + '와 그려 봐요.' }),
+    3: () => ({ o: open('w11c', '집에 오면 모자를 벗어요. "벗어요"는 어느 것일까요?', '🏠', ['Take off your hat!', 'Put on your hat!', 'Where is my hat?'], '<b>put on</b> 은 입기, <b>take off</b> 는 벗기예요.'), w: [words('눌러서 들어 봐요', [A('put on!', '🧥'), A('take off!', '👋'), A('zip, zip!', '🤐'), A('pull, pull!', '💪')])],
+      h: [rid('gloves', ['hat', 'shoes', 'socks'], 'I wear them on my hands.', '어디에 입는지 듣고, 무엇인지 골라요'), rid('hat', ['gloves', 'shoes', 'socks'], 'I wear it on my head.', '어디에 쓰는지 듣고, 무엇인지 골라요'), rid('coat', ['shoes', 'hat', 'socks'], "Brr! It's cold. I wear a warm coat.", '무엇일까요? 듣고 골라요')], c: [c1(), off()],
+      a: act('입고, 벗고! 잘 듣고 움직여요', [['Put on your hat!', '🧢', '모자를 써요'], ['Take off your hat!', '🧢', '모자를 벗어요'], ['Put on your shoes!', '👟', '신발을 신어요'], ['Take off your shoes!', '👟', '신발을 벗어요'], ['Take a bow!', '🙇', '멋지게 인사해요']]), s: [say('집에 와서 하는 말이에요', '🏠', ["I'm home!", 'Take off your shoes.'])], p: [seq('Take off your gloves, then your coat!', ['gloves', 'coat', 'hat', 'shoes'], [0, 1], '잘 듣고, 벗는 차례대로 눌러요')],
+      y: [yn('🧢', 'I wear it on my foot.', false, 'I wear it on my head.')], m: '옷 입기 시합을 해요. ' + D() + '가 영어로 말하면 빨리 입어요.<br><b>"Put on your hat!"</b> <b>"Take off your hat!"</b><br>헷갈리면 크게 웃기!' }),
+    4: () => ({ o: open('w11d', '모자를 주웠어요. "이거 누구 모자야?"는 영어로 어떤 소리일까요?', '🧢', ['Whose hat is this?', 'How many hats?', 'Good morning!'], '<b>"Whose hat is this?"</b> 예요. 주인을 찾아 줄까요?'),
+      t: [page('🧢', ['Look! A hat!', 'Whose hat is this?'], '봐! 모자야! 이거 누구 모자지?'), page('img:rabbit', ['Is this your hat?', 'No. My ears are too long!'], '이거 네 모자니? 아니. 내 귀는 너무 길어!'), pickQ('ear', ['nose', 'foot', 'hand'], '토끼는 무엇이 길다고 했나요?', 'My ears are too long!'), page('img:snail', ['Is this your hat?', 'No. I have a shell!'], '이거 네 모자니? 아니. 나는 껍데기가 있어!'), page('img:octopus', ['Is this your hat?', 'No. I like gloves! Eight gloves!'], '이거 네 모자니? 아니. 나는 장갑이 좋아! 여덟 개!'), pickQ('gloves', ['hat', 'shoes', 'coat'], '문어가 좋아하는 것은 무엇일까요?', 'I like gloves! Eight gloves!'),
+        page('img:penguin', ['Brr! My head is cold…', 'Where is my hat?'], '덜덜! 머리가 추워… 내 모자 어디 있지?'), page('img:penguin 🧢', ['Is this your hat?', 'Yes! Yes! Thank you!'], '이거 네 모자니? 맞아! 맞아! 고마워!'), yn('img:penguin', "It is the penguin's hat.", true)],
+      s: [say('주인을 찾아 줄 때 하는 말이에요', '🧢', ['Is this your hat?', 'Yes! Thank you!'])], r: ['rabbit', 'snail', 'octopus', 'penguin'], a: act('이야기 속 말을 듣고, 몸으로 해 봐요', [['My ears are too long!', 'img:rabbit', '손으로 긴 귀를 만들어요'], ['Eight gloves!', 'img:octopus', '여덟 팔에 장갑을 끼는 흉내를 내요'], ['Thank you!', 'img:penguin', '모자를 쓰고 인사해요']]),
+      m: '빨래를 갤 때 주인을 찾아 줘요. 옷을 하나씩 들고 물어요.<br><b>"Is this your sock?"</b><br>주인은 <b>"Yes! Thank you!"</b>' }),
+    5: () => ({ o: open('w11e', '소라게는 몸이 자라서 집이 좁아지면 어떻게 할까요?', 'img:hermit', ['더 큰 껍데기로 이사해요', '껍데기가 몸과 같이 커져요', '껍데기 없이 살아요'], null, 1), w: ['hermit', 'bigshell', 'claws', 'snail'],
+      h: [rid('hermit', ['octopus', 'starfish', 'shark'], 'My house is a shell. I change my house!', '누구일까요? 듣고 골라요'), rid('crab', ['snail', 'starfish', 'octopus'], 'Snap, snap! I have big claws.', '누구일까요? 듣고 골라요')], s: [say('소라게가 이사를 해요', 'img:hermit', ['This shell is too small.', 'I need a big shell!'])],
+      v: rev('w11e', 0, 'img:hermit', '소라게는 빈 고둥 껍데기에 들어가 살아요. 몸이 자라면 더 큰 껍데기를 찾아 이사해요. <b>A big shell, please!</b> 달팽이는 달라요. 달팽이의 껍데기는 몸과 같이 자라요.'), y: [yn('img:hermit', 'A hermit crab lives in a shell.', true), yn('img:starfish', 'A starfish has big claws.', false, 'A starfish has no claws.'), yn('img:snail', 'A snail has a shell.', true)],
+      p: [{ k: 'enpick', tag: 'e.listen', q: '소라게가 이사할 집을 골라 줘요. 잘 듣고 골라요', en: 'I need a big shell!', o: [sz('img:shell', true), sz('img:shell', false)], a: 0 }], r: [rid('turtle', ['octopus', 'crab', 'fish'], 'I have a hard shell. I have four legs. I walk slowly.')], a: act('소라게가 되어 이사해요', [['Snap, snap!', 'img:hermit', '손으로 집게발을 만들어요'], ['Too small! Come out!', 'img:hermit', '좁은 집에서 빠져나와요'], ['A big shell! Go in!', 'img:shell', '큰 집으로 쏙 들어가요']]), m: '작아진 내 옷이 있나요? 소라게처럼 말해 봐요.<br><b>"It\'s too small! I need a big one!"</b><br>작아진 옷과 지금 옷을 나란히 놓고 견주어 봐요.' }),
+    6: () => ({ w: K5, r: ['whale', 'shark', 'crab', 'octopus', 'jellyfish'], p: [seq('Hat, gloves, shoes!', K5, [0, 4, 1], '여행 가방을 싸요. 들은 차례대로 눌러요'), bask('Two hats and one coat, please!', ['hat', 'coat', 'socks'], { 0: 2, 1: 1 }, '옷 가게예요. 잘 듣고 담아요'), rid('umbrella', ['hat', 'gloves', 'kite'], "It's rainy! Take your umbrella!", '날씨에 맞는 것을 듣고 골라요')], g: [rhy('cat', 'hat', 'fox'), rhy('boat', 'goat', 'hat')],
+      t: [page('🧢', ['Look! A hat!', 'Whose hat is this?'], '모자야! 누구 모자지?'), page('img:octopus', ['Is this your hat?', 'No. I like gloves! Eight gloves!'], '아니. 나는 장갑이 좋아!'), page('img:penguin 🧢', ['Is this your hat?', 'Yes! Yes! Thank you!'], '맞아! 고마워!')], c: off() }),
+    7: () => ({ w: K5.concat(['cat', 'box']), s: [say('입으라고 말해 봐요', '🧥', ['Put on your coat!', "It's cold today!"])], c: c1(),
+      m: ['가족 패션쇼를 해요! 옷을 골라 입고 걸어요.<br>걷는 동안 ' + D() + '가 소개해요.<br><b>"Look! A red hat! Blue socks!"</b>', '옷 빨리 입기 놀이를 해요. 영어로 들은 것만 입어요.<br><b>"Put on your gloves!"</b><br>틀리면 벗고 다시!'] })
+  });
+}),
+/* ---------- 12주 수 6~10과 모양 · 과학 "바다의 물고기와 거북" ---------- */
+week(12, ['여섯부터 열까지', '"스" 소리 모으기', '모양 그리기 챈트', '이야기 "A House for Little Fish"', '해마는 물고기일까?', '모양과 수 놀이', '가족 모양 찾기'], i => {
+  const N6 = ['six', 'seven', 'eight', 'nine', 'ten'], SH = ['circle', 'square', 'triangle', 'star'];
+  const c1 = () => ch('여섯부터 열까지 챈트예요', [['Six, seven, tap, tap, tap!', '🥁'], ['Eight, eight, stand up straight!', '🧍'], ['Nine, nine, feeling fine!', '😊'], ['Ten, ten, start again!', '🔟']]);
+  const shp = () => ch('모양 챈트예요. 손으로 그리며 말해요', [['Circle, circle, round and round!', '⭕'], ['Square, square, four sides!', '⬜'], ['Triangle, triangle, one, two, three!', '🔺'], ['Star, star, shine, shine, shine!', '⭐']]);
+  return day(i, {
+    1: () => ({ o: open('w12a', '손가락 열 개! 영어로는 어떤 소리일까요?', '🙌', ['Ten', 'Two', 'Six'], '열은 <b>ten</b>이에요. 오늘은 여섯부터 열까지 만나요.'), w: N6, wq: '숫자를 눌러 여섯부터 열까지 들어 봐요', s: [say('별이 몇 개인지 묻고, 대답해요', '⭐⭐⭐⭐⭐⭐', ['How many stars?', 'Six stars!'])],
+      p: [cnt('⭐', 7, 'stars'), cnt('img:goldfish', 6, 'fish'), bask('Eight stars, please!', ['star', 'circle'], { 0: 8 })], c: c1(), a: act('수를 듣고, 그만큼 해 봐요', [['Clap six times!', '👏', '손뼉을 여섯 번 쳐요'], ['Jump seven times!', 'img:frog', '일곱 번 뛰어요'], ['Wiggle ten fingers!', '🙌', '열 손가락을 꼼지락거려요']]), y: [yn('⭐⭐⭐⭐⭐⭐⭐⭐', 'Eight stars.', true), yn('🔺🔺🔺🔺🔺🔺', 'Nine triangles.', false, 'Six triangles.'), yn('img:f_duck img:f_duck img:f_duck img:f_duck img:f_duck img:f_duck img:f_duck', 'Seven ducks.', true)],
+      m: '발가락을 영어로 세어 봐요. 하나부터 열까지!<br><b>"One, two, three … ten!"</b><br>' + D() + '의 발가락까지 세면 모두 몇 개일까요?' }),
+    2: () => ({ o: open('w12b', '"seven"과 첫소리가 같은 말은 어느 것일까요?', '7', ['sandwich', 'tiger', 'shark'], '<b>seven</b>과 <b>sandwich</b>는 첫소리가 같아요. 이 사이로 바람이 "스" 새요.'), w: ['sun', 'sock', 'sandwich', 'seal'],
+      g: [snd('six', 'sun', 'ten', '<b>six</b>, <b>sun</b>. "스" 소리예요.'), snd('seven', 'seal', 'shark', '<b>seven</b>, <b>seal</b>. "스" 소리예요. shark는 "쉬"!'), snd('ten', 'tiger', 'sandwich', '<b>ten</b>, <b>tiger</b>. 혀끝이 톡!'), snd('sock', 'circle', 'ten', '<b>sock</b>, <b>circle</b>. 글자는 달라도 소리는 "스"예요.'), clap('seven', 'sev-en'), clap('sandwich', 'sand-wich')],
+      c: ch('"스" 소리 챈트예요', [['Six silly socks!', '🧦'], ['Seven sleepy seals!', '🦭'], ['Sandwiches in the sun!', '🥪'], ['So, so, so much fun!', '☀️']]), a: act('영어로 듣고, 몸으로 해 봐요', [['Clap like a seal! Ark, ark!', '🦭', '물개처럼 두 팔을 뻗어 손뼉을 쳐요'], ['Make a sandwich!', '🥪', '샌드위치를 만드는 흉내를 내요'], ['Reach for the sun!', '☀️', '해를 잡을 듯 손을 높이 뻗어요']]), r: ['hat', 'shoes', 'socks', 'coat', 'gloves'],
+      m: '"스" 소리로 시작하는 말을 일곱 개 모아 봐요.<br>sun, sock, six, seven…<br>' + D() + '와 번갈아 말하며 손가락을 접어요.' }),
+    3: () => ({ o: open('w12c', '동그란 모양은 영어로 어떤 소리일까요?', '⭕', ['Circle', 'Star', 'Square'], '동그라미는 <b>circle</b>이에요. 손가락으로 크게 그려 봐요.'), w: [words('모양을 눌러 이름을 들어 봐요', SH)], h: [rid('triangle', ['circle', 'star'], 'Three sides. One, two, three!', '모양의 설명을 듣고 골라요'), rid('circle', ['square', 'triangle', 'star'], 'Round and round. No corners!', '모양의 설명을 듣고 골라요'), pickQ('star', SH, '잘 듣고, 들은 모양을 골라요')], c: [shp()],
+      a: act('손가락으로 허공에 크게 그려요', [['Draw a circle!', '⭕', '동그라미를 그려요'], ['Draw a square!', '⬜', '네모를 그려요'], ['Draw a triangle!', '🔺', '세모를 그려요'], ['Jump like a star!', '⭐', '팔다리를 쫙 벌려 별이 돼요']]), s: [say('무슨 모양인지 묻고, 대답해요', '🔺', ['What shape is it?', "It's a triangle."])], p: [seq('Circle, square, star!', SH, [0, 1, 3]), seq('Triangle, star, circle!', SH, [2, 3, 0])],
+      y: [yn('⬜', 'A square has four sides.', true), yn('⭕', "It's a star.", false, "It's a circle.")], m: '집에서 동그라미, 네모, 세모 모양을 하나씩 찾아요.<br><b>"It\'s a circle!"</b><br>시계, 창문, 책… 무엇이 있나요?' }),
+    4: () => ({ o: open('w12d', '꼬마 물고기가 집을 지어요. "집을 만들자"는 어떤 소리일까요?', 'img:clown', ["Let's make a house!", "Let's have a picnic!", "Let's clean up!"], '<b>"Let\'s make a house!"</b> 예요. 어떤 모양이 필요할까요?'),
+      t: [page('img:clown', ["Let's make a house!", 'I need shapes!'], '집을 만들자! 모양이 필요해!'), page('img:seaturtle ⬜', ['Here is a square!', 'A big, big wall!'], '여기 네모가 있어! 커다란 벽이야!'), pickQ('square', ['circle', 'triangle', 'star'], '거북이 가져온 모양은 무엇일까요?', 'Here is a square!'), page('img:shark 🔺', ['Here is a triangle!', 'A red roof!'], '여기 세모가 있어! 빨간 지붕이야!'), page('img:octopus ⭕', ['Here is a circle!', 'A round window!'], '여기 동그라미가 있어! 둥근 창문이야!'), pickQ('circle', ['square', 'triangle', 'star'], '창문은 어떤 모양이었나요?', 'Here is a circle! A round window!'),
+        page('img:starfish', ['And me! I am a star!', 'I am the light!'], '그리고 나! 나는 별이야! 나는 불빛이야!'), page('img:clown 🏠', ['My house! My house!', 'Thank you, friends!', 'Come in, everyone!'], '내 집이다! 고마워, 친구들! 모두 들어와!')],
+      s: [say('무엇이 필요한지 말해요', '🏠', ['What do you need?', 'I need a circle!'])], r: ['square', 'triangle', 'circle', 'star'], a: act('이야기 속 집을 몸으로 지어요', [['Build the wall!', '⬜', '벽돌을 쌓는 흉내를 내요'], ['Make a roof!', '🔺', '두 손을 머리 위에 모아 지붕을 만들어요'], ['Shine like a star!', '⭐', '손을 반짝반짝 흔들어요']]),
+      m: '색종이나 블록으로 물고기의 집을 만들어 봐요.<br>모양이 필요할 때마다 ' + D() + '에게 말해요.<br><b>"I need a triangle, please!"</b>' }),
+    5: () => ({ o: open('w12e', '해마는 어떤 동물과 한 무리일까요?', 'img:seahorse', ['물고기', '말', '벌레'], null, 1), w: ['seahorse', 'clownfish', 'flippers', 'shark'],
+      h: [rid('seaturtle', ['clownfish', 'shark', 'starfish'], 'I have four flippers. I have a shell.', '바다 친구를 듣고 골라요'), rid('seahorse', ['seaturtle', 'shark', 'whale'], 'I look like a horse. I live in the sea.', '바다 친구를 듣고 골라요')], s: [say('바다거북이 되어서 말해요', 'img:seaturtle', ['How many flippers?', 'Four flippers!'])],
+      v: rev('w12e', 0, 'img:seahorse', '해마는 말처럼 생겼지만 물고기예요. 아가미로 숨을 쉬고 작은 지느러미로 헤엄쳐요. 고래는 물고기처럼 생겼지만 물고기가 아니라, 새끼에게 젖을 먹이는 동물이에요. 바다거북의 다리는 노처럼 생겨서 <b>flippers</b>라고 해요.'),
+      y: [yn('img:seahorse', 'A seahorse is a fish.', true), yn('img:whale', 'A whale is a fish.', false, 'A whale is not a fish.'), yn('img:seaturtle', 'A sea turtle has four flippers.', true)], p: [cnt('img:clown', 9, 'clownfish'), seq('Shark, seahorse, sea turtle!', ['shark', 'seahorse', 'seaturtle', 'clownfish'], [0, 1, 2])], r: [rid('starfish', ['shark', 'seahorse', 'clownfish'], "I'm not a fish. I look like a star.")],
+      a: act('바다 친구처럼 헤엄쳐요', [['Flap your flippers!', 'img:seaturtle', '두 팔을 노처럼 천천히 저어요'], ['Swim fast like a shark!', 'img:shark', '빠르게 헤엄쳐요'], ['Bob like a seahorse!', 'img:seahorse', '똑바로 서서 위아래로 둥실거려요']]), m: '바다 친구의 다리와 팔을 세는 수수께끼를 내요.<br><b>"Four flippers! Who am I?"</b> <b>"Five arms! Who am I?"</b>' }),
+    6: () => ({ w: N6.concat(SH), r: ['hat', 'shoes', 'socks', 'coat', 'gloves'], p: [bask('Six stars and two circles, please!', ['star', 'circle', 'square'], { 0: 6, 1: 2 }), seq('Ten, eight, six!', N6, [4, 2, 0]), cnt('🔺', 10, 'triangles')], g: [snd('seven', 'sock', 'nine', '<b>seven</b>, <b>sock</b>. "스" 소리예요.'), snd('nine', 'nose', 'ten', '<b>nine</b>, <b>nose</b>. 혀끝을 윗니 뒤에 대고 코로 소리를 내요.')],
+      t: [page('img:clown', ["Let's make a house!", 'I need shapes!'], '집을 만들자! 모양이 필요해!'), page('img:shark 🔺', ['Here is a triangle!', 'A red roof!'], '세모가 있어! 빨간 지붕이야!'), page('img:clown 🏠', ['My house! My house!', 'Come in, everyone!'], '내 집이다! 모두 들어와!')], c: shp() }),
+    7: () => ({ w: N6.concat(SH), s: [say('무슨 모양인지 묻고, 대답해요', '⭐', ['What shape is it?', "It's a star."])], c: c1(),
+      m: ['모양 사냥을 해요. ' + D() + '가 모양을 말하면 집에서 찾아요.<br><b>"Find a circle!"</b><br>열 개를 찾을 때까지 영어로 세요. <b>"One, two … ten!"</b>', '등에 모양 그리기를 해요. ' + D() + '의 등에 손가락으로 모양을 그리면<br>' + D() + '가 맞혀요. <b>"It\'s a triangle!"</b>'] })
+  });
+}),
+/* ---------- 13주 영어 잔치 · 과학 "먹고 먹히는 사이" ---------- */
+week(13, ['박물관 안내원이 되어요', '소리 놀이 잔치', '챈트 음악회', '이야기 "The Museum Party"', '누가 누구를 먹을까?', '영어 잔치 놀이', '가족을 초대해요'], i => {
+  const ALL = ['frog', 'owl', 'rabbit', 'whale', 'octopus', 'ladybug', 'turtle', 'penguin', 'snail', 'monkey'];
+  const guide = () => ch('박물관 안내 챈트예요', [['Hello, hello! Come on in!', '👋'], ['Look, look! A big, big whale!', 'img:whale'], ['Shh, shh! The owl is asleep!', 'img:owl'], ['Bye-bye, bye-bye! See you again!', '🏛️']]);
+  const party = () => ch('잔치 챈트예요', [['Party, party, clap, clap, clap!', '🎉'], ['Cake, cake, yum, yum, yum!', '🎂'], ['Dance, dance, spin, spin, spin!', '💃'], ['Friends, friends, hip, hip, hooray!', '🎈']]);
+  return day(i, {
+    1: () => ({ o: open('w13a', '박물관에 손님이 왔어요. "어서 오세요!"는 영어로 어떤 소리일까요?', '🏛️', ['Welcome!', 'Oh, no!', 'Stop!'], '<b>"Welcome!"</b> 이에요. 이번 주에는 영어로 박물관을 안내해요.'), w: ['hello', 'museum', 'ticket', 'cake'], h: [rid('frog', ['whale', 'owl', 'snail'], "It's green. It can jump.", '안내하는 말을 듣고, 어떤 친구인지 골라요'), rid('whale', ['frog', 'ladybug', 'snail'], "It's very big. It lives in the sea.", '안내하는 말을 듣고, 어떤 친구인지 골라요'), rid('ladybug', ['whale', 'frog', 'octopus'], "It's small and red. It has six legs.", '안내하는 말을 듣고, 어떤 친구인지 골라요')],
+      s: [say('손님을 맞이해요', '🏛️', ['Welcome to my museum!', 'Ticket, please!']), say('친구를 소개해요', 'img:frog', ['This is a frog.', "It's green. It can jump."])], p: [bask('Three tickets, please!', ['ticket', 'cake'], { 0: 3 }, '손님이 표를 사요. 잘 듣고 담아 줘요', 'Thank you!'), seq('Frog, owl, whale!', ['frog', 'owl', 'whale', 'snail'], [0, 1, 2], '손님이 보고 싶은 차례대로 안내해요')], c: guide(),
+      a: act('안내원이 되어 봐요', [['Welcome! Come in!', '👋', '들어오라고 손짓해요'], ['Look at this!', '👉', '손으로 가리켜요'], ['Shh! Be quiet!', '🤫', '조용히 해 달라고 해요'], ['Thank you! Bye-bye!', '👋', '손을 흔들며 인사해요']]), y: [yn('img:owl', 'This is an owl. It can fly.', true), yn('img:octopus', 'This is an octopus. It has two arms.', false, 'It has eight arms.'), yn('🎫', "It's a ticket.", true)],
+      m: '"나만의 박물관"을 열고 ' + D() + '를 손님으로 초대해요.<br><b>"Welcome to my museum!"</b><br>친구를 하나씩 소개해요. <b>"This is a frog."</b>' }),
+    2: () => ({ o: open('w13b', '"cake"와 첫소리가 같은 말은 어느 것일까요?', '🎂', ['cookie', 'balloon', 'sun'], '<b>cake</b>와 <b>cookie</b>는 첫소리가 같아요. 오늘은 그동안 만난 소리를 모두 만나요.'), w: ['cake', 'balloon', 'gift', 'star'],
+      g: [snd('balloon', 'ball', 'cake', '<b>balloon</b>, <b>ball</b>. 입술이 터지는 소리예요.'), rhy('star', 'car', 'cake'), clap('balloon', 'bal-loon'), snd('shark', 'shoes', 'seal', '<b>shark</b>, <b>shoes</b>. "쉬" 소리예요.'), rhy('frog', 'log', 'cat'), clap('triangle', 'tri-an-gle'), snd('gift', 'green', 'cake', '<b>gift</b>, <b>green</b>. 목구멍에서 시작하는 소리예요.')],
+      c: ch('소리 잔치 챈트예요', [['Cake and cookie, crunch, crunch!', '🎂'], ['Big balloon, bounce, bounce!', 'img:balloon'], ['A frog, a frog, a frog on a log!', 'img:log'], ['Shh, shh, the party is a secret!', '🤫']]), a: act('영어로 듣고, 몸으로 해 봐요', [['Blow up the balloon!', 'img:balloon', '풍선을 후후 불어요'], ['Blow out the candles!', '🎂', '촛불을 후 불어 꺼요'], ['Hide! Shh!', '🤫', '살짝 숨어요']]), r: ['six', 'seven', 'eight', 'nine', 'ten'], m: '가족과 소리 잔치를 해요. 한 사람이 낱말을 말하면<br>첫소리가 같은 말을 이어서 말해요.<br>ball — banana — balloon…' }),
+    3: () => ({ o: open('w13c', '음악회가 시작돼요. "하나, 둘, 시작!"은 영어로 어떤 소리일까요?', '🎤', ['One, two, go!', 'Good night!', 'No picnic today.'], '<b>"One, two, go!"</b> 예요. 그동안 배운 챈트로 음악회를 열어요.'), w: [words('음악회에서 쓰는 말이에요', [A('sing!', '🎤'), A('dance!', '💃'), A('clap!', '👏'), A('bravo!', '🌹')])],
+      h: [rid('frog', ['bee', 'owl', 'duck'], 'Ribbit, ribbit!', '누가 노래하고 있을까요?'), rid('bee', ['frog', 'owl', 'duck'], 'Buzz, buzz!', '누가 노래하고 있을까요?'), rid('train', ['car', 'boat', 'robot'], 'Choo, choo!', '무슨 소리일까요?')],
+      c: [ch('첫 번째 노래: 동물 소리', [['Frog, frog, ribbit, ribbit!', 'img:frog'], ['Bee, bee, buzz, buzz!', 'img:bee'], ['Owl, owl, hoot, hoot!', 'img:owl']]), ch('두 번째 노래: 날씨', [['Sunny, sunny, shine, shine, shine!', '☀️'], ['Rainy, rainy, drip, drip, drop!', '🌧️'], ['Snowy, snowy, brr, brr, brr!', '❄️']]), party()],
+      a: act('무대에서 움직여요', [['Sing! La, la, la!', '🎤', '마이크를 잡고 노래해요'], ['Dance! Spin around!', '💃', '빙글 돌며 춤을 춰요'], ['Take a bow!', '🙇', '멋지게 인사해요'], ['Bravo! Clap, clap!', '👏', '힘껏 손뼉을 쳐요']]), s: [say('무대에서 인사해요', '🎤', ['Hello, everyone!', 'Thank you! Bye-bye!'])], p: [seq('Frog, bee, owl, duck!', ['frog', 'bee', 'owl', 'duck'], [0, 1, 2, 3], '노래하러 나오는 차례대로 눌러요')], m: '가족 앞에서 챈트 음악회를 열어요. 좋아하는 챈트 하나를 골라요.<br>시작할 때 <b>"One, two, go!"</b><br>끝나면 가족이 <b>"Bravo!"</b>' }),
+    4: () => ({ o: open('w13d', '친구들이 잔치를 열어요. "잔치에 와!"는 영어로 어떤 소리일까요?', '🎉', ['Come to my party!', 'Where is my hat?', "I'm too big!"], '<b>"Come to my party!"</b> 예요. 친구들이 무엇을 가져올까요?'),
+      t: [page('img:owl 🎉', ['Hoot! Come to my party!', 'Come, everyone!'], '후우! 내 잔치에 와! 모두 와!'), page('img:monkey 🚪', ['Knock, knock! Who is it?', "It's me! I have bananas!"], '똑똑! 누구세요? 나야! 바나나를 가져왔어!'), pickQ('banana', ['cake', 'hat', 'balloon'], '원숭이가 가져온 것은 무엇일까요? 듣고 골라요', 'I have bananas!'), page('img:penguin 🚪', ['Knock, knock! Who is it?', "It's me! I have a new hat!"], '나야! 새 모자를 쓰고 왔어!'), page('img:octopus 🚪', ['Knock, knock, knock, knock!', 'Who is it?', "It's me! I have eight balloons!"], '똑똑똑똑! 나야! 풍선 여덟 개를 가져왔어!'), pickQ('eight', ['six', 'seven', 'ten'], '풍선은 몇 개였나요? 듣고 골라요', 'I have eight balloons!'),
+        page('🚪', ['Tap… tap… tap…', 'Who is it?'], '톡… 톡… 톡… 누구세요?'), page('img:snail 🎂', ["It's… me…", 'I have… a cake!'], '나야… 케이크를… 가져왔어!'), page('img:owl img:monkey img:penguin img:octopus img:snail', ['Hooray! Happy party!', 'I like my friends!', 'Good night, friends!'], '만세! 신나는 잔치야! 나는 친구들이 좋아! 잘 자, 친구들아!')],
+      s: [say('친구를 잔치에 초대해요', '🎉', ['Come to my party!', 'Yes! Thank you!'])], r: ['monkey', 'penguin', 'octopus', 'snail'], a: act('잔치에 온 친구가 되어 봐요', [['Knock, knock!', '🚪', '문을 두드려요'], ['Here is a cake!', '🎂', '케이크를 조심조심 건네요'], ["Let's dance!", '💃', '다 같이 춤을 춰요']]),
+      m: '가족을 영어로 잔치에 초대해요.<br><b>"Come to my party!"</b><br>간식을 하나 차려 놓고 물어봐요. <b>"Do you like cookies?"</b>' }),
+    5: () => ({ o: open('w13e', '작은 물고기가 모두 사라지면, 그것을 먹는 큰 물고기는 어떻게 될까요?', 'img:shark', ['먹이가 모자라 힘들어져요', '더 많아져요', '아무 일도 없어요'], null, 1), w: ['seaweed', 'babyfish', 'shark', 'seaturtle'], wq: '바다 친구들을 눌러 들어 봐요',
+      h: [rid('frog', ['butterfly', 'leaf', 'snail'], 'I eat flies. Zap!', '누구일까요? 듣고 골라요'), rid('fly', ['frog', 'owl', 'shark'], "I'm a fly. Oh, no! A frog!", '누가 하는 말일까요? 듣고 골라요')], s: [say('무엇을 먹는지 묻고, 대답해요', 'img:shark', ['What do you eat?', 'I eat fish!'])],
+      v: rev('w13e', 0, 'img:shark', '큰 물고기는 작은 물고기를 먹고, 작은 물고기는 더 작은 플랑크톤을 먹어요. 그래서 하나가 사라지면 다른 친구들도 힘들어져요. 바다 친구들은 이렇게 서로 이어져 있어요. <b>Big fish eat small fish.</b>'), y: [yn('img:shark', 'A shark eats fish.', true), yn('img:frog', 'A frog eats flies.', true), yn('img:cater', 'A caterpillar eats sharks.', false, 'A caterpillar eats leaves.')],
+      p: [ord(['leaf', 'caterpillar', 'frog'], '먹히는 것부터 먹는 것까지 차례대로 눌러요')], r: [rid('owl', ['frog', 'bee', 'snail'], 'I have big eyes. I can fly at night. Hoot!')], a: act('먹고 먹히는 놀이예요', [['Swim, small fish, swim!', 'img:fry', '작은 물고기처럼 빠르게 헤엄쳐요'], ['Here comes the shark!', 'img:shark', '두 팔로 큰 입을 만들어요'], ['Hide, small fish! Shh!', 'img:seaweed', '물풀 사이에 숨어요']]), m: '상어 놀이를 해요. ' + D() + '가 상어, 나는 작은 물고기예요.<br><b>"Here comes the shark!"</b> 하면 얼른 숨어요.<br>안 들키면 <b>"I\'m here!"</b>' }),
+    6: () => ({ w: sample(ALL, 6), r: ['six', 'seven', 'eight', 'nine', 'ten', 'circle', 'star'], p: [color('img:goldfish', 'green', 'Color the fish green!', "It's green!"), bask('Two cakes and five balloons, please!', ['cake', 'balloon', 'gift'], { 0: 2, 1: 5 }, '잔치를 준비해요. 잘 듣고 담아요'), seq('Jump, swim, sleep!', ['jump', 'swim', 'sleep', 'run'], [0, 1, 2])], g: [snd('monkey', 'milk', 'sun', '<b>monkey</b>, <b>milk</b>. 입술을 다물고 "음".'), rhy('bee', 'tree', 'hat')],
+      t: [page('img:owl 🎉', ['Hoot! Come to my party!', 'Come, everyone!'], '내 잔치에 와!'), page('img:octopus 🚪', ['Knock, knock, knock, knock!', "It's me! I have eight balloons!"], '나야! 풍선 여덟 개를 가져왔어!'), page('img:snail 🎂', ["It's… me…", 'I have… a cake!'], '나야… 케이크를… 가져왔어!')], c: party() }),
+    7: () => ({ w: ['frog', 'red', 'three', 'nose', 'mom', 'apple', 'swim', 'car', 'sunny', 'whale', 'hat', 'star'], s: [say('나를 영어로 소개해요', '🙋', ['Hello! I like frogs.', 'I can jump. Can you?'])], c: guide(),
+      m: ['영어 박물관을 여는 날이에요! 가족을 모두 초대해요.<br><b>"Welcome to my museum!"</b><br>친구 세 마리를 골라 색, 크기, 할 수 있는 것을 말해요.<br><b>"This is a whale. It\'s big. It can swim."</b>', '13주 영어 탐험을 모두 마쳤어요! 🎉<br>가장 재미있었던 챈트 하나를 가족과 같이 부르고<br>다 같이 외쳐요. <b>"Hip, hip, hooray!"</b>'] })
+  });
+})
+  ].reduce((a, b) => a.concat(b), []);
+};
+
+/* ================= 영어 2~13주 (2026-12-19) · 이 파일은 틀과 2~7주, english_weeks2.js 는 8~13주 =================
+   형님 12/19: "2-4주차 말고 다른 학습이랑 같이 템포를 같이 할 수 있게 주차 같이 맞춰 줘" → 다른 과목과 같은 13주(91일)까지.
+   · 낱말 · 말덩어리의 차례는 기획서 r2 8절 표 그대로. 5일째(다시 만나기)는 그 주의 과학 주제(WEEKS)와 잇는다.
+   · 한 주: 1 만나서 말하기 · 2 소리 놀이 · 3 노래와 몸으로 · 4 이야기 듣기 · 5 다시 만나기(과학) · 6 놀이와 이야기 · 7 가족 미션
+   · 주마다 낱말 · 챈트 · 이야기 · 미션이 새로 나오고, 하루 안의 차례도 주마다 셋 가운데 하나로 바뀐다(mix). 챈트와 이야기는 모두 새로 지은 것.
+   · 낱말 사전 W 는 english.js 것을 같이 쓴다(여기서 낱말을 더한다). 보기는 "들은 말만으로 답이 하나로 정해지게" 고른다.
+   · 그림 여러 장은 'img:이름 🧺' 처럼 img: 로 시작해야 한다(vis 규칙). */
+const EngWeeks = H => {
+  const { W, pickQ, yn, say, same, missing, page, mission, sec, flat } = H;
+  const A = (en, v) => ({ en, v }), dab = c => '<i class="en-dab" style="background:' + c + '"></i>', sz = (v, big) => '<i class="en-sz ' + (big ? 'b' : 's') + '">' + vis(v) + '</i>';
+  const COL = { red: '#e03131', blue: '#1c7ed6', yellow: '#fcc419', green: '#2f9e44' };
+  const add = o => Object.keys(o).forEach(k => { const x = o[k]; W[k] = typeof x === 'string' ? A(k, x) : A(x[0], x[1]); });
+  add({
+    red: dab(COL.red), blue: dab(COL.blue), yellow: dab(COL.yellow), green: dab(COL.green),
+    rabbit: 'img:rabbit', robot: '🤖', grapes: '🍇', goat: '🐐', gift: '🎁', ring: '💍', ladybug: 'img:ladybug', duck: 'img:f_duck', bluefish: ['fish', 'img:bluetang'], leaf: 'img:f_leaf', apple: 'img:f_apple', caterpillar: 'img:cater', chrysalis: 'img:chrys', butterfly: 'img:cabwhite',
+    one: '1', three: '3', five: '5', seven: '7', nine: '9', ten: '10', turtle: 'img:pondturtle', tiger: '🐯', fox: '🦊', snail: 'img:snail', legs6: ['six legs', 'img:ant'], wings4: ['four wings', 'img:cabwhite'], wings2: ['two wings', 'img:fly'], legs8: ['eight legs', 'img:spider'],
+    hand: '✋', foot: '🦶', eye: '👁️', ear: '👂', nose: '👃', mouth: '👄', finger: '☝️', tooth: '🦷', tongue: '👅', leg: '🦵', honey: 'img:honey', nectar: 'img:nectar',
+    mom: '👩', dad: '👨', brother: '👦', sister: '👧', baby: '👶', monkey: 'img:monkey', moon: 'img:moon', dog: '🐶', door: '🚪', fins: ['fins', 'img:goldfish'], wings: ['wings', 'img:owl'], legs: ['legs', 'img:frog'], shellb: ['a shell', 'img:snail'], babyfish: ['baby fish', 'img:fry'],
+    milk: '🥛', bread: '🍞', egg: 'img:f_egg', orange: 'img:f_orange', melon: '🍈', mushroom: 'img:mush', cookie: 'img:cookie', carrot: '🥕', nut: '🌰', squirrel: 'img:squirrel', flies: ['flies', 'img:fly'], leaves: ['leaves', 'img:f_leaf'],
+    jump: 'img:frog', swim: '🏊', vfly: ['fly', 'img:owl'], run: '🏃', walk: '🚶', sleep: '😴', log: 'img:log', tree: 'img:tree', truck: '🚚', dish: 'img:dish', cat: '🐱', hat: '🧢', penguin: 'img:penguin', stone: 'img:f_stone', key: 'img:f_key', wood: 'img:f_wood',
+    car: '🚗', doll: '🪆', kite: '🪁', train: 'img:loco', cup: 'img:cup', water: '💧', food: ['fish food', 'img:flake'], tank: ['fish tank', 'img:tank'], net: 'img:net',
+    sunny: '☀️', rainy: '🌧️', cloudy: '☁️', windy: '🌬️', snowy: '❄️', umbrella: '☂️', boots: '🥾', sunglasses: '🕶️', rainbow: '🌈', crab: 'img:crab', starfish: 'img:starfish', shell: 'img:shell', wave: '🌊',
+    whale: 'img:whale', shark: 'img:shark', octopus: 'img:octopus', jellyfish: 'img:jellyfish', sheep: '🐑', sun: '☀️', sock: '🧦', seahorse: 'img:seahorse', seaturtle: ['sea turtle', 'img:seaturtle'], arms8: ['eight arms', 'img:octopus'], arms5: ['five arms', 'img:starfish'],
+    shoes: '👟', socks: '🧦', coat: '🧥', gloves: '🧤', box: 'img:box', boat: '⛵', claws: ['big claws', 'img:crab'], hermit: ['hermit crab', 'img:hermit'], bigshell: ['big shell', 'img:shell'],
+    circle: '⭕', square: '⬜', triangle: '🔺', star: '⭐', sandwich: '🥪', seal: '🦭', flippers: ['flippers', 'img:seaturtle'], clownfish: 'img:clown',
+    museum: '🏛️', ticket: '🎫', hello: '👋', cake: '🎂', balloon: 'img:balloon', seaweed: 'img:seaweed'
+  });
+  const ws = ks => ks.map(k => W[k]);
+  const words = (q, ks) => ({ k: 'enword', q, words: ks.map(k => typeof k === 'string' ? W[k] : k) });
+  const open = (key, q, v, o, after, ko) => ({ k: 'guess', key, en: !ko, q, v, vc: 'sm', o, lead: ko ? undefined : '눌러서 소리를 들어 보고, 네 생각을 골라요 🤔', after });
+  const ch = (q, l) => ({ k: 'enchant', q, lines: l.map(x => ({ t: x[0], v: x[1] })) });
+  const act = (q, l) => ({ k: 'endo', q, cmds: l.map(x => ({ en: x[0], v: x[1], ko: x[2] })) });
+  const hear = (ks, q, n) => sample(ks, n || ks.length).map(k => pickQ(k, ks, q));
+  const rid = (a, pool, en, q) => pickQ(a, pool, q || '수수께끼예요. 잘 듣고, 무엇인지 골라요', en);
+  const snd = (t, good, bad, tip) => { const a = rnd(2); return same(t, a ? [bad, good] : [good, bad], a, tip); };
+  const rhy = (t, good, bad) => Object.assign(snd(t, good, bad, '<b>' + W[t].en + '</b>, <b>' + W[good].en + '</b>. 끝부분이 똑같이 들려요. 이어서 말해 봐요!'), { tag: 'e.rhyme', q: '"' + W[t].en + '" 하고 끝소리가 닮은 친구를 찾아요', vs: '끝소리가 닮은 친구는?', hint: '끝소리를 잘 들어 봐요.' });
+  const color = (v, name, en, ok) => ({ k: 'encolor', tag: 'e.color', q: '색이 사라졌어요! 잘 듣고, 들은 색으로 칠해 줘요', v, en, ok, o: [[name, COL[name]]].concat(sample(Object.keys(COL).filter(c => c !== name), S.enh === 2 ? 3 : 2).map(c => [c, COL[c]])) });
+  const bask = (en, ks, want, q, ok) => ({ k: 'enbasket', tag: 'e.basket', q: q || '잘 듣고, 들은 만큼 바구니에 담아요', en, items: ws(ks), want, ok });
+  const clap = (k, p) => ({ k: 'enclap', tag: 'e.clap', q: '낱말을 듣고, 소리 마디만큼 손뼉을 쳐요', w: W[k], p: p.split('-') });
+  const seq = (en, ks, s, q) => ({ k: 'enseq', tag: 'e.seq', q: q || '잘 듣고, 들은 차례대로 눌러요', en, o: ws(ks), s });
+  const NUM = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+  const cnt = (v, n, en) => ({ k: 'enpick', tag: 'e.count', q: '그림을 세어 보고, 알맞은 수를 골라요', v: v.indexOf('img:') === 0 ? Array(n).fill(v).join(' ') : ('<span>' + v + '</span>').repeat(n), vc: 'sm en-many', en: 'How many ' + en + '?', lab: NUM[n] + '!', o: [n].concat(sample([n - 2, n - 1, n + 1, n + 2].filter(x => x > 0 && x <= 10), S.enh === 0 ? 1 : S.enh === 2 ? 3 : 2)).map(String), a: 0 });
+  const size = (k, big) => ({ k: 'enpick', tag: 'e.listen', q: '큰 것일까요, 작은 것일까요? 잘 듣고 골라요', en: "It's a " + (big ? 'big ' : 'small ') + W[k].en + '.', o: [sz(W[k].v, big), sz(W[k].v, !big)], a: 0 });
+  const ord = (ks, q) => ({ k: 'order', tag: 'e.story', q: q || '이야기에 나온 차례대로 눌러요', items: ks.map(k => [W[k].v, W[k].en]), tc: 'stage', arrows: true });
+  const rev = (key, a, v, t) => ({ k: 'reveal', key, a, v, t });
+  const D = () => S.who;
+
+  /* 하루의 차례 세 가지: 주마다 돌아간다 */
+  const mix = (n, parts, orders) => flat(orders[n % orders.length].split(' ').map(k => parts[k] || []));
+  const D1 = (n, c) => mix(n, { o: sec('들어 볼까?', [c.o]), w: sec('새 낱말', [words(c.wq || '그림을 눌러 새 낱말을 들어 봐요', c.w)]), h: sec('듣고 고르기', c.h || hear(c.w, null, 4)), s: sec('따라 말하기', c.s), p: sec('놀이', c.p), c: sec('챈트', [c.c]), a: sec('몸으로', [c.a]), y: sec('맞는 말일까?', c.y), m: sec('가족 미션', [mission(c.m)]) }, ['o w h s p c a y m', 'o w c h p s y a m', 'o w a h s y p c m']);
+  const D2 = (n, c) => mix(n, { o: sec('들어 볼까?', [c.o]), w: sec('새 낱말', [words('그림을 눌러 낱말의 소리를 들어 봐요', c.w)]), h: sec('듣고 고르기', hear(c.w, null, 3)), g: sec('소리 놀이', c.g.slice(0, 3)), j: sec('소리 놀이 한 번 더', c.g.slice(3)), c: sec('챈트', [c.c]), a: sec('몸으로', [c.a]), r: sec('다시 만나기', [missing(sample(c.r, 4), '지난주에 만난 것이에요. 없어진 것을 찾아봐요')].concat(hear(c.r, null, 1))), m: sec('가족 미션', [mission(c.m)]) }, ['o w h g c j a r m', 'o w g a h j c r m', 'o w h g a r j c m']);
+  const D3 = (n, c) => mix(n, { o: sec('들어 볼까?', [c.o]), w: sec('오늘의 말', c.w), h: sec('듣고 고르기', c.h), c: sec('챈트', c.c), a: sec('몸으로', [c.a]), s: sec('따라 말하기', c.s), p: sec('놀이', c.p), y: sec('맞는 말일까?', c.y || []), m: sec('가족 미션', [mission(c.m)]) }, ['o c w h a s p y m', 'o w a h c p s y m', 'o w h p a c y s m']);
+  const D4 = (n, c) => flat([sec('들어 볼까?', [c.o]), sec('이야기', c.t), n % 2 ? sec('이야기 차례', [ord(c.r)]) : sec('따라 말하기', c.s), n % 2 ? sec('따라 말하기', c.s) : sec('이야기 차례', [ord(c.r)]), sec('이야기 돌아보기', c.q || []), sec('몸으로', [c.a]), sec('가족 미션', [mission(c.m)])]);
+  const D5 = (n, c) => mix(n, { o: sec('궁금증', [c.o]), w: sec('새 낱말', [words(c.wq || '그림을 눌러 영어로 들어 봐요', c.w)]), h: sec('듣고 고르기', c.h), s: sec('따라 말하기', c.s), v: sec('알게 된 것', [c.v]), y: sec('맞는 말일까?', c.y), p: sec('놀이', c.p || []), r: sec('수수께끼', c.r), a: sec('몸으로', c.a ? [c.a] : []), m: sec('가족 미션', [mission(c.m)]) }, ['o w h v y s p r a m', 'o w s h v r y p a m', 'o w v h y p s r a m']);
+  const GM = [['🃏', 'Sound Match', '카드를 뒤집어 짝을 찾는 놀이예요.'], ['🙈', "What's Missing?", '사라진 친구를 떠올리는 놀이예요.'], ['🧺', 'Sound Baskets', '첫소리가 같은 친구의 바구니에 담는 놀이예요.'], ['🚪', 'Knock, Knock!', '문 밖에 누가 왔는지 소리로 맞히는 놀이예요.'], ['👏', 'How Many Times?', '듣고 그만큼 누르는 놀이예요.'], ['🚶', 'Come In!', '들은 차례대로 들어오게 하는 놀이예요.'], ['🎯', 'Listen! Bingo', '이름을 듣고 두 줄을 만드는 놀이예요.']];
+  const D6 = (n, c) => { const g = GM[n % GM.length]; return mix(n, { x: sec('없어진 것 찾기', [missing(sample(c.w, 4), '없어진 것은 무엇일까요? 먼저 잘 봐 두세요'), missing(sample(c.r, 4), '지난주에 만난 것도 찾아봐요')]), p: sec('놀이', c.p), h: sec('듣고 고르기', hear(c.w, null, 2).concat(hear(c.r, null, 1))), g: sec('소리 놀이', c.g), t: sec('이야기 다시 듣기', c.t), c: sec('챈트', [c.c]), m: sec('놀이 시간', [mission('홈 화면의 <b>영어 게임</b>에 "' + g[1] + '" 놀이가 있어요.<br>' + g[2] + '<br>오늘 열려 있지 않으면 다른 게임을 해도 좋아요.', '놀이 시간', '알겠어요 ✓', g[0])]) }, ['x p h g t c m', 'p x t h c g m', 'c x p g h t m']); };
+  const D7 = (n, c) => flat([sec('다시 듣기', [words(n === 13 ? '1주부터 13주까지 만난 낱말이에요. 모두 눌러서 들어 봐요' : '이번 주에 만난 낱말이에요. 모두 눌러서 들어 봐요', c.w)]), n % 2 ? sec('챈트', [c.c]) : sec('따라 말하기', c.s), n % 2 ? sec('따라 말하기', c.s) : sec('챈트', [c.c]), sec('가족 미션', [mission(c.m[0], '가족 미션 ①'), mission(c.m[1], '가족 미션 ②', '했어요 ✓')])]);
+  const F = [D1, D2, D3, D4, D5, D6, D7], ST = ['만나서 말하기', '소리 놀이', '노래와 몸으로', '이야기 듣기', '다시 만나기', '놀이와 이야기', '가족 미션'];
+  /* 한 주: 이름 일곱 개와, 요일(1~7)을 받아 그날의 내용을 돌려주는 함수. 내용은 시작할 때마다 새로 만든다(보기의 자리와 짝이 바뀐다). */
+  const week = (n, titles, fn) => titles.map((t, i) => ({ t, strand: ST[i], steps: () => F[i](n, fn(i + 1)) }));
+  const day = (i, o) => o[i]();
+
+  return flat([
+/* ---------- 2주 색 · 과학 "한살이 탐험대" ---------- */
+week(2, ['무슨 색일까?', '빨강 소리, 초록 소리', '신호등 챈트', '이야기 "Where Is Red?"', '나비는 무슨 색으로 자랄까?', '색칠 놀이', '가족과 색 사냥'], i => {
+  const C4 = ['red', 'blue', 'yellow', 'green'];
+  const c1 = () => ch('색 챈트예요. 두 번째에는 같이 말해요', [['Red, red, apple red!', 'img:f_apple'], ['Blue, blue, bucket blue!', 'img:bucket'], ['Yellow, yellow, banana yellow!', 'img:banana'], ['Green, green, little leaf green!', 'img:f_leaf']]);
+  const light = () => ch('신호등 챈트예요', [['Red light, stop!', '🔴'], ['Yellow light, wait!', '🟡'], ['Green light, go!', '🟢'], ['Go, go, go!', 'img:loco']]);
+  return day(i, {
+    1: () => ({ o: open('w2a', '사과의 색은 영어로 어떤 소리일까요?', 'img:f_apple', ['Red', 'Blue', 'Green'], '사과는 <b>red</b>예요. 오늘은 네 가지 색의 영어 이름을 만나요.'), w: C4,
+      s: [say('무슨 색인지 묻고, 대답해요', 'img:f_apple', ['What color is it?', "It's red."]), say('이번에는 바나나예요', 'img:banana', ['What color is it?', "It's yellow."])],
+      p: [color('img:frog', 'green', 'Color the frog green!', "It's green!"), color('img:goldfish', 'blue', 'Color the fish blue!', "It's blue!")], c: c1(),
+      a: act('영어로 듣고, 그 색을 찾아 손을 대요', [['Touch something red!', W.red.v, '빨간 것을 찾아 손을 대요'], ['Touch something blue!', W.blue.v, '파란 것을 찾아 손을 대요'], ['Touch something green!', W.green.v, '초록색인 것을 찾아 손을 대요']]),
+      y: [yn('img:f_leaf', "It's green.", true), yn('img:bluetang', "It's red.", false, "It's blue."), yn('img:f_duck', "It's yellow.", true)],
+      m: '집에 있는 물건을 하나씩 가리키며 ' + D() + '에게 물어봐요.<br><b>"What color is it?"</b><br>' + D() + '가 대답하면 맞는지 <b>"Yes!"</b> <b>"No!"</b> 로 알려 줘요.' }),
+    2: () => ({ o: open('w2b', '"red"와 첫소리가 같은 말은 어느 것일까요? 눌러서 들어 봐요', W.red.v, ['rabbit', 'banana', 'fish'], '<b>red</b>와 <b>rabbit</b>은 첫소리가 같아요. 혀를 입천장에 대지 않고, 입술을 동그랗게 모아 시작해요.'), w: ['rabbit', 'ring', 'grapes', 'goat'],
+      g: [snd('red', 'rabbit', 'goat', '<b>red</b>, <b>rabbit</b>. 입술을 동그랗게 모았다가 펴요.'), snd('green', 'grapes', 'ring', '<b>green</b>, <b>grapes</b>. 목구멍 쪽에서 "그" 하고 시작해요.'), snd('blue', 'ball', 'rabbit', '<b>blue</b>, <b>ball</b>. 지난주에 만난 입술 소리예요.'), snd('ring', 'robot', 'gift', '<b>ring</b>, <b>robot</b>. 입술을 동그랗게 모아요.'), snd('goat', 'gift', 'red', '<b>goat</b>, <b>gift</b>. 목구멍에서 시작하는 소리예요.')],
+      c: ch('첫소리 챈트를 들어 봐요', [['Red rabbit, run, run, run!', 'img:rabbit'], ['Red ring, ring, ring, ring!', '💍'], ['Green goat, go, go, go!', '🐐'], ['Green grapes, gulp, gulp, gulp!', '🍇']]),
+      a: act('영어로 듣고, 몸으로 해 봐요', [['Hop like a rabbit!', 'img:rabbit', '토끼처럼 깡충깡충 뛰어요'], ['Eat some grapes!', '🍇', '포도를 먹는 흉내를 내요'], ['Open the gift!', '🎁', '선물을 여는 흉내를 내요']]), r: ['frog', 'ant', 'bee', 'owl'],
+      m: D() + '와 빨간 것 세 가지, 초록색 것 세 가지를 찾아봐요.<br>찾을 때마다 크게 말해요. <b>"Red!"</b> <b>"Green!"</b>' }),
+    3: () => ({ o: open('w2c', '신호등이 빨간불이면 영어로 뭐라고 할까요?', '🚦', ['Stop!', 'Go!', 'Jump!'], '빨간불에는 <b>"Stop!"</b>, 초록불에는 <b>"Go!"</b> 예요.'),
+      w: [words('친구를 눌러 색과 이름을 같이 들어 봐요', [A('a red ladybug', 'img:ladybug'), A('a green frog', 'img:frog'), A('a yellow duck', 'img:f_duck'), A('a blue fish', 'img:bluetang')])],
+      h: [rid('bluefish', ['ladybug', 'frog', 'duck'], "It's blue. It's a fish.", '색을 잘 듣고, 어떤 친구인지 골라요'), rid('ladybug', ['bluefish', 'frog', 'duck'], "It's red. It's a ladybug.", '색을 잘 듣고, 어떤 친구인지 골라요'), rid('frog', ['bluefish', 'ladybug', 'duck'], "It's green. Ribbit, ribbit!", '색을 잘 듣고, 어떤 친구인지 골라요')],
+      c: [light()], a: act('신호등 놀이예요. 듣고 움직여요', [['Green light! Walk, walk, walk!', '🟢', '걸어요'], ['Yellow light! Slow, slow.', '🟡', '아주 천천히 걸어요'], ['Red light! Stop!', '🔴', '그대로 멈춰요 (얼음!)'], ['Green light! Run, run, run!', '🟢', '제자리에서 달려요'], ['Red light! Stop!', '🔴', '그대로 멈춰요 (얼음!)']]),
+      s: [say('신호등이 되어서 말해요', '🚦', ['Red light!', 'Stop!']), say('이번에는 초록불이에요', '🚦', ['Green light!', "Let's go!"])], p: [seq('Red, blue, green!', C4, [0, 1, 3]), color('img:f_ball', 'red', 'Color the ball red!', "It's red!")],
+      y: [yn('img:f_apple', 'A red apple.', true), yn('img:banana', 'A blue banana.', false, 'A yellow banana.')], m: D() + '와 신호등 놀이를 해요.<br>' + D() + '가 <b>"Green light!"</b> 하면 움직이고, <b>"Red light!"</b> 하면 멈춰요.<br>다음에는 바꿔서 내가 신호등이 돼요.' }),
+    4: () => ({ o: open('w2d', '박물관에서 색이 몽땅 사라졌어요! 영어로 "어, 큰일 났네!"는 어떻게 말할까요?', '🏛️', ['Oh, no!', 'Good night!', 'Come in!'], '놀랐을 때 <b>"Oh, no!"</b> 라고 해요. 색을 찾으러 가 볼까요?'),
+      t: [page('🏛️', ['Oh, no!', 'No red! No blue!', 'Where are the colors?'], '어, 큰일 났네! 색이 다 어디 갔지?'), page(W.red.v, ['Red, red, where are you?', "I'm here! I'm on a ladybug!"], '빨강아, 어디 있니? 나 여기 있어! 무당벌레 등에 있지!'), pickQ('ladybug', ['frog', 'duck', 'bluefish'], '빨강이 어디에 있었나요? 듣고 골라요', "I'm on a ladybug!"),
+        page(W.blue.v, ['Blue, blue, where are you?', "I'm here! I'm on a fish!"], '파랑아, 어디 있니? 나 여기 있어! 물고기 몸에 있지!'), color('img:bluetang', 'blue', 'Color the fish blue!', 'Thank you, Blue!'), page(W.yellow.v, ['Yellow, yellow, where are you?', 'Quack, quack! I am on a duck!'], '노랑아, 어디 있니? 꽥꽥! 오리한테 있지!'), pickQ('duck', ['frog', 'ladybug', 'bluefish'], '노랑은 어디에 있었나요? 듣고 골라요', 'Quack, quack! I am on a duck!'),
+        page(W.green.v, ['Green, green, where are you?', "I'm here! Ribbit, ribbit!"], '초록아, 어디 있니? 나 여기 있어! 개굴개굴!'), color('img:frog', 'green', 'Color the frog green!', 'Thank you, Green!'), page('img:ladybug img:bluetang img:f_duck img:frog', ['Red, blue, yellow, green!', 'Welcome back, colors!'], '빨강, 파랑, 노랑, 초록! 어서 와, 색들아!')],
+      s: [say('이야기에 나온 말이에요', 'img:ladybug', ['Where are you?', "I'm here!"])], r: ['ladybug', 'bluefish', 'duck', 'frog'], a: act('이야기 속 말을 듣고, 몸으로 해 봐요', [['Where are you?', '🔍', '두리번두리번 찾는 흉내를 내요'], ["I'm here!", '🙋', '손을 번쩍 들어요'], ['Oh, no!', '😮', '깜짝 놀란 얼굴을 해요']]),
+      m: '숨바꼭질을 해요. 찾는 사람이 <b>"Where are you?"</b> 하고 부르면<br>숨은 사람은 작은 목소리로 <b>"I\'m here!"</b> 라고 대답해요.' }),
+    5: () => ({ o: open('w2e', '초록 애벌레가 자라면 무엇이 될까요?', 'img:cater', ['하얀 나비', '초록 개구리', '노란 꿀벌'], null, 1), w: ['caterpillar', 'chrysalis', 'butterfly', 'leaf'],
+      h: [rid('caterpillar', ['butterfly', 'owl', 'ant'], "I'm green. I eat leaves.", '잘 듣고, 누구인지 골라요'), rid('butterfly', ['caterpillar', 'frog', 'ant'], "I'm white. I can fly!", '잘 듣고, 누구인지 골라요')], s: [say('애벌레가 되어서 말해요', 'img:cater', ['What color are you?', "I'm green."]), say('이번에는 나비예요', 'img:cabwhite', ['What color are you?', "I'm white."])],
+      v: rev('w2e', 0, 'img:cater img:chrys img:cabwhite', '배추흰나비예요. <b>caterpillar</b>(애벌레)가 <b>chrysalis</b>(번데기)가 되고, 하얀 <b>butterfly</b>(나비)가 돼요. 애벌레는 잎과 같은 초록색이라 눈에 잘 띄지 않아요.'),
+      y: [yn('img:cabwhite', 'The butterfly is white.', true), yn('img:cater', 'The caterpillar is red.', false, 'The caterpillar is green.'), yn('img:f_leaf', 'The leaf is green.', true)], p: [ord(['caterpillar', 'chrysalis', 'butterfly'], '나비가 자라는 차례대로 눌러요')], r: [rid('ladybug', ['bee', 'frog', 'caterpillar'], "I'm red. I have black dots. Who am I?")],
+      a: act('나비의 한살이를 몸으로 해 봐요', [['Crawl, caterpillar, crawl!', 'img:cater', '애벌레처럼 꿈틀꿈틀 기어요'], ['Wait, wait, wait…', 'img:chrys', '번데기처럼 몸을 웅크리고 가만히 있어요'], ['Fly, butterfly, fly!', 'img:cabwhite', '팔을 펴고 나비처럼 날아요']]), m: '나비 한살이 놀이를 ' + D() + '에게 보여 줘요.<br>기어가고, 기다리고, 날면서 영어로 말해요.<br><b>"Crawl! Wait! Fly!"</b>' }),
+    6: () => ({ w: C4, r: ['frog', 'ant', 'bee', 'owl', 'ball', 'banana', 'fish', 'fly'], p: [color('img:starfish', 'yellow', 'Color the starfish yellow!', "It's yellow!"), color('img:ladybug', 'red', 'Color the ladybug red!', "It's red!"), seq('Yellow, red, blue!', C4, [2, 0, 1])], g: [snd('red', 'robot', 'goat', '<b>red</b>, <b>robot</b>. 입술을 동그랗게 모아요.'), snd('green', 'goat', 'rabbit', '<b>green</b>, <b>goat</b>. 목구멍에서 시작해요.')],
+      t: [page(W.red.v, ['Red, red, where are you?', "I'm here! I'm on a ladybug!"], '빨강아, 어디 있니? 무당벌레 등에 있지!'), page(W.green.v, ['Green, green, where are you?', "I'm here! Ribbit, ribbit!"], '초록아, 어디 있니? 개굴개굴!'), page('img:ladybug img:bluetang img:f_duck img:frog', ['Red, blue, yellow, green!', 'Welcome back, colors!'], '어서 와, 색들아!')], c: light() }),
+    7: () => ({ w: C4.concat(['caterpillar', 'butterfly']), s: [say('무슨 색인지 묻고, 대답해요', 'img:f_leaf', ['What color is it?', "It's green."])], c: c1(),
+      m: ['색 사냥을 해요. ' + D() + '가 색을 하나 말하면<br><b>"Find something blue!"</b><br>집 안에서 그 색을 찾아 손을 대고 말해요. <b>"It\'s blue!"</b>', '옷 색깔 맞히기를 해요. 오늘 입은 옷을 가리키며 서로 물어봐요.<br><b>"What color is it?"</b>'] })
+  });
+}),
+/* ---------- 3주 수 1~5 · 과학 "곤충의 몸" ---------- */
+week(3, ['하나, 둘, 셋!', '수에서 나는 소리', '로켓 챈트', '이야기 "One Big Leaf"', '곤충의 날개는 몇 장?', '세고 담고', '가족과 세기 놀이'], i => {
+  const N5 = ['one', 'two', 'three', 'four', 'five'];
+  const c1 = () => ch('손가락을 하나씩 펴며 같이 말해요', [['One, one, show me one!', '☝️'], ['Two, two, clap for two!', '👏'], ['Three, three, jump for three!', 'img:frog'], ['Four, five, high five!', '✋']]);
+  const rocket = () => ch('로켓 챈트예요. 거꾸로 세요', [['Five, four, three!', '🚀'], ['Three, two, one!', '🚀'], ['Blast off!', '🔥'], ['Zoom, zoom, to the moon!', 'img:moon']]);
+  return day(i, {
+    1: () => ({ o: open('w3a', '손가락 세 개! 영어로는 어떤 소리일까요?', '🤟', ['Three', 'One', 'Five'], '셋은 <b>three</b>예요. 혀끝을 이 사이에 살짝 대고 바람을 내보내요.'), w: N5, wq: '숫자를 눌러 하나부터 다섯까지 들어 봐요',
+      s: [say('몇 마리인지 묻고, 대답해요', 'img:bee img:bee img:bee', ['How many bees?', 'Three!']), say('이번에는 개구리예요', 'img:frog img:frog', ['How many frogs?', 'Two!'])], p: [bask('Three bananas, please!', ['banana', 'apple'], { 0: 3 }), cnt('img:ant', 4, 'ants')], c: c1(),
+      a: act('수를 듣고, 그만큼 해 봐요', [['Clap three times!', '👏', '손뼉을 세 번 쳐요'], ['Jump five times!', 'img:frog', '다섯 번 뛰어요'], ['Turn around one time!', '🔄', '한 바퀴 돌아요']]), y: [yn('img:f_apple img:f_apple', 'Two apples.', true), yn('img:ladybug img:ladybug img:ladybug', 'Five ladybugs.', false, 'Three ladybugs.'), yn('img:owl', 'One owl.', true)],
+      m: '계단이나 블록을 영어로 세어 봐요.<br><b>"One, two, three, four, five!"</b><br>' + D() + '가 <b>"How many?"</b> 하고 물으면 대답해요.' }),
+    2: () => ({ o: open('w3b', '"four"와 첫소리가 같은 말은 어느 것일까요?', '4', ['fox', 'tiger', 'ring'], '<b>four</b>와 <b>fox</b>는 첫소리가 같아요. 윗니를 아랫입술에 대고 바람을 내요.'), w: ['turtle', 'tiger', 'fox', 'foot'],
+      g: [snd('two', 'turtle', 'fox', '<b>two</b>, <b>turtle</b>. 혀끝으로 입천장을 톡 치는 소리예요.'), snd('five', 'fish', 'tiger', '<b>five</b>, <b>fish</b>. 바람이 새는 소리예요.'), snd('tiger', 'two', 'foot', '<b>tiger</b>, <b>two</b>. 혀끝이 톡!'), snd('four', 'foot', 'turtle', '<b>four</b>, <b>foot</b>. 바람이 새는 소리예요.'), snd('fox', 'five', 'two', '<b>fox</b>, <b>five</b>. 윗니를 아랫입술에 대요.')],
+      c: ch('첫소리 챈트를 들어 봐요', [['Two turtles, tap, tap, tap!', 'img:pondturtle'], ['Two tigers, tip, tip, toe!', '🐯'], ['Four foxes, fast, fast, fast!', '🦊'], ['Five fish, flip, flap, flop!', 'img:goldfish']]), a: act('영어로 듣고, 몸으로 해 봐요', [['Walk like a turtle!', 'img:pondturtle', '거북처럼 느릿느릿 걸어요'], ['Tiptoe like a tiger!', '🐯', '호랑이처럼 살금살금 걸어요'], ['Run like a fox!', '🦊', '여우처럼 빠르게 달려요']]), r: ['red', 'blue', 'yellow', 'green'],
+      m: '손가락 다섯 개를 하나씩 접으며 영어로 세요.<br><b>"One, two, three, four, five!"</b><br>다 접었으면 다시 하나씩 펴요.' }),
+    3: () => ({ o: open('w3c', '로켓이 날아오르기 직전! 영어로는 뭐라고 외칠까요?', '🚀', ['Blast off!', 'Good night!', 'Come in!'], '로켓이 날아오를 때 <b>"Blast off!"</b> 라고 외쳐요. 수를 거꾸로 세고 나서요.'), w: [words('눌러서 들어 봐요', [A('high five!', '✋'), A('clap, clap!', '👏'), A('count down!', '🔢'), A('blast off!', '🚀')])],
+      h: [cnt('⭐', 2, 'stars'), cnt('img:bee', 5, 'bees'), cnt('img:f_duck', 3, 'ducks')], c: [rocket()], a: act('수를 잘 듣고 움직여요', [['Stomp four times!', '🦶', '발을 네 번 굴러요'], ['Clap two times!', '👏', '손뼉을 두 번 쳐요'], ['Hop three times!', 'img:rabbit', '세 번 깡충 뛰어요'], ['Give me five!', '✋', '손바닥을 마주쳐요']]),
+      s: [say('로켓을 쏘아 올려요', '🚀', ['Three, two, one!', 'Blast off!']), say('손바닥을 마주치며 말해요', '✋', ['Give me five!', 'High five!'])], p: [seq('One, three, five!', N5, [0, 2, 4]), seq('Four, two, one!', N5, [3, 1, 0])], y: [yn('img:frog img:frog img:frog img:frog', 'Four frogs.', true)],
+      m: '로켓 놀이를 해요. 몸을 웅크리고 거꾸로 세요.<br><b>"Five, four, three, two, one…"</b><br><b>"Blast off!"</b> 하면서 벌떡 뛰어올라요.' }),
+    4: () => ({ o: open('w3d', '나뭇잎 위에 친구가 들어가도 되냐고 물어요. 영어로 어떻게 말할까요?', 'img:lilypad', ['Can I come in?', 'Good night!', 'Stop!'], '<b>"Can I come in?"</b> 은 "들어가도 돼요?"라는 말이에요. 커다란 잎 위에 친구가 모여요.'),
+      t: [page('img:lilypad img:ladybug', ['One big leaf.', 'One ladybug.', 'Hello!'], '커다란 잎 하나. 무당벌레 한 마리. 안녕!'), page('img:ant', ['Can I come in?', 'Yes! Come in, ant!', 'Now we are two!'], '들어가도 돼요? 그럼! 들어와, 개미야! 이제 우리는 둘!'), page('img:bee', ['Can I come in?', 'Yes! Come in, bee!', 'Now we are three!'], '들어와, 꿀벌아! 이제 우리는 셋!'), pickQ('three', ['one', 'two', 'five'], '이제 모두 몇일까요? 듣고 골라요', 'Now we are three!'),
+        page('img:snail', ['Can I… come in?', 'Yes! Come in, snail!', 'Now we are four!'], '들어가도… 돼요? 들어와, 달팽이야! 이제 우리는 넷!'), page('img:cater', ['Can I come in?', 'Yes! Now we are five!'], '들어와! 이제 우리는 다섯!'), pickQ('caterpillar', ['ant', 'bee', 'snail'], '다섯 번째로 온 친구는 누구였나요? 듣고 골라요', 'Hello! I am a caterpillar!'), page('img:lilypad', ['Oh, no! The leaf! Boing!', 'One, two, three, four, five!', 'Splash!'], '어, 잎이 출렁! 하나, 둘, 셋, 넷, 다섯! 첨벙!'), page('img:ladybug img:ant img:bee img:snail img:cater', ['Ha, ha, ha!', 'One more time!'], '하하하! 한 번 더!')],
+      s: [say('이야기에 나온 말이에요', 'img:ant', ['Can I come in?', 'Yes! Come in!'])], r: ['ladybug', 'ant', 'bee', 'snail', 'caterpillar'], a: act('이야기 속 말을 듣고, 몸으로 해 봐요', [['Come in!', '👋', '들어오라고 손짓해요'], ['Boing, boing!', 'img:lilypad', '통통 튀어요'], ['Splash!', '💦', '물에 풍덩 빠지는 흉내를 내요']]),
+      m: '이불이나 방석을 커다란 잎이라고 해요.<br>인형을 하나씩 올리며 말해요. <b>"Can I come in?"</b> <b>"Yes! Come in!"</b><br>모두 몇인지 영어로 세어 봐요.' }),
+    5: () => ({ o: open('w3e', '파리의 날개는 몇 장일까요?', 'img:fly', ['두 장', '네 장', '여섯 장'], null, 1), w: ['wings2', 'wings4', 'legs6', 'legs8'], wq: '친구를 눌러, 날개와 다리가 몇 개인지 들어 봐요',
+      h: [rid('fly', ['butterfly', 'ant', 'spider'], 'Two wings.', '날개의 수를 듣고, 누구인지 골라요'), rid('spider', ['ant', 'fly', 'ladybug'], 'Eight legs.', '다리의 수를 듣고, 누구인지 골라요')], s: [say('나비의 날개를 세어 보고 말해요', 'img:cabwhite', ['How many wings?', 'Four wings!'])],
+      v: rev('w3e', 0, 'img:fly', '파리는 날개가 두 장이에요. <b>two wings</b>! 나비와 꿀벌은 네 장, <b>four wings</b>예요. 어른 곤충의 다리는 여섯 개예요. 거미는 다리가 여덟 개이고, 곤충이 아니에요.'), y: [yn('img:fly', 'A fly has two wings.', true), yn('img:cabwhite', 'A butterfly has two wings.', false, 'A butterfly has four wings.'), yn('img:ladybug', 'A ladybug has six legs.', true), yn('img:spider', 'A spider has six legs.', false, 'A spider has eight legs.')],
+      p: [cnt('img:ladybug', 4, 'ladybugs')], r: [rid('bee', ['spider', 'fly', 'ant'], 'Four wings. I make honey. Who am I?')], a: act('곤충이 되어 움직여요', [['Flap your wings!', 'img:cabwhite', '팔을 펄럭펄럭 흔들어요'], ['March, six legs, march!', 'img:ant', '여러 다리로 걷듯이 발을 빨리 굴러요']]), m: '곤충 그림이나 장난감을 보며 ' + D() + '에게 물어봐요.<br><b>"How many legs?"</b> <b>"How many wings?"</b><br>같이 세어 봐요.' }),
+    6: () => ({ w: N5, r: ['red', 'blue', 'yellow', 'green'], p: [bask('Two apples and one banana, please!', ['apple', 'banana', 'ball'], { 0: 2, 1: 1 }), bask('Four balls, please!', ['ball', 'apple'], { 0: 4 }), seq('Five, three, one!', N5, [4, 2, 0])], g: [snd('two', 'tiger', 'four', '<b>two</b>, <b>tiger</b>. 혀끝이 톡!'), snd('five', 'fox', 'turtle', '<b>five</b>, <b>fox</b>. 바람이 새는 소리예요.')],
+      t: [page('img:lilypad img:ladybug', ['One big leaf.', 'One ladybug.'], '커다란 잎 하나. 무당벌레 한 마리.'), page('img:snail', ['Can I… come in?', 'Yes! Come in, snail!'], '들어가도… 돼요? 들어와, 달팽이야!'), page('img:lilypad', ['Oh, no! The leaf! Boing!', 'One, two, three, four, five!', 'Splash!'], '어, 잎이 출렁! 첨벙!')], c: rocket() }),
+    7: () => ({ w: N5.concat(['turtle', 'tiger', 'fox']), s: [say('몇 개인지 묻고, 대답해요', 'img:f_apple img:f_apple img:f_apple img:f_apple', ['How many apples?', 'Four!'])], c: c1(),
+      m: ['간식 세기 놀이를 해요. 과일이나 과자를 접시에 놓고<br><b>"How many?"</b> 하고 물으면 영어로 대답해요. 맞히면 하나 먹어요!', '숫자 숨바꼭질을 해요. 찾는 사람이 눈을 감고 영어로 세요.<br><b>"One, two, three, four, five!"</b><br>다 세면 <b>"Where are you?"</b> 하고 찾으러 가요.'] })
+  });
+}),
+/* ---------- 4주 몸 · 과학 "곤충의 먹이와 집" ---------- */
+week(4, ['Touch your nose!', '손뼉으로 나누는 소리', '탐험대장이 말했다', '이야기 "Wake Up, Little Frog!"', '나비의 입, 애벌레의 입', '몸 놀이 잔치', '가족과 몸 짚기'], i => {
+  const B6 = ['hand', 'foot', 'eye', 'ear', 'nose', 'mouth'];
+  const c1 = () => ch('몸 챈트예요. 몸을 움직이며 같이 말해요', [['Eyes, eyes, blink, blink!', '👀'], ['Nose, nose, sniff, sniff!', '👃'], ['Hands, hands, clap, clap!', '👏'], ['Feet, feet, stomp, stomp!', '🦶']]);
+  const five = () => ch('느낌 챈트예요', [['I see with my eyes!', '👁️'], ['I hear with my ears!', '👂'], ['I smell with my nose!', '👃'], ['I eat with my mouth!', '👄']]);
+  return day(i, {
+    1: () => ({ o: open('w4a', '코를 만지라는 말은 어느 것일까요? 눌러서 들어 봐요', '👃', ['Touch your nose!', 'Open the door!', 'Good night!'], '<b>"Touch your nose!"</b> 예요. 듣자마자 코에 손을 대 봐요!'), w: B6, s: [say('듣고 따라 말하며 코에 손을 대요', '👃', ['Touch your nose!', 'This is my nose.']), say('이번에는 귀예요', '👂', ['Touch your ear!', 'This is my ear.'])],
+      p: [seq('Touch your nose, then your ear!', ['nose', 'ear', 'mouth', 'hand'], [0, 1]), seq('Touch your foot, then your mouth!', ['foot', 'eye', 'mouth', 'hand'], [0, 2])], c: c1(), a: act('영어로 듣고, 얼른 손을 대요', [['Touch your nose!', '👃', '코에 손을 대요'], ['Touch your ears!', '👂', '두 귀에 손을 대요'], ['Touch your foot!', '🦶', '발에 손을 대요'], ['Open your mouth!', '👄', '입을 크게 벌려요']]),
+      y: [yn('👂', "It's an ear.", true), yn('✋', "It's a foot.", false, "It's a hand."), yn('👃', "It's a nose.", true)], m: D() + '와 몸 짚기 놀이를 해요.<br>' + D() + '가 <b>"Touch your nose!"</b> 하면 얼른 손을 대요.<br>점점 빨리 말해 봐요!' }),
+    2: () => ({ o: open('w4b', '"banana"를 천천히 말하면 손뼉을 몇 번 칠까요?', 'img:banana', ['세 번', '한 번', '다섯 번'], '<b>ba · na · na</b>, 세 번이에요! 오늘은 낱말을 손뼉으로 나눠 봐요.', 1), w: ['finger', 'tooth', 'tongue', 'leg'],
+      g: [clap('nose', 'nose'), clap('finger', 'fin-ger'), clap('banana', 'ba-na-na'), clap('spider', 'spi-der'), clap('caterpillar', 'cat-er-pil-lar'), clap('yellow', 'yel-low')], c: ch('손뼉 챈트예요. 마디마다 손뼉을 쳐요', [['Nose! Nose! One clap!', '👃'], ['Finger! Finger! Two claps!', '☝️'], ['Banana! Banana! Three claps!', 'img:banana'], ['Caterpillar! Four claps!', 'img:cater']]),
+      a: act('영어로 듣고, 몸으로 해 봐요', [['Show me your finger!', '☝️', '손가락을 들어 보여요'], ['Show me your teeth!', '🦷', '이를 보이며 "이~" 해요'], ['Stick out your tongue!', '👅', '혀를 쏙 내밀어요']]), r: ['one', 'two', 'three', 'four', 'five'], m: '우리 가족의 이름을 손뼉으로 나눠 봐요.<br>이름을 천천히 말하며 마디마다 손뼉을 쳐요.<br>누구의 이름이 가장 많이 치나요?' }),
+    3: () => ({ o: open('w4c', '"나는 눈으로 봐요"는 영어로 어떤 소리일까요?', '👁️', ['I see with my eyes!', 'I eat with my mouth!', 'Blast off!'], '<b>"I see with my eyes!"</b> 예요. 코로는 냄새를 맡고, 귀로는 들어요.'), w: [words('눌러서 들어 봐요', [A('see', '👁️'), A('hear', '👂'), A('smell', '👃'), A('eat', '👄')])],
+      h: [rid('ear', ['eye', 'nose', 'foot'], 'I hear with my ears.', '무엇으로 하는 일인지 듣고 골라요'), rid('nose', ['ear', 'hand', 'foot'], 'I smell with my nose.', '무엇으로 하는 일인지 듣고 골라요'), rid('mouth', ['eye', 'ear', 'hand'], 'Yum! I eat with my mouth.', '무엇으로 하는 일인지 듣고 골라요')], c: [five()],
+      a: act('"Captain says"가 있을 때만 움직여요', [['Captain says: touch your nose!', '🧭', '대장이 말했어요. 코에 손을 대요'], ['Captain says: stomp your feet!', '🧭', '대장이 말했어요. 발을 굴러요'], ['Touch your ears!', '❓', '"Captain says"가 없었어요. 움직이면 안 돼요!'], ['Captain says: clap your hands!', '🧭', '대장이 말했어요. 손뼉을 쳐요'], ['Open your mouth!', '❓', '"Captain says"가 없었어요. 가만히 있어요!']]),
+      s: [say('대장이 되어서 말해요', '🧭', ['Captain says:', 'Touch your nose!'])], p: [seq('Eye, ear, mouth!', ['eye', 'ear', 'mouth', 'foot'], [0, 1, 2])], y: [yn('👁️', 'I see with my eyes.', true), yn('🦶', 'I eat with my feet.', false, 'I walk with my feet.')], m: '내가 탐험대장이 돼요. ' + D() + '에게 명령을 내려요.<br><b>"Captain says: touch your nose!"</b><br>"Captain says"를 빼고 말해서 속여 봐요!' }),
+    4: () => ({ o: open('w4d', '늦잠 자는 개구리를 깨워요. 영어로 어떻게 말할까요?', 'img:frog', ['Wake up!', 'Good night!', 'Stop!'], '<b>"Wake up!"</b> 은 "일어나!"라는 말이에요. 몸을 하나씩 깨워 볼까요?'),
+      t: [page('🌞', ['Wake up, little frog!', 'Zzz… zzz…'], '일어나, 꼬마 개구리야! 쿨쿨…'), page('👀', ['Good morning, eyes!', 'Blink, blink!'], '안녕, 눈아! 깜빡깜빡!'), pickQ('eye', ['nose', 'ear', 'foot'], '가장 먼저 깨어난 것은 무엇이었나요?', 'Good morning, eyes!'), page('✋', ['Good morning, hands!', 'Clap, clap!'], '안녕, 손아! 짝짝!'), page('🦶', ['Good morning, feet!', 'Stomp, stomp!'], '안녕, 발아! 쿵쿵!'), pickQ('foot', ['hand', 'mouth', 'ear'], '"쿵쿵" 한 것은 무엇이었나요? 듣고 골라요', 'Good morning, feet! Stomp, stomp!'), page('👄', ['Good morning, mouth!', 'Ribbit… ribbit… RIBBIT!'], '안녕, 입아! 개굴… 개굴… 개굴!'), page('img:frog', ["I'm awake!", 'Good morning, everyone!'], '나 일어났어! 모두 안녕!')],
+      s: [say('아침 인사를 해요', '🌞', ['Wake up!', 'Good morning!'])], r: ['eye', 'hand', 'foot', 'mouth'], q: [clap('mouth', 'mouth')], a: act('꼬마 개구리처럼 몸을 깨워요', [['Blink your eyes!', '👀', '눈을 깜빡깜빡해요'], ['Clap your hands!', '👏', '손뼉을 쳐요'], ['Stomp your feet!', '🦶', '발을 굴러요'], ['Good morning!', '🌞', '큰 소리로 인사해요']]),
+      m: '내일 아침에 ' + D() + '를 영어로 깨워 줘요.<br><b>"Wake up!"</b> <b>"Good morning!"</b><br>눈, 손, 발을 하나씩 깨워요.' }),
+    5: () => ({ o: open('w4e', '나비는 꽃꿀을 어떻게 먹을까요?', 'img:cabwhite', ['긴 빨대 같은 입으로', '뾰족한 이빨로', '앞다리로 찍어서'], null, 1), w: ['leaf', 'honey', 'nectar', 'mouth'],
+      h: [rid('caterpillar', ['bee', 'spider', 'butterfly'], 'I eat leaves. Munch, munch!', '무엇을 먹는지 듣고, 누구인지 골라요'), rid('bee', ['caterpillar', 'spider', 'ant'], 'I make honey. Buzz, buzz!', '잘 듣고, 누구인지 골라요')], s: [say('애벌레에게 물어봐요', 'img:cater', ['What do you eat?', 'I eat leaves.']), say('이번에는 나비예요', 'img:cabwhite', ['What do you drink?', 'I drink nectar.'])],
+      v: rev('w4e', 0, 'img:cabwhite', '나비의 입은 돌돌 말린 긴 빨대 같아요. 그 입으로 꽃꿀, <b>nectar</b>를 빨아 먹어요. 애벌레의 입은 잎을 씹어 먹기 좋게 생겼어요. 같은 나비인데도 자라면서 입이 달라져요.'), y: [yn('img:bee', 'A bee makes honey.', true), yn('img:cabwhite', 'A butterfly eats leaves.', false, 'A butterfly drinks nectar.'), yn('img:cater', 'A caterpillar eats leaves.', true)],
+      r: [rid('spider', ['ant', 'bee', 'caterpillar'], 'I have eight legs. I make a web. Who am I?')], a: act('먹는 흉내를 내 봐요', [['Munch, munch, munch!', 'img:cater', '애벌레처럼 잎을 갉아 먹어요'], ['Sip, sip, sip!', 'img:nectar', '나비처럼 꿀을 쪽 빨아 먹어요']]), m: '밥을 먹을 때 ' + D() + '에게 물어봐요.<br><b>"What do you eat?"</b><br>먹으면서 어떤 소리가 나는지 영어로 흉내 내요. <b>"Munch, munch!"</b>' }),
+    6: () => ({ w: B6, r: ['one', 'two', 'three', 'four', 'five'], p: [seq('Touch your ear, then your nose, then your foot!', ['ear', 'nose', 'foot', 'hand'], [0, 1, 2]), clap('rabbit', 'rab-bit'), clap('butterfly', 'but-ter-fly')], g: [snd('foot', 'four', 'mouth', '<b>foot</b>, <b>four</b>. 바람이 새는 소리예요.'), snd('mouth', 'monkey', 'nose', '<b>mouth</b>, <b>monkey</b>. 두 입술을 꼭 다물었다가 떼요.')],
+      t: [page('🌞', ['Wake up, little frog!', 'Zzz… zzz…'], '일어나, 꼬마 개구리야!'), page('👄', ['Good morning, mouth!', 'Ribbit… ribbit… RIBBIT!'], '안녕, 입아! 개굴!'), page('img:frog', ["I'm awake!", 'Good morning, everyone!'], '나 일어났어! 모두 안녕!')], c: five() }),
+    7: () => ({ w: B6.concat(['finger', 'tongue']), s: [say('내 몸을 가리키며 말해요', '✋', ['This is my hand.', 'This is my nose.'])], c: c1(),
+      m: ['거울 앞에서 ' + D() + '와 나란히 서요.<br>한 사람이 <b>"Touch your ear!"</b> 하면 둘 다 손을 대요. 틀리면 크게 웃기!', '"Captain says" 놀이를 온 가족이 해요.<br><b>"Captain says: clap your hands!"</b><br>마지막까지 속지 않은 사람이 다음 대장이에요.'] })
+  });
+}),
+/* ---------- 5주 가족 · 과학 "물고기의 몸" ---------- */
+week(5, ['This is my mom', '엄마 소리, 아빠 소리', '가족 챈트', '이야기 "Where Is Baby Fish?"', '지느러미가 있어요!', '가족 놀이', '가족 소개하기'], i => {
+  const F5 = ['mom', 'dad', 'brother', 'sister', 'baby'];
+  const c1 = () => ch('가족 챈트예요. 손가락을 하나씩 펴요', [['Mom, mom, hug, hug, hug!', '👩'], ['Dad, dad, up, up, up!', '👨'], ['Sister, brother, run, run, run!', '👧'], ['Baby, baby, sleep, sleep… shh!', '👶']]);
+  const love = () => ch('사랑해 챈트예요', [['I love you, Mom!', '👩'], ['I love you, Dad!', '👨'], ['One big hug!', '🤗'], ['We are a family!', '🏠']]);
+  return day(i, {
+    1: () => ({ o: open('w5a', '"엄마"는 영어로 어떤 소리일까요?', '👩', ['Mom', 'Frog', 'Five'], '<b>Mom</b>이에요. 우리말 "엄마"처럼 입술을 다물었다 떼는 소리가 들어 있어요.'), w: F5, s: [say('가족을 소개해요', '👩', ['Who is this?', 'This is my mom.']), say('이번에는 아빠예요', '👨', ['Who is this?', 'This is my dad.'])],
+      p: [seq('Mom, dad, baby!', F5, [0, 1, 4]), seq('Sister, then brother!', ['sister', 'brother', 'mom', 'dad'], [0, 1])], c: c1(), a: act('영어로 듣고, 몸으로 해 봐요', [['Hug!', '🤗', '꼭 안아 줘요'], ['Rock the baby!', '👶', '아기를 살살 흔들어 재우는 흉내를 내요'], ['Shh! The baby is sleeping.', '🤫', '손가락을 입에 대고 조용히 해요']]),
+      y: [yn('👶', 'This is a baby.', true), yn('👨', 'This is my mom.', false, 'This is my dad.'), yn('👧', 'This is my sister.', true)], m: '가족 사진을 보며 한 사람씩 소개해요.<br><b>"This is my mom."</b> <b>"This is my dad."</b>' }),
+    2: () => ({ o: open('w5b', '"mom"과 첫소리가 같은 말은 어느 것일까요?', '👩', ['monkey', 'dog', 'tiger'], '<b>mom</b>과 <b>monkey</b>는 첫소리가 같아요. 두 입술을 다물고 "음" 하며 시작해요.'), w: ['monkey', 'moon', 'dog', 'door'],
+      g: [snd('mom', 'moon', 'door', '<b>mom</b>, <b>moon</b>. 입술을 다물고 "음".'), snd('dad', 'dog', 'monkey', '<b>dad</b>, <b>dog</b>. 혀끝을 윗니 뒤에 댔다가 떼요.'), snd('baby', 'banana', 'dog', '<b>baby</b>, <b>banana</b>. 입술을 붙였다가 터뜨려요.'), snd('duck', 'dad', 'moon', '<b>duck</b>, <b>dad</b>. 혀끝이 윗니 뒤에 닿아요.'), snd('monkey', 'mouth', 'baby', '<b>monkey</b>, <b>mouth</b>. 입술을 다물고 "음".')],
+      c: ch('첫소리 챈트를 들어 봐요', [['Monkey, moon, my, my mom!', 'img:monkey'], ['Mmm, mmm, yummy, Mom!', '👩'], ['Dog, duck, door, my dad!', '🐶'], ['Dance, dance, dance with Dad!', '👨']]), a: act('영어로 듣고, 몸으로 해 봐요', [['Climb like a monkey!', 'img:monkey', '원숭이처럼 나무를 타는 흉내를 내요'], ['Dance with Dad!', '💃', '신나게 춤을 춰요'], ['Open the door!', '🚪', '문을 여는 흉내를 내요']]), r: ['hand', 'foot', 'eye', 'ear', 'nose', 'mouth'],
+      m: '"m" 소리로 시작하는 말을 ' + D() + '와 찾아봐요.<br>mom, moon, milk, monkey…<br>우리말에서도 찾아봐요. 모자, 무지개, 물고기…' }),
+    3: () => ({ o: open('w5c', '"사랑해요"는 영어로 어떤 소리일까요?', '❤️', ['I love you!', 'Wake up!', 'Stop!'], '<b>"I love you!"</b> 예요. 오늘 가족에게 꼭 말해 줘요.'), w: [words('눌러서 들어 봐요', [A('hug', '🤗'), A('kiss', '😘'), A('love', '❤️'), A('family', '👨‍👩‍👧')])],
+      h: [rid('baby', ['mom', 'dad', 'sister'], "Waah, waah! I'm a baby!", '누가 하는 말일까요? 듣고 골라요'), rid('dad', ['mom', 'baby', 'sister'], "I'm your dad. I love you!", '누가 하는 말일까요? 듣고 골라요')], c: [love(), c1()], a: act('영어로 듣고, 몸으로 해 봐요', [['Give a big hug!', '🤗', '두 팔로 꼭 안아요'], ['Blow a kiss!', '😘', '손으로 뽀뽀를 날려요'], ['Wave to your family!', '👋', '가족에게 손을 흔들어요']]),
+      s: [say('마음을 전해요', '❤️', ['I love you, Mom!', 'I love you, too!'])], p: [missing(['mom', 'dad', 'sister', 'baby'], '가족 가운데 누가 없어졌을까요?')], y: [yn('🤗', "It's a hug.", true)], m: '가족에게 한 명씩 가서 꼭 안아 주며 말해요.<br><b>"I love you!"</b><br>들은 사람은 <b>"I love you, too!"</b>' }),
+    4: () => ({ o: open('w5d', '엄마 물고기가 아기를 찾아요. 영어로 어떻게 부를까요?', 'img:goldfish', ['Baby, where are you?', 'High five!', 'Green light!'], '<b>"Baby, where are you?"</b> 라고 불러요. 같이 찾아볼까요?'),
+      t: [page('img:goldfish', ['Baby, baby, where are you?', 'Where is my baby?'], '아가야, 어디 있니? 우리 아기 어디 있지?'), page('img:lilypad', ['Are you there, baby?', 'Ribbit! No, no, no!'], '아가야, 거기 있니? 개굴! 아니야!'), pickQ('frog', ['fish', 'snail', 'turtle'], '누구였을까요? 소리를 듣고 골라요', 'Ribbit! No, no, no!'), page('img:stones', ['Are you there, baby?', "No… I'm… slow…"], '아가야, 거기 있니? 아니… 나는… 느려…'), pickQ('snail', ['frog', 'bee', 'rabbit'], '누구였을까요? 듣고 골라요', "No… I'm… slow… I'm a snail."), page('img:pondturtle', ['Are you there, baby?', 'No, I have a hard shell!'], '아가야, 거기 있니? 아니, 나는 딱딱한 등딱지가 있어!'),
+        page('img:wplant', ['Shh… shh…', 'Who is in the plants?'], '쉿… 물풀 속에 누가 있지?'), page('img:fry', ['Mom! Mom!', "I'm here!"], '엄마! 엄마! 나 여기 있어요!'), page('img:goldfish img:fry', ['My baby!', 'I love you!', 'I love you, too, Mom!'], '우리 아기! 사랑해! 나도 사랑해요, 엄마!')],
+      s: [say('엄마 물고기와 아기 물고기가 되어 말해요', 'img:goldfish', ['Where are you?', "I'm here, Mom!"])], r: ['frog', 'snail', 'turtle', 'babyfish'], a: act('이야기 속 말을 듣고, 몸으로 해 봐요', [['Swim, swim, swim!', 'img:goldfish', '물고기처럼 헤엄쳐요'], ['Hide in the plants!', 'img:wplant', '물풀 속에 숨는 흉내를 내요'], ["I'm here, Mom!", 'img:fry', '손을 번쩍 들고 나타나요']]),
+      m: '아기 물고기 찾기 놀이를 해요.<br>' + D() + '가 <b>"Baby, where are you?"</b> 하고 찾으면<br>숨어 있다가 <b>"I\'m here!"</b> 하고 나타나요.' }),
+    5: () => ({ o: open('w5e', '물고기가 앞으로 나아갈 때 힘껏 흔드는 곳은 어디일까요?', 'img:goldfish', ['꼬리지느러미', '눈', '입'], null, 1), w: ['fins', 'wings', 'legs', 'shellb'], wq: '친구를 눌러, 무엇이 있는지 영어로 들어 봐요',
+      h: [rid('fish', ['owl', 'ant', 'frog'], 'I have fins. I can swim!', '몸에 무엇이 있는지 듣고, 누구인지 골라요'), rid('snail', ['fish', 'bee', 'frog'], 'I have a shell.', '몸에 무엇이 있는지 듣고, 누구인지 골라요'), rid('owl', ['fish', 'frog', 'snail'], 'I have wings.', '몸에 무엇이 있는지 듣고, 누구인지 골라요')], s: [say('물고기가 되어서 말해요', 'img:goldfish', ['I have fins.', "I'm a fish!"])],
+      v: rev('w5e', 0, 'img:goldfish', '물고기는 꼬리지느러미를 좌우로 흔들어 앞으로 나아가요. 지느러미는 영어로 <b>fins</b>예요. 다른 지느러미는 방향을 바꾸거나 멈추거나, 몸이 뒤집히지 않게 해 줘요.'), y: [yn('img:goldfish', 'A fish has fins.', true), yn('img:koi', 'A fish has legs.', false, 'A fish has fins.'), yn('img:frog', 'A frog has legs.', true)],
+      r: [rid('babyfish', ['caterpillar', 'frog', 'owl'], "I'm small. I have fins. I'm a baby fish.")], a: act('물고기처럼 헤엄쳐요', [['Wiggle your tail!', 'img:goldfish', '엉덩이를 좌우로 흔들어요'], ['Open and close your mouth!', 'img:goldfish', '입을 뻐끔뻐끔해요'], ['Turn left! Turn right!', 'img:koi', '왼쪽으로, 오른쪽으로 돌아요']]), m: '물고기 놀이를 해요. 손바닥으로 지느러미를 만들어 흔들며 말해요.<br><b>"I have fins! I can swim!"</b>' }),
+    6: () => ({ w: F5, r: ['hand', 'foot', 'eye', 'ear', 'nose', 'mouth'], p: [seq('Dad, sister, mom!', F5, [1, 3, 0]), clap('brother', 'broth-er'), bask('One milk for the baby, two apples for Mom!', ['milk', 'apple', 'banana'], { 0: 1, 1: 2 })], g: [snd('mom', 'monkey', 'dad', '<b>mom</b>, <b>monkey</b>. 입술을 다물고 "음".'), snd('dad', 'door', 'mom', '<b>dad</b>, <b>door</b>. 혀끝이 윗니 뒤에 닿아요.')],
+      t: [page('img:goldfish', ['Baby, baby, where are you?', 'Where is my baby?'], '아가야, 어디 있니?'), page('img:fry', ['Mom! Mom!', "I'm here!"], '엄마! 나 여기 있어요!'), page('img:goldfish img:fry', ['My baby!', 'I love you!'], '우리 아기! 사랑해!')], c: love() }),
+    7: () => ({ w: F5.concat(['monkey', 'dog']), s: [say('가족을 소개해요', '👧', ['Who is this?', 'This is my sister.'])], c: c1(),
+      m: ['가족 소개 발표를 해요. 가족을 한 명씩 가리키며<br><b>"This is my mom."</b> <b>"This is my dad."</b><br>끝나면 모두 손뼉을 쳐 줘요.', '잠자기 전에 가족에게 영어로 인사해요.<br><b>"Good night! I love you!"</b>'] })
+  });
+}),
+/* ---------- 6주 음식 · 과학 "연못의 친구들" ---------- */
+week(6, ['I like apples!', '빵 소리, 우유 소리', '좋아해, 안 좋아해', '이야기 "A Picnic in the Museum"', '개구리는 무엇을 좋아할까?', '시장 놀이', '가족과 간식 시간'], i => {
+  const FD = ['apple', 'banana', 'milk', 'bread', 'egg', 'orange'];
+  const c1 = () => ch('냠냠 챈트예요. 먹는 흉내를 내며 말해요', [['Apple, apple, crunch, crunch!', 'img:f_apple'], ['Banana, banana, peel, peel!', 'img:banana'], ['Milk, milk, gulp, gulp!', '🥛'], ['Bread, bread, munch, munch!', '🍞']]);
+  const like = () => ch('좋아해 챈트예요', [['I like apples, yes, I do!', 'img:f_apple'], ['I like milk, and you?', '🥛'], ['Yum, yum, yum!', '😋'], ['Yes, me too!', '👍']]);
+  return day(i, {
+    1: () => ({ o: open('w6a', '"나는 사과를 좋아해요"는 영어로 어떤 소리일까요?', 'img:f_apple', ['I like apples!', 'Where are you?', 'Stop!'], '<b>"I like apples!"</b> 예요. 좋아하는 것을 말할 때 <b>I like</b> 로 시작해요.'), w: FD, s: [say('좋아하는 것을 말해요', 'img:f_apple', ['I like apples!', 'Yum, yum!']), say('좋아하는지 물어봐요', 'img:banana', ['Do you like bananas?', 'Yes, I do!'])],
+      p: [bask('Two eggs, please!', ['egg', 'bread', 'milk'], { 0: 2 }), bask('One milk and two apples, please!', ['milk', 'apple', 'banana'], { 0: 1, 1: 2 })], c: c1(), a: act('영어로 듣고, 먹는 흉내를 내요', [['Eat an apple!', 'img:f_apple', '사과를 아삭아삭 먹어요'], ['Drink some milk!', '🥛', '우유를 꿀꺽꿀꺽 마셔요'], ['Crack an egg!', 'img:f_egg', '달걀을 톡 깨요']]),
+      y: [yn('🥛', "It's milk.", true), yn('🍞', "It's an egg.", false, "It's bread."), yn('img:f_orange', "It's an orange.", true)], m: '냉장고를 열고 좋아하는 것을 세 가지 말해요.<br><b>"I like milk!"</b> <b>"I like eggs!"</b><br>' + D() + '도 좋아하는 것을 말해 줘요.' }),
+    2: () => ({ o: open('w6b', '"milk"와 첫소리가 같은 말은 어느 것일까요?', '🥛', ['mushroom', 'bread', 'egg'], '<b>milk</b>와 <b>mushroom</b>은 첫소리가 같아요. 지난주에 만난 "음" 소리예요.'), w: ['melon', 'mushroom', 'cookie', 'carrot'],
+      g: [snd('milk', 'melon', 'bread', '<b>milk</b>, <b>melon</b>. 입술을 다물고 "음".'), snd('bread', 'ball', 'milk', '<b>bread</b>, <b>ball</b>. 입술을 붙였다가 터뜨려요.'), snd('cookie', 'carrot', 'melon', '<b>cookie</b>, <b>carrot</b>. 목구멍 쪽에서 "크" 하고 터져요.'), snd('banana', 'bread', 'mushroom', '<b>banana</b>, <b>bread</b>. 입술이 터지는 소리예요.'), clap('carrot', 'car-rot'), clap('apple', 'ap-ple')],
+      c: ch('첫소리 챈트를 들어 봐요', [['Melon, mushroom, milk, mmm!', '🍈'], ['Bread and banana, boom, boom, boom!', '🍞'], ['Cookie, carrot, crunch, crunch!', 'img:cookie'], ['Yummy in my tummy!', '😋']]), a: act('영어로 듣고, 몸으로 해 봐요', [['Rub your tummy!', '😋', '배를 문질러요'], ['Pull up a carrot!', '🥕', '당근을 쑥 뽑는 흉내를 내요'], ['Bite a cookie!', 'img:cookie', '과자를 한 입 베어 먹어요']]), r: ['mom', 'dad', 'brother', 'sister', 'baby'],
+      m: '부엌에서 "m" 소리와 "b" 소리로 시작하는 먹을 것을 찾아봐요.<br>milk, melon… bread, banana…<br>' + D() + '와 번갈아 말해요.' }),
+    3: () => ({ o: open('w6c', '"나는 안 좋아해요"는 어느 것일까요?', '👎', ["I don't like it!", 'I like it!', 'Good morning!'], '<b>"I don\'t like it!"</b> 예요. 고개를 저으며 말해 봐요.'), w: [words('눌러서 들어 봐요', [A('yum!', '😋'), A('yuck!', '🤢'), A('I like it!', '👍'), A("I don't like it!", '👎')])],
+      h: [{ k: 'enpick', tag: 'e.listen', q: '좋아한다는 말일까요, 안 좋아한다는 말일까요?', en: "I don't like mushrooms.", o: ['👎', '👍'], a: 0 }, { k: 'enpick', tag: 'e.listen', q: '좋아한다는 말일까요, 안 좋아한다는 말일까요?', en: 'I like oranges!', o: ['👍', '👎'], a: 0 }, rid('bread', ['milk', 'egg', 'orange'], 'I like bread.', '무엇을 좋아하는지 듣고 골라요')], c: [like()],
+      a: act('좋아하면 엄지를 위로, 아니면 아래로!', [['Do you like apples?', 'img:f_apple', '좋아하면 👍, 아니면 👎'], ['Do you like carrots?', '🥕', '좋아하면 👍, 아니면 👎'], ['Do you like cookies?', 'img:cookie', '좋아하면 👍, 아니면 👎']]), s: [say('좋아하지 않는 것도 말해 봐요', '🥕', ['Do you like carrots?', "No, I don't."]), say('좋아하면 이렇게 말해요', 'img:cookie', ['Do you like cookies?', 'Yes, I do!'])],
+      p: [seq('Apple, bread, milk!', FD, [0, 3, 2]), bask('Three cookies, please!', ['cookie', 'carrot'], { 0: 3 })], m: D() + '의 좋아하는 음식을 알아맞혀요.<br><b>"Do you like mushrooms?"</b><br><b>"Yes, I do!"</b> 또는 <b>"No, I don\'t."</b>' }),
+    4: () => ({ o: open('w6d', '박물관 친구들이 소풍을 가요. 영어로 "소풍"은 어떤 소리일까요?', '🧺', ['Picnic', 'Rabbit', 'Yellow'], '<b>picnic</b>이에요. 친구들이 저마다 좋아하는 것을 가져왔어요.'),
+      t: [page('🧺', ["Let's have a picnic!", 'What do you like?'], '소풍 가자! 너는 무엇을 좋아하니?'), page('img:monkey', ['Ooh, ooh!', 'I like bananas!'], '우끼끼! 나는 바나나가 좋아!'), pickQ('banana', ['apple', 'bread', 'milk'], '원숭이가 좋아하는 것은 무엇일까요?', 'I like bananas!'), page('img:rabbit', ['Hop, hop!', 'I like carrots!'], '깡충! 나는 당근이 좋아!'), page('img:squirrel', ['Squeak, squeak!', 'I like nuts!'], '찍찍! 나는 나무 열매가 좋아!'), pickQ('nut', ['carrot', 'banana', 'egg'], '다람쥐가 좋아하는 것은 무엇일까요?', 'I like nuts!'),
+        page('img:frog', ['Ribbit! I like… I like…', 'FLIES!'], '개굴! 나는… 나는… 파리가 좋아!'), page('img:fly', ['Oh, no!', 'Bye-bye! Buzz!'], '어, 안 돼! 나 갈게! 윙!'), page('img:monkey img:rabbit img:squirrel img:frog', ['Ha, ha, ha!', 'I like picnics!'], '하하하! 나는 소풍이 좋아!')],
+      s: [say('이야기에 나온 말이에요', 'img:monkey', ['What do you like?', 'I like bananas!'])], r: ['monkey', 'rabbit', 'squirrel', 'frog'], a: act('누가 하는 말인지 흉내 내요', [['Ooh, ooh! I like bananas!', 'img:monkey', '원숭이처럼 말해요'], ['Hop, hop! I like carrots!', 'img:rabbit', '토끼처럼 뛰며 말해요'], ['Ribbit! I like flies!', 'img:frog', '혀를 쏙 내밀며 개구리처럼 말해요']]),
+      m: '인형들과 소풍 놀이를 해요. 인형마다 물어봐요.<br><b>"What do you like?"</b><br>인형 목소리로 대답해요. <b>"I like cookies!"</b>' }),
+    5: () => ({ o: open('w6e', '개구리는 어떤 먹이를 잘 알아볼까요?', 'img:frog', ['움직이는 곤충', '가만히 있는 나뭇잎', '빨간 열매'], null, 1), w: ['flies', 'leaves', 'nectar', 'carrot'], wq: '먹이를 눌러 영어로 들어 봐요',
+      h: [rid('frog', ['bee', 'snail', 'rabbit'], 'I like flies. Ribbit!', '무엇을 좋아하는지 듣고, 누구인지 골라요'), rid('bee', ['frog', 'snail', 'rabbit'], 'I like nectar. Buzz!', '무엇을 좋아하는지 듣고, 누구인지 골라요')], s: [say('개구리에게 물어봐요', 'img:frog', ['Do you like flies?', 'Yes, I do! Ribbit!']), say('꿀벌에게 물어봐요', 'img:bee', ['Do you like flies?', "No, I don't. I like nectar."])],
+      v: rev('w6e', 0, 'img:frog', '개구리는 움직이는 작은 곤충을 잘 알아보고, 끈끈한 혀를 쏙 내밀어 잡아요. 파리는 영어로 <b>flies</b>! 달팽이는 잎을, 꿀벌은 꽃꿀을 좋아해요.'), y: [yn('img:frog', 'A frog likes flies.', true), yn('img:bee', 'A bee likes flies.', false, 'A bee likes nectar.'), yn('img:snail', 'A snail likes leaves.', true)],
+      r: [rid('caterpillar', ['frog', 'bee', 'owl'], "I'm green. I like leaves. I will be a butterfly!")], a: act('연못 친구처럼 먹어요', [['Catch a fly! Zap!', 'img:frog', '혀를 쏙 내밀어 파리를 잡아요'], ['Sip the nectar!', 'img:bee', '꿀을 쪽 빨아 먹어요']]), m: '박물관의 친구들이 무엇을 좋아하는지 ' + D() + '에게 소개해요.<br><b>"A frog likes flies."</b> <b>"A snail likes leaves."</b>' }),
+    6: () => ({ w: FD, r: ['mom', 'dad', 'brother', 'sister', 'baby'], p: [bask('Three oranges and one bread, please!', ['orange', 'bread', 'egg'], { 0: 3, 1: 1 }, '시장에 왔어요! 잘 듣고 장바구니에 담아요'), bask('One melon and four eggs, please!', ['melon', 'egg', 'apple'], { 0: 1, 1: 4 }, '하나 더 사 볼까요?'), seq('Banana, egg, orange!', FD, [1, 4, 5])], g: [snd('milk', 'mom', 'bread', '<b>milk</b>, <b>mom</b>. 입술을 다물고 "음".'), snd('bread', 'baby', 'melon', '<b>bread</b>, <b>baby</b>. 입술이 터지는 소리예요.')],
+      t: [page('img:monkey', ['Ooh, ooh!', 'I like bananas!'], '나는 바나나가 좋아!'), page('img:frog', ['Ribbit! I like… I like…', 'FLIES!'], '개굴! 나는… 파리가 좋아!'), page('img:fly', ['Oh, no!', 'Bye-bye! Buzz!'], '어, 안 돼! 나 갈게!')], c: like() }),
+    7: () => ({ w: FD.concat(['cookie', 'carrot']), s: [say('좋아하는지 묻고, 대답해요', 'img:f_orange', ['Do you like oranges?', 'Yes, I do!'])], c: c1(),
+      m: ['간식 시간에 가게 놀이를 해요. 내가 손님이에요.<br><b>"One apple, please!"</b><br>받으면 <b>"Thank you!"</b>', '가족이 좋아하는 음식을 한 사람씩 물어보고, 누가 무엇을 좋아하는지 외워서 말해 봐요.<br><b>"Do you like bread?"</b>'] })
+  });
+}),
+/* ---------- 7주 움직임 · 과학 "뜨는 것과 가라앉는 것" ---------- */
+week(7, ['Can you swim?', '끝소리가 닮은 친구', '움직임 명령 놀이', '이야기 "My Ball Is in the Pond!"', '뜰까, 가라앉을까?', '움직이며 놀아요', '가족 올림픽'], i => {
+  const V6 = ['jump', 'swim', 'vfly', 'run', 'walk', 'sleep'];
+  const c1 = () => ch('연못 챈트예요. 몸으로 같이 해요', [['Jump, frog, jump! Splash!', 'img:frog'], ['Swim, fish, swim! Swish!', 'img:goldfish'], ['Fly, owl, fly! Whoosh!', 'img:owl'], ['Run, rabbit, run! Zoom!', 'img:rabbit']]);
+  const can = () => ch('할 수 있어 챈트예요', [['Can you jump? Yes, I can!', 'img:frog'], ['Can you swim? Yes, I can!', '🏊'], ["Can you fly? No, I can't!", 'img:owl'], ['But I can try! Try! Try!', '💪']]);
+  return day(i, {
+    1: () => ({ o: open('w7a', '"헤엄칠 수 있니?"는 영어로 어떤 소리일까요?', 'img:goldfish', ['Can you swim?', 'Do you like eggs?', 'Good night!'], '<b>"Can you swim?"</b> 이에요. 할 수 있으면 <b>"Yes, I can!"</b> 이라고 해요.'), w: V6, wq: '그림을 눌러 움직임의 이름을 들어 봐요', s: [say('물고기에게 물어봐요', 'img:goldfish', ['Can you swim?', 'Yes, I can!']), say('이번에는 달팽이예요', 'img:snail', ['Can you run?', "No, I can't."])],
+      p: [seq('Jump, then swim!', V6, [0, 1]), seq('Walk, run, sleep!', V6, [4, 3, 5])], c: c1(), a: act('영어로 듣고, 바로 움직여요', [['Jump!', 'img:frog', '폴짝 뛰어요'], ['Swim!', '🏊', '헤엄치는 흉내를 내요'], ['Fly!', 'img:owl', '팔을 펄럭여요'], ['Sleep!', '😴', '눈을 감고 자는 흉내를 내요']]),
+      y: [yn('img:goldfish', 'A fish can swim.', true), yn('img:snail', 'A snail can run.', false, "A snail can't run."), yn('img:owl', 'An owl can fly.', true)], m: D() + '에게 할 수 있는지 물어봐요.<br><b>"Can you jump?"</b> <b>"Can you swim?"</b><br>할 수 있다고 하면 보여 달라고 해요!' }),
+    2: () => ({ o: open('w7b', '"frog"와 끝소리가 닮은 말은 어느 것일까요?', 'img:frog', ['log', 'duck', 'tree'], '<b>frog</b>와 <b>log</b>는 끝이 닮았어요. 끝소리가 닮은 말을 찾으면 노래가 돼요.'), w: ['log', 'tree', 'truck', 'dish'],
+      g: [rhy('frog', 'log', 'tree'), rhy('bee', 'tree', 'log'), rhy('duck', 'truck', 'dish'), rhy('fish', 'dish', 'truck'), rhy('cat', 'hat', 'bee')],
+      c: ch('끝소리 챈트를 들어 봐요', [['A frog on a log!', 'img:frog'], ['A bee in a tree!', 'img:bee'], ['A duck in a truck!', 'img:f_duck'], ['A fish on a dish! Oh, no!', 'img:goldfish']]), a: act('영어로 듣고, 몸으로 해 봐요', [['Sit like a frog on a log!', 'img:log', '통나무 위의 개구리처럼 앉아요'], ['Stand like a tree!', 'img:tree', '나무처럼 팔을 펴고 서요'], ['Drive the truck! Beep, beep!', '🚚', '트럭을 운전하는 흉내를 내요']]), r: ['apple', 'banana', 'milk', 'bread', 'egg', 'orange'],
+      m: '끝소리가 닮은 우리말도 찾아봐요.<br>"개구리, 너구리, 잠자리"처럼요.<br>' + D() + '와 번갈아 하나씩 말해요.' }),
+    3: () => ({ o: open('w7c', '아주 빨리 달리라는 말은 어느 것일까요?', '🏃', ['Run fast!', 'Walk slowly.', 'Sleep.'], '<b>"Run fast!"</b> 예요. <b>fast</b>는 빠르게, <b>slowly</b>는 느리게예요.'), w: [words('눌러서 들어 봐요', [A('fast!', 'img:rabbit'), A('slowly…', 'img:snail'), A('up!', '⬆️'), A('down!', '⬇️')])],
+      h: [rid('rabbit', ['snail', 'turtle', 'caterpillar'], 'I can run fast!', '누구일까요? 듣고 골라요'), rid('snail', ['rabbit', 'bee', 'fox'], 'I go… very… slowly.', '누구일까요? 듣고 골라요'), rid('owl', ['fish', 'rabbit', 'snail'], 'I can fly at night.', '누구일까요? 듣고 골라요')], c: [can()],
+      a: act('빠르게, 느리게! 잘 듣고 움직여요', [['Walk slowly…', 'img:snail', '아주 천천히 걸어요'], ['Run fast!', 'img:rabbit', '제자리에서 빠르게 달려요'], ['Jump up!', '⬆️', '높이 뛰어올라요'], ['Sit down!', '⬇️', '앉아요'], ['Stand up!', '⬆️', '일어나요']]), s: [say('나도 할 수 있어요', '💪', ['Can you jump?', 'Yes, I can! Look!'])], p: [seq('Run, jump, fly!', V6, [3, 0, 2]), clap('monkey', 'mon-key')],
+      y: [yn('img:penguin', 'A penguin can fly.', false, "A penguin can't fly."), yn('img:penguin', 'A penguin can swim.', true)], m: '명령 놀이를 해요. ' + D() + '가 <b>"Run fast!"</b> <b>"Walk slowly!"</b> 하면 그대로 움직여요.<br>다음에는 내가 명령해요.' }),
+    4: () => ({ o: open('w7d', '공이 연못에 빠졌어요. 도와 달라고 할 때 영어로 어떻게 말할까요?', 'img:f_ball', ['Can you help me?', 'I like picnics!', 'Blast off!'], '<b>"Can you help me?"</b> 예요. 누가 도와줄 수 있을까요?'),
+      t: [page('img:f_ball', ['Oh, no! My ball!', 'It is in the pond!'], '어, 안 돼! 내 공! 연못에 빠졌어!'), page('img:rabbit', ['Can you help me, rabbit?', "I can run. I can't get it. Sorry!"], '토끼야, 도와줄래? 나는 달릴 수 있어. 공은 못 꺼내. 미안!'), pickQ('run', ['swim', 'vfly', 'sleep'], '토끼가 할 수 있는 것은 무엇일까요?', 'I can run!'), page('img:owl', ['Can you help me, owl?', "I can fly. I can't get it. Sorry!"], '부엉이야, 도와줄래? 나는 날 수 있어. 공은 못 꺼내. 미안!'), pickQ('vfly', ['swim', 'run', 'sleep'], '부엉이가 할 수 있는 것은 무엇일까요?', 'I can fly!'),
+        page('img:snail', ['Can you help me, snail?', 'I can… go… slowly. Sorry!'], '달팽이야, 도와줄래? 나는… 천천히… 갈 수 있어. 미안!'), page('img:pondturtle', ['I can swim!', 'Swish, swish, swish!'], '나는 헤엄칠 수 있어! 휙휙휙!'), page('img:pondturtle img:f_ball', ['Here is your ball!', 'Thank you, turtle!'], '여기 네 공이야! 고마워, 거북아!')],
+      s: [say('도와 달라고 말해 봐요', 'img:pondturtle', ['Can you help me?', 'Yes, I can!'])], r: ['rabbit', 'owl', 'snail', 'turtle'], q: [yn('img:pondturtle', 'The turtle can swim.', true)], a: act('이야기 속 친구가 되어 봐요', [['I can run!', 'img:rabbit', '달리는 흉내를 내요'], ['I can fly!', 'img:owl', '나는 흉내를 내요'], ['I can swim!', 'img:pondturtle', '헤엄치는 흉내를 내요']]),
+      m: '오늘 집에서 도움이 필요할 때 영어로 말해 봐요.<br><b>"Can you help me?"</b><br>도와주면 꼭 <b>"Thank you!"</b>' }),
+    5: () => ({ o: open('w7e', '마른 나무토막을 물에 넣으면 어떻게 될까요?', 'img:f_wood', ['물에 떠요', '바닥에 가라앉아요'], null, 1), w: [A('It floats!', 'img:f_duck'), A('It sinks!', 'img:f_stone'), 'wood', 'key'], wq: '그림을 눌러 들어 봐요. 뜨면 floats, 가라앉으면 sinks!',
+      h: [rid('stone', ['duck', 'leaf', 'wood'], 'It sinks! Down, down, down.', '물에 넣으면 어떻게 되는지 듣고, 무엇인지 골라요'), rid('duck', ['stone', 'key'], 'It floats on the water!', '물에 넣으면 어떻게 되는지 듣고, 무엇인지 골라요')], s: [say('물에 넣어 보고 말해요', 'img:f_wood', ['Does it float?', 'Yes! It floats!'])],
+      v: rev('w7e', 0, 'img:f_wood', '마른 나무토막은 물에 떠요. <b>It floats!</b> 돌과 쇠 열쇠는 가라앉아요. <b>It sinks!</b> 크다고 꼭 가라앉는 것은 아니에요. 무엇으로 만들어졌는지, 속이 비었는지에 따라 달라져요.'), y: [yn('img:f_stone', 'A stone sinks.', true), yn('img:f_key', 'A key floats.', false, 'A key sinks.'), yn('img:f_leaf', 'A leaf floats.', true)],
+      p: [{ k: 'sort', tag: 'e.listen', q: '물에 뜨는 것과 가라앉는 것으로 나눠요', bins: ['⬆️ floats', '⬇️ sinks'], items: [['img:f_duck', 0, 'duck'], ['img:f_stone', 1, 'stone'], ['img:f_wood', 0, 'wood'], ['img:f_key', 1, 'key'], ['img:f_leaf', 0, 'leaf'], ['img:f_coin', 1, 'coin']] }], r: [rid('boat', ['stone', 'key', 'car'], 'I float on the sea. People ride on me.')],
+      a: act('떠 있는 것과 가라앉는 것이 되어 봐요', [['Float like a leaf…', 'img:f_leaf', '두 팔을 벌리고 살랑살랑 흔들려요'], ['Sink like a stone!', 'img:f_stone', '천천히 주저앉아요']]), m: D() + '와 대야에 물을 받아 실험해 봐요.<br>물건을 하나씩 넣기 전에 먼저 예상해요.<br><b>"It floats!"</b> 아니면 <b>"It sinks!"</b>' }),
+    6: () => ({ w: V6, r: ['apple', 'banana', 'milk', 'bread', 'egg', 'orange'], p: [seq('Swim, fly, jump!', V6, [1, 2, 0]), seq('Sleep, walk, run!', V6, [5, 4, 3]), cnt('img:f_duck', 5, 'ducks')], g: [rhy('log', 'frog', 'dish'), rhy('tree', 'bee', 'duck')],
+      t: [page('img:f_ball', ['Oh, no! My ball!', 'It is in the pond!'], '어, 안 돼! 공이 연못에 빠졌어!'), page('img:pondturtle', ['I can swim!', 'Swish, swish, swish!'], '나는 헤엄칠 수 있어!'), page('img:pondturtle img:f_ball', ['Here is your ball!', 'Thank you, turtle!'], '여기 네 공이야! 고마워, 거북아!')], c: can() }),
+    7: () => ({ w: V6, s: [say('할 수 있는지 묻고, 대답해요', '🏊', ['Can you swim?', 'Yes, I can!'])], c: c1(),
+      m: ['가족 올림픽을 열어요! 한 사람씩 도전해요.<br><b>"Can you jump?"</b> <b>"Yes, I can!"</b><br>한 발로 서기, 높이 뛰기, 천천히 걷기를 해 봐요.', '동물 흉내 맞히기를 해요. 내가 동물처럼 움직이면 ' + D() + '가 맞혀요.<br><b>"I can jump! Who am I?"</b>'] })
+  });
+}),
+/* 8~13주 */
+...EngWeeks2({ W, A, pickQ, yn, say, missing, page, words, open, ch, act, rid, snd, rhy, color, bask, clap, seq, cnt, size, sz, ord, rev, D, week, day })
+  ]);
+};
+EngWeeks.T = ['', '박물관 친구', '색', '수 1~5', '몸', '가족', '음식', '움직임', '장난감', '날씨', '바다 친구와 크기', '옷', '수와 모양', '영어 잔치'];
+EngWeeks.E = ['', '🐸', '🎨', '🖐️', '👃', '👨‍👩‍👧', '🍎', '🏃', '🚗', '🌤️', '🐳', '🧢', '⭐', '🎉'];
+
 /* ================= 영어 (정규 과목, 2026-12-06) =================
-   · 1주차 7일: 닷새가 다섯 줄기(만나서 말하기 · 소리 놀이 · 노래와 몸 · 이야기 듣기 · 다시 만나기) + 놀이 날 + 가족 미션 날
-   · 진도는 다른 과목과 따로 센다: S.en = { cur: 지금 영어 일차, done: { 일차: 별 }, dd: { 일차: 처음 마친 날 } }
+   · 한 주 7일: 닷새가 다섯 줄기(만나서 말하기 · 소리 놀이 · 노래와 몸 · 이야기 듣기 · 다시 만나기) + 놀이 날 + 가족 미션 날. 1주는 이 파일, 2~13주는 english_weeks.js · english_weeks2.js
+   · 기록은 다른 과목과 따로 적는다: S.en = { cur: 지금 영어 일차, done: { 일차: 별 }, dd: { 일차: 처음 마친 날 } }
+   · 주차는 다른 과목과 맞춘다(12/19 형님): 영어의 새 주는 수학 · 과학 · 국어가 그 주에 들어가면 열린다. 영어가 뒤처지면 같은 날 다음 편을 이어서 할 수 있다. 아빠 화면에서 "따로"로 바꿀 수 있다(S.esync = 0)
    · 하루치를 마치고 날이 바뀌면 다음 일차로 넘어간다. 준비된 내용을 다 하면 "다시 하기"로 골라서 한다.
    · 소리는 기기에 들어 있는 영어 목소리(EN, sian_steps.js)를 쓴다. 영어 목소리가 없는 기기에서는 탐험권 조건에서 영어를 뺀다.
    · 단계는 내용을 바꾸지 않고 도움만 바꾼다: S.enh = 0 많이(보기 2개) · 1 보통(3개) · 2 적게(4개)
@@ -11214,7 +11835,7 @@ const Eng = (() => {
   const pickQ = (w, pool, q, en) => { const o = [w].concat(sample(pool.filter(x => x !== w), nOpt() - 1)); return { k: 'enpick', tag: 'e.listen', q: q || '잘 듣고, 들은 것을 골라요', en: en || W[w].en, o: o.map(x => W[x].v), a: 0 }; };
   const yn = (v, en, ok, fix) => ({ k: 'enyn', tag: 'e.yn', q: '그림을 보고, 들은 말이 맞는지 골라요', v, en, ok, fix });
   const say = (q, v, lines, tip) => ({ k: 'ensay', q, v, lines, tip });
-  const same = (t, o, a, tip) => ({ k: 'ensame', tag: 'e.sound', q: '"' + W[t].en + '"' + '와 첫소리가 같은 친구를 찾아요', target: W[t], o: o.map(x => W[x]), a, tip });
+  const same = (t, o, a, tip) => ({ k: 'ensame', tag: 'e.sound', q: '"' + W[t].en + '" 하고 첫소리가 같은 친구를 찾아요', target: W[t], o: o.map(x => W[x]), a, tip });
   const missing = (list, q) => ({ k: 'enmiss', tag: 'e.memory', q: q || '없어진 친구는 누구일까요? 먼저 잘 봐 두세요', words: list.map(x => W[x]), a: rnd(list.length) });
   const page = (v, lines, ko) => ({ k: 'enpage', q: '이야기를 들어 봐요', v, lines, ko });
   const mission = (t, label, btn, v) => ({ k: 'talk', v: v || '🏠', label: label || '가족 미션', btn: btn || '해 볼게요 ✓', t });
@@ -11320,18 +11941,29 @@ const Eng = (() => {
         mission('방문 놀이를 한 번 더 해요.<br><b>"Knock, knock!"</b> — <b>"Who is it?"</b><br>이번에는 ' + S.who + '가 동물 소리를 내고, 내가 맞혀요. <b>"It\'s a frog!"</b>', '가족 미션 ②', '했어요 ✓')])
     ]) }
   ];
+  EngWeeks({ W, pickQ, yn, say, same, missing, page, mission, sec, flat }).forEach(d => DAYS.push(d));
   const LAST = DAYS.length - 1;
   const st = () => { const o = S.en || (S.en = {}); if (!o.done) o.done = {}; if (!o.dd) o.dd = {}; o.cur = clamp(Math.round(Number(o.cur)) || 1, 1, LAST); return o; };
-  function cur() {                                           // 마친 다음 날이 되면 저절로 다음 일차로
-    const o = st(); if (o.done[o.cur] && o.dd[o.cur] && o.dd[o.cur] !== today() && o.cur < LAST) { o.cur++; save(); }
-    return o.cur;
+  /* 다른 과목이 와 있는 날: 홈에 나오는 날과, 마친 날 가운데 가장 뒤의 다음 날 (지도에서 앞날로 돌아가도 줄지 않게) */
+  const lastDone = () => Object.keys(S.done).map(Number).filter(d => d <= LAST_OPEN && dayDone(d)).reduce((a, b) => Math.max(a, b), 0);
+  const top = () => { const m = lastDone(); return clamp(Math.max(S.cur || 1, m ? (S.doneDate[m] === today() ? m : m + 1) : 1), 1, LAST_OPEN); };
+  const sync = () => S.esync !== 0;
+  const cap = () => sync() ? Math.min(LAST, weekOf(top()) * 7) : LAST;          // 여기까지 열려 있다: 다른 과목이 있는 주의 끝날
+  function cur() {                                           // 마친 다음 날이 되면 저절로 다음 일차로 (열려 있는 주 안에서)
+    const o = st(), c = cap(), was = o.cur; while (o.done[o.cur] && o.dd[o.cur] !== today() && o.cur < c) o.cur++;
+    if (o.cur !== was) save(); return o.cur;
   }
+  const wait = () => { const n = cur(), o = st(); return n < LAST && !!o.done[n] && o.dd[n] !== today() && n >= cap(); };   // 이번 주 영어를 다 하고, 다른 과목이 다음 주로 넘어가기를 기다리는 중
+  const canNext = () => { const n = cur(); return !!st().done[n] && n < Math.min(cap(), sync() ? top() : LAST); };        // 오늘 것을 마쳤는데 다른 과목보다 뒤에 있다 → 이어서 한 편 더
+  const next = () => { if (canNext()) { st().cur++; save(); } return st().cur; };
   const over = () => { const o = st(); return o.cur >= LAST && !!o.done[LAST] && o.dd[LAST] !== today(); };   // 준비된 내용을 다 했다 (오늘 마친 날은 빼고)
   const voiceOk = () => { try { return EN.has; } catch (e) { return true; } };
-  const need = () => voiceOk() && !over();                   // 오늘 탐험권 조건에 영어가 들어가는가
+  const need = () => voiceOk() && !over() && !wait();        // 오늘 탐험권 조건에 영어가 들어가는가 (기다리는 날에는 빠진다)
+  const left = () => LAST - Object.keys(st().done).map(Number).reduce((a, b) => Math.max(a, b), 0);   // 아직 안 한 내용이 며칠치 남았나
+  const peek = n => { const l = steps(n), k = []; l.forEach(s => { if (s.sec && k.indexOf(s.sec) < 0) k.push(s.sec); }); return { n: l.length, kinds: k }; };
   function steps(n) { const d = DAYS[n]; if (!d) throw new Error('아직 준비 중인 영어 탐험이에요'); return d.steps(); }
   return {
-    LAST, cur, over, need, voiceOk, steps,
+    LAST, cur, over, wait, canNext, next, cap, top, sync, left, peek, need, voiceOk, steps,
     title: n => (DAYS[n] || { t: '준비 중' }).t, strand: n => (DAYS[n] || { strand: '' }).strand,
     stars: n => st().done[n] || 0, rec: () => st().done, nDone: () => Object.keys(st().done).length,
     mark(n) { const o = st(); if (!o.dd[n]) o.dd[n] = today(); },
@@ -11385,6 +12017,7 @@ Object.assign(TIPS, {
   enpick: '소리만 듣고 고르는 문제예요. 🔊 를 누르면 다시, 한 번 더 누르면 천천히 들려요. 답을 알려 주기보다 다시 듣게 해 주세요.',
   ensay: '발음을 고쳐 주지 않아도 괜찮아요. 소리 내어 따라 한 것만으로 충분합니다. 같이 말해 주면 더 좋아요.',
   ensame: '낱말의 첫소리에만 귀를 기울이는 놀이예요. 글자 이름(비, 에프)은 아직 말해 주지 않아도 됩니다.',
+  'e.rhyme': '낱말의 끝소리에 귀를 기울이는 놀이예요. cat, hat 처럼 끝이 닮은 말을 이어서 말해 주면 잘 들려요.',
   enyn: '그림과 들은 말이 맞으면 Yes, 다르면 No 예요. 틀렸을 때는 바른 문장을 한 번 더 들려줍니다.',
   enchant: '박자에 맞춰 손뼉을 치며 같이 말해 주세요. 뜻을 다 몰라도 리듬으로 익히는 활동이에요.',
   endo: '영어로 듣고 몸으로 하는 활동이에요. 못 알아들으면 "도와줘요"를 누르기 전에 몸짓으로 먼저 보여 주세요.',
@@ -11392,27 +12025,40 @@ Object.assign(TIPS, {
   enpage: '이야기는 뜻을 하나하나 풀어 주지 않아도 됩니다. 같은 말이 되풀이되니 그림과 소리로 짐작하게 두세요.'
 });
 
-/* ---------- 영어 탐험 고르기 (다시 하기) ---------- */
+/* ---------- 영어 탐험 고르기 (다시 하기): 주마다 접었다 펼친다 ---------- */
 function EngMenu() {
-  const r = screen('emenu s-e'), n = Eng.cur();
-  r.append(back(), el('h2', '', '🔤 영어 탐험'), el('p', 'sub', Eng.over() ? '준비된 영어 탐험 ' + Eng.LAST + '일을 모두 마쳤어요! 다음 탐험을 준비하고 있어요. 그동안 다시 하고 싶은 날을 골라 봐요.' : '마친 날은 다시 할 수 있어요.'));
-  for (let i = 1; i <= Eng.LAST; i++) {
-    const got = Eng.stars(i), open = i <= n || !!got, b = el('button', 'mrow' + (i === n ? ' cur' : '') + (got ? ' full' : ''), '<b>' + i + '일째<small>' + Eng.strand(i) + '</small></b><span>🔤 ' + Eng.title(i) + '</span><em>' + (got ? '⭐'.repeat(got) : open ? '시작 ▶' : '🔒') + '</em>');
-    if (open) b.onclick = () => runSession(i, 'e'); else b.disabled = true;
-    r.append(b);
+  const r = screen('emenu s-e'), n = Eng.cur(), cap = Math.max(Eng.cap(), n), nw = weekOf(n), open = {}; open[nw] = 1;
+  r.append(back(), el('h2', '', '🔤 영어 탐험'), el('p', 'sub', Eng.over() ? '준비된 영어 탐험 ' + Eng.LAST + '일을 모두 마쳤어요! 다시 하고 싶은 날을 골라 봐요.'
+    : Eng.wait() ? '🎉 ' + nw + '주 영어를 다 했어요! 수학 · 과학 · 국어가 ' + (nw + 1) + '주로 넘어가면 영어도 같이 열려요. 그동안 다시 하고 싶은 날을 골라 봐요.' : '주를 누르면 날들이 펼쳐져요. 마친 날은 다시 할 수 있어요.'));
+  for (let w = 1; w <= Math.ceil(Eng.LAST / 7); w++) {
+    const first = w * 7 - 6, lock = first > cap && !Eng.stars(first); let wd = 0; for (let d = first; d < first + 7; d++) if (Eng.stars(d)) wd++;
+    const wb = el('button', 'mwkb' + (w === nw ? ' cur' : '') + (wd === 7 ? ' full' : ''), '<i>' + EngWeeks.E[w] + '</i><b>' + w + '주 · ' + EngWeeks.T[w] + '</b><em>' + (lock ? '🔒' : wd + ' / 7') + '</em>'), box = el('div', 'mdays');
+    const fill = () => {
+      box.innerHTML = ''; if (!open[w]) return;
+      for (let i = first; i < first + 7; i++) {
+        const got = Eng.stars(i), can = i <= n || !!got, b = el('button', 'mrow' + (i === n ? ' cur' : '') + (got ? ' full' : ''), '<b>' + i + '일째<small>' + Eng.strand(i) + '</small></b><span>🔤 ' + Eng.title(i) + '</span><em>' + (got ? '⭐'.repeat(got) : can ? '시작 ▶' : '🔒') + '</em>');
+        if (can) b.onclick = () => runSession(i, 'e'); else b.disabled = true;
+        box.append(b);
+      }
+    };
+    if (lock) wb.disabled = true; else wb.onclick = () => { open[w] = !open[w]; wb.classList.toggle('open', !!open[w]); fill(); };
+    if (open[w]) wb.classList.add('open');
+    r.append(wb, box); fill();
   }
 }
 
 /* ---------- 아빠 화면 · 학습 관리의 영어 칸 ---------- */
 function masterEng(sec, re) {
-  const box = el('div', ''), ds = mSel(Array.from({ length: Eng.LAST }, (_, i) => [i + 1, (i + 1) + '일째 · ' + Eng.title(i + 1) + (Eng.stars(i + 1) ? ' (마침)' : '')])); ds.value = Eng.cur();
+  const box = el('div', ''), ds = mSel(Array.from({ length: Eng.LAST }, (_, i) => [i + 1, (i + 1) + '일째 · ' + weekOf(i + 1) + '주 ' + Eng.title(i + 1) + (Eng.stars(i + 1) ? ' (마침)' : '')])); ds.value = Eng.cur();
   ds.onchange = () => { Eng.set(ds.value); alog('영어를 ' + ds.value + '일째로 바꿈'); save(); re(); };
+  const ys = mSel([[1, '다른 과목과 같은 주로 (같이 열림)'], [0, '따로 (마치면 바로 다음 날로)']]); ys.value = Eng.sync() ? 1 : 0;
+  ys.onchange = () => { S.esync = Number(ys.value); alog('영어 진도를 ' + (S.esync ? '다른 과목과 같이' : '따로') + ' 가도록 바꿈'); save(); re(); };
   const hs = mSel([[0, '많이 (그림 2장 가운데 고르기)'], [1, '보통 (3장)'], [2, '적게 (4장)']]); hs.value = S.enh === 0 || S.enh === 2 ? S.enh : 1;
   hs.onchange = () => { S.enh = Number(hs.value); alog('영어 도움 수준을 바꿈'); save(); re(); };
   const ok = Eng.voiceOk(), hear = mBtn('🔊 영어 목소리 들어 보기', () => { try { EN.say("Hello! What's this? It's a frog."); } catch (e) {} });
-  box.append(mLine('홈 화면에 나오는 영어 일차', ds), mLine('듣고 고르기 도움', hs), mLine(hear),
+  box.append(mLine('홈 화면에 나오는 영어 일차', ds), mLine('영어 주차', ys), mLine('듣고 고르기 도움', hs), mLine(hear),
     el('p', 'sub', (ok ? '✅ 이 기기의 영어 목소리: <b>' + EN.name + '</b>.' : '⚠️ 이 기기에서 영어 목소리를 찾지 못했어요. 영어 소리가 나지 않으므로, 이 기기에서는 <b>학습 · 게임 탐험권 조건에서 영어를 뺍니다</b>(수학 · 과학 · 국어만 하면 받음).') + ' 영어는 기기에 들어 있는 목소리로 읽어 주기 때문에 기기마다 소리가 다릅니다. "들어 보기"로 확인해 주세요.'),
-    el('p', 'sub', '영어는 다른 과목과 진도를 따로 셉니다(지금 준비된 내용 ' + Eng.LAST + '일). 하루치는 10~15분이고, 단계에 따라 내용이 바뀌지 않고 도움만 달라집니다. 따라 말하기의 녹음은 이 기기 안에서만 쓰고 어디로도 보내지 않습니다. 준비된 내용을 모두 마친 뒤에는 학습 탐험권 조건에서 영어가 빠지고, 다시 하기만 할 수 있습니다. 영어 게임은 그 뒤에도 게임 탐험권 조건에 들어갑니다.'));
+    el('p', 'sub', '영어도 다른 과목과 같은 13주(' + Eng.LAST + '일)입니다. "같은 주로"이면 영어의 새 주는 수학 · 과학 · 국어가 그 주에 들어갈 때 같이 열립니다. 영어를 먼저 끝낸 날에는 탐험권 조건에서 영어가 빠지고, 영어가 뒤처져 있으면 홈에 "이어서 하기" 단추가 나와 하루에 두 편도 할 수 있습니다. 영어의 다섯째 날은 그 주의 과학 주제와 이어집니다. 하루치는 10~15분이고, 단계에 따라 내용이 바뀌지 않고 도움만 달라집니다. 따라 말하기의 녹음은 이 기기 안에서만 쓰고 어디로도 보내지 않습니다. 준비된 내용을 모두 마친 뒤에는 학습 탐험권 조건에서 영어가 빠지고, 다시 하기만 할 수 있습니다. 영어 게임은 그 뒤에도 게임 탐험권 조건에 들어갑니다.'));
   sec('🔤 영어', box);
 }
 
@@ -11437,7 +12083,20 @@ const EG = (() => {
     W('frog', 'img:frog', { s: 'f', legs: 4, snd: 'Ribbit, ribbit!' }), W('ant', 'img:ant', { legs: 6 }), W('bee', 'img:bee', { s: 'b', legs: 6, snd: 'Buzz, buzz!' }), W('owl', 'img:owl', { legs: 2, snd: 'Hoot, hoot!' }),
     W('ball', 'img:f_ball', { s: 'b' }), W('banana', 'img:banana', { s: 'b' }), W('fish', 'img:goldfish', { s: 'f' }), W('fly', 'img:fly', { s: 'f', legs: 6 }), W('spider', 'img:spider', { s: 's', legs: 8 }),
     W('whale', 'img:whale', { x: 1 }), W('crab', 'img:crab', { x: 1 }), W('shark', 'img:shark', { x: 1 }), W('penguin', 'img:penguin', { x: 1, legs: 2 }), W('rabbit', 'img:rabbit', { x: 1, legs: 4 }),
-    W('monkey', 'img:monkey', { x: 1, s: 'm' }), W('snail', 'img:snail', { x: 1, s: 's' }), W('octopus', 'img:octopus', { x: 1 }), W('squirrel', 'img:squirrel', { x: 1, s: 's' })
+    W('monkey', 'img:monkey', { x: 1, s: 'm' }), W('snail', 'img:snail', { x: 1, s: 's' }), W('octopus', 'img:octopus', { x: 1 }), W('squirrel', 'img:squirrel', { x: 1, s: 's' }),
+    /* 2~13주에 만나는 낱말 (12/19). 색과 수는 그림만 보고 이름이 하나로 정해지지 않아서 넣지 않는다 */
+    W('ladybug', 'img:ladybug', { wk: 2 }), W('caterpillar', 'img:cater', { wk: 2 }), W('butterfly', 'img:cabwhite', { wk: 2, s: 'b' }), W('leaf', 'img:f_leaf', { wk: 2 }), W('robot', '🤖', { wk: 2 }), W('goat', '🐐', { wk: 2 }),
+    W('turtle', 'img:pondturtle', { wk: 3 }), W('tiger', '🐯', { wk: 3 }), W('fox', '🦊', { wk: 3, s: 'f' }),
+    W('hand', '✋', { wk: 4 }), W('foot', '🦶', { wk: 4, s: 'f' }), W('eye', '👁️', { wk: 4 }), W('ear', '👂', { wk: 4 }), W('nose', '👃', { wk: 4 }), W('mouth', '👄', { wk: 4, s: 'm' }),
+    W('baby', '👶', { wk: 5, s: 'b' }), W('moon', '🌙', { wk: 5, s: 'm' }), W('door', '🚪', { wk: 5 }),
+    W('apple', 'img:f_apple', { wk: 6 }), W('milk', '🥛', { wk: 6, s: 'm' }), W('bread', '🍞', { wk: 6, s: 'b' }), W('egg', 'img:f_egg', { wk: 6 }), W('orange', 'img:f_orange', { wk: 6 }), W('melon', '🍈', { wk: 6, s: 'm' }), W('mushroom', 'img:mush', { wk: 6, s: 'm' }), W('cookie', 'img:cookie', { wk: 6 }), W('carrot', '🥕', { wk: 6 }),
+    W('log', 'img:log', { wk: 7 }), W('tree', 'img:tree', { wk: 7 }), W('truck', '🚚', { wk: 7 }), W('key', 'img:f_key', { wk: 7 }), W('stone', 'img:f_stone', { wk: 7 }),
+    W('car', '🚗', { wk: 8 }), W('doll', '🪆', { wk: 8 }), W('kite', '🪁', { wk: 8 }), W('train', 'img:loco', { wk: 8 }), W('cup', 'img:cup', { wk: 8 }), W('box', 'img:box', { wk: 8, s: 'b' }),
+    W('umbrella', '☂️', { wk: 9 }), W('rainbow', '🌈', { wk: 9 }), W('starfish', 'img:starfish', { wk: 9, s: 's' }), W('shell', 'img:shell', { wk: 9 }),
+    W('jellyfish', 'img:jellyfish', { wk: 10 }), W('seahorse', 'img:seahorse', { wk: 10, s: 's' }), W('sock', '🧦', { wk: 10, s: 's' }),
+    W('hat', '🧢', { wk: 11 }), W('coat', '🧥', { wk: 11 }), W('cat', '🐱', { wk: 11 }), W('boat', '⛵', { wk: 11, s: 'b' }),
+    W('star', '⭐', { wk: 12, s: 's' }), W('sandwich', '🥪', { wk: 12, s: 's' }), W('sea turtle', 'img:seaturtle', { wk: 12 }),
+    W('cake', '🎂', { wk: 13 }), W('balloon', 'img:balloon', { wk: 13, s: 'b' }), W('gift', '🎁', { wk: 13 })
   ];
   /* 그림 글자로 보여 주는 낱말: 첫소리 바구니와 "똑똑"에서만 쓴다 */
   const EXTRA = [
@@ -11540,7 +12199,7 @@ const EG = (() => {
   const basket = { id: 'ebasket', k: 'e', n: 'Sound Baskets', e: '🧺', d: '낱말을 듣고, 첫소리가 같은 친구의 바구니에 담아요.', tg: [8, 8, 8, 8, 8], nolv: 1,
     run(a, api) {
       const F = frame(this, a, api), sets = F.st === 1 ? [['b', 'f']] : F.st === 2 ? [['b', 'f'], ['s', 'm'], ['b', 's'], ['f', 'm']] : [['b', 'f', 's'], ['f', 's', 'm'], ['b', 's', 'm']];
-      const keys = sets[gDayNo() % sets.length], all = BANK.concat(EXTRA), ROUNDS = 10;
+      const keys = sets[gDayNo() % sets.length], act = pics(), all = act.concat(EXTRA.filter(x => !act.some(w => w.en === x.en))), ROUNDS = 10;
       const per = Math.ceil(ROUNDS / keys.length), words = shuffle([].concat.apply([], keys.map(k => sample(all.filter(w => w.s === k && w.en !== SOUND[k]), per)))).slice(0, ROUNDS);
       const show = el('div', 'eg-one'), bk = el('div', 'eg-bask' + (keys.length === 3 ? ' c3' : '')), cnt = {}; let i = -1, busy = true, cur = null;
       const bs = keys.map(k => { const w = by(SOUND[k]), b = el('button', '', vis(w.v) + '<b>' + w.en + '</b><em></em>'); cnt[k] = 0;
@@ -11656,7 +12315,7 @@ const EG = (() => {
 
   const LIST = [match, missing, basket, knock, times, parade];
   LIST.forEach(g => GAMES.push(g));
-  return { BANK, EXTRA, ZOO, stage, clears, week, LIST,
+  return { BANK, EXTRA, ZOO, pics, stage, clears, week, LIST,
     NOTE: { ebingo: '이름을 듣고 그림 누르기 (듣고 알아듣기)', ematch: '짝 4 · 6 · 8쌍. 2단계부터 소리 카드가 섞여요 (기억)', emiss: '그림 3~6장. 2단계부터 자리가 섞이고 보기가 어려워져요 (떠올리기)', ebasket: '바구니 둘에서 셋으로, 소리 짝이 늘어요 (첫소리 듣기)', eknock: '우는 소리 → 다리 수와 소리 → 다리 수만 (문장 듣기)', etimes: '움직임 3~4가지, 수 둘에서 넷으로 (듣고 행동하기)', eparade: '둘에서 다섯까지 이어서 듣기 (차례 기억)' } };
 })();
 
@@ -11675,7 +12334,8 @@ const TAGN = {
   'm.count': '세기', 'm.cmp': '크기 견주기', 'm.next': '수의 차례', 'm.order': '수 늘어놓기', 'm.split': '가르기', 'm.merge': '모으기', 'm.pattern': '규칙 찾기', 'm.place': '몇십 몇', 'm.two': '두 자리 계산', 'm.group': '묶어 세기', 'm.clock': '시계', 'm.catch': '식 잡기', 'm.match': '식과 답 짝 짓기', 'm.len': '길이 견주기',
   'k.word': '낱말 읽기', 'k.find': '글자판에서 찾기', 'k.build': '낱말 만들기', 'k.match': '그림과 낱말', 'k.chain': '끝말잇기', 'k.riddle': '수수께끼', 'k.sound': '흉내 내는 말', 'k.opp': '반대말', 'k.link': '이어 주는 말', 'k.order': '일의 차례', 'k.main': '중심 내용',
   's.name': '이름과 무리', 's.odd': '다른 하나 찾기', 's.food': '먹이', 's.size': '크기 예상하기', 's.home': '사는 곳', 's.two': '두 가지로 견주기', 's.guess': '예상하기',
-  'e.listen': '듣고 고르기', 'e.sound': '첫소리 찾기', 'e.yn': '맞는 말 가리기', 'e.memory': '없어진 친구 찾기', 'e.story': '이야기 차례'
+  'e.listen': '듣고 고르기', 'e.sound': '첫소리 찾기', 'e.yn': '맞는 말 가리기', 'e.memory': '없어진 친구 찾기', 'e.story': '이야기 차례',
+  'e.rhyme': '끝소리 찾기', 'e.clap': '소리 마디 세기', 'e.seq': '들은 차례대로', 'e.basket': '듣고 담기', 'e.color': '듣고 색칠', 'e.count': '영어로 세기'
 };
 const TAGICON = { m: '🔢 ', k: '📖 ', s: '🔬 ', e: '🔤 ' };
 let leaveSession = null;
@@ -11710,8 +12370,8 @@ function Home() {
     subs.append(b);
   });
   if (hasEng()) {                                          // 영어: 진도를 따로 센다. 준비된 내용을 다 하면 골라서 다시 한다
-    const n = Eng.cur(), got = Eng.stars(n), kp = Sess.get(n, 'e'), ov = Eng.over();
-    const b = el('button', 'subj s-e' + (got ? ' done' : ''), '<span class="se">' + SUBJ.e.e + '</span><span class="sn">영어</span><span class="st">' + (ov ? '다음 탐험 준비 중' : n + '일째 · ' + Eng.title(n)) + '</span><span class="sg">' + (kp ? '이어하기 ▶ <small>' + kp.i + ' / ' + kp.steps.length + '</small>' : ov ? '다시 하기 ▶' : got ? starStr(got) : '시작 ▶') + '</span>');
+    const n = Eng.cur(), got = Eng.stars(n), kp = Sess.get(n, 'e'), wt = Eng.wait(), ov = Eng.over() || wt;
+    const b = el('button', 'subj s-e' + (got && !ov ? ' done' : ''), '<span class="se">' + SUBJ.e.e + '</span><span class="sn">영어</span><span class="st">' + (wt ? weekOf(n) + '주 영어 끝! 🎉 다음 주에 또 만나요' : ov ? '다음 탐험 준비 중' : n + '일째 · ' + Eng.title(n)) + '</span><span class="sg">' + (kp ? '이어하기 ▶ <small>' + kp.i + ' / ' + kp.steps.length + '</small>' : ov ? '다시 하기 ▶' : got ? starStr(got) : '시작 ▶') + '</span>');
     b.onclick = () => { if (ov && !kp) EngMenu(); else runSession(n, 'e'); };
     subs.append(b); subs.classList.add('four');
   }
@@ -11719,6 +12379,10 @@ function Home() {
      태블릿을 가로로 두면 두 칸으로 나란히 놓여 한 화면에 다 보인다 (app2.css 끝 "태블릿") */
   const cols = el('div', 'hcols'), L = el('div', 'hcol l'), R = el('div', 'hcol r'); cols.append(L, R);
   r.append(top, cols); L.append(dc, subs);
+  if (hasEng() && Eng.canNext()) {                         // 오늘 영어를 마쳤는데 다른 과목보다 뒤에 있으면, 이어서 한 편 더 할 수 있다
+    const n = Eng.cur(), x = el('div', 'engnext s-e', '<span>🔤 오늘 영어를 했어요! 더 하고 싶으면 <b>' + (n + 1) + '일째</b>도 이어서 할 수 있어요.</span>'), b = el('button', 'btn sm', '영어 이어서 하기 ▶');
+    b.onclick = () => runSession(Eng.next(), 'e'); x.append(b); L.append(x);
+  }
   if (dayDone(d)) {
     const fin = el('div', 'fin', '<b>🎉 ' + d + '일째 학습 끝!</b>');
     if (d < LAST_OPEN) { const nb = el('button', 'btn ghost', '다음 날 미리 하기 ▶'); nb.onclick = () => { S.cur = d + 1; save(); Home(); }; fin.append(nb); }
@@ -11737,7 +12401,7 @@ function Home() {
   const mg = el('button', 'musgate', '<div class="mg1"><b>🏛️ 나만의 박물관</b><small>' + (S.pets.length ? '키우는 친구 ' + S.pets.length + '마리' + (hungry ? ' · 배고픈 친구 ' + hungry + '마리' : '') : '알을 데려와 키워 보세요') + (S.stamps[S.stamps.length - 1] !== today() ? ' · 출석 도장 받기' : '') + '</small><span>' + coin() + '</span></div>' + pic(S.pets.length ? (spOf(S.pets[0].sp).img || S.pets[0].sp) : 'mantis', 'mgp'));
   mg.style.backgroundImage = 'url(' + IMG.musbg + ')'; mg.onclick = Museum; R.append(mg);
   const nav = el('nav', 'nav');
-  [['📒', '내 도감', Dex], ['🗺️', '학습 지도', MapScreen], ['👨‍👧', S.who + ' 화면' + (bakDue() || (S.sug || []).length ? '<em class="ndot" title="확인할 것이 있어요"></em>' : ''), Parent]].forEach(n => { const b = el('button', '', '<i>' + n[0] + '</i>' + n[1]); b.onclick = n[2]; nav.append(b); });
+  [['📒', '내 도감', Dex], ['🗺️', '학습 지도', MapScreen], ['👨‍👧', S.who + ' 화면' + (bakDue() || (S.sug || []).length || lowDue().length ? '<em class="ndot" title="확인할 것이 있어요"></em>' : ''), Parent]].forEach(n => { const b = el('button', '', '<i>' + n[0] + '</i>' + n[1]); b.onclick = n[2]; nav.append(b); });
   R.append(nav);
   if (!Object.keys(S.done).length && !S.pets.length && !S.hall.length && !S.stars && !S.mile && !(S.stamps || []).length) {   // 기록이 하나도 없는 첫 화면: 예전 기록을 이어받는 길
     const im = el('div', 'firstrun', '<span>📂 전에 하던 기록이 있나요? 새 판을 받았거나 기기를 바꿨다면 백업 파일로 이어서 할 수 있어요.</span>'), ib = el('button', 'btn ghost sm', '백업 파일에서 이어받기');
@@ -11773,7 +12437,7 @@ function redoSteps(items, label) {
 /* ---------- 찍기 막기 (12/6 형님: "선택 문제에서 아무거나 누르면서 넘어가려 한다") ----------
    고르는 문제에서만 쓴다. 틀리면 잠깐 보기가 잠기고 문제를 다시 읽어 준다. 문제를 읽을 틈도 없이 누른 오답("서둘러 누름")이 이어지면
    "잠깐!" 을 띄우고 다음 몇 문제는 읽어 준 뒤에 보기를 연다. 틀린 것을 벌주지 않는다(용돈 · 별은 그대로). 기록은 S.hz 에 적어 아빠 화면에서 본다. */
-const COOL_KINDS = { choice: 1, count: 1, part: 1, odd: 1, riddle: 1, chain: 1, pattern: 1, multi: 1, ask: 1, fix: 1, coda: 1, enpick: 1, ensame: 1, enyn: 1, enmiss: 1 };
+const COOL_KINDS = { choice: 1, count: 1, part: 1, odd: 1, riddle: 1, chain: 1, pattern: 1, multi: 1, ask: 1, fix: 1, coda: 1, enpick: 1, ensame: 1, enyn: 1, enmiss: 1, encolor: 1 };
 const HZ_KEEP = 14;
 function hzNote(k, tag, late) {
   const o = S.hz || (S.hz = {}), t = o.t || (o.t = {}), dd = o.d || (o.d = {}), day = dd[today()] || (dd[today()] = {}), a = day[k] || (day[k] = [0, 0]);
@@ -11937,7 +12601,7 @@ function MapScreen() {
         box.innerHTML = ''; if (!open[w]) return;
         for (let d = first; d < first + 7; d++) {
           const n = nDone(d), b = el('button', 'mrow' + (d === S.cur ? ' cur' : '') + (n === 3 ? ' full' : ''),
-            '<b>' + d + '일째' + (dayKind(d) ? '<small>' + dayKind(d) + '</small>' : '') + '</b><span>🔢 ' + Course.title('m', d) + '<br>🔬 ' + Course.title('s', d) + '<br>📖 ' + Course.title('k', d) + '</span><em>' + '●'.repeat(n) + '○'.repeat(3 - n) + '</em>');
+            '<b>' + d + '일째' + (dayKind(d) ? '<small>' + dayKind(d) + '</small>' : '') + '</b><span>🔢 ' + Course.title('m', d) + '<br>🔬 ' + Course.title('s', d) + '<br>📖 ' + Course.title('k', d) + (hasEng() && d <= Eng.LAST ? '<br>🔤 ' + Eng.title(d) + (Eng.stars(d) ? ' ⭐' : '') : '') + '</span><em>' + '●'.repeat(n) + '○'.repeat(3 - n) + '</em>');
           b.onclick = () => { S.cur = d; save(); Home(); };
           box.append(b);
         }
@@ -11951,6 +12615,17 @@ function MapScreen() {
   const cur = r.querySelector('.mwkb.cur'); if (cur) setTimeout(() => { try { cur.scrollIntoView({ block: 'start' }); } catch (e) {} }, 30);
 }
 
+/* ---------- 남은 학습이 적으면 알린다 (12/19) ----------
+   어떤 과목이든 준비된 내용이 일주일치 아래로 남으면 홈의 아빠 화면 단추에 빨간 점이 붙고, 아빠 화면 맨 위에 알림이 뜬다.
+   "알겠어요"를 누르면 사라지고, 내용이 다 떨어지면 한 번 더 알린다. */
+const LOW_DAYS = 7;
+function lowDue(all) {
+  const last = k => Object.keys(S.done).map(Number).filter(d => d <= LAST_OPEN && S.done[d][k]).reduce((a, b) => Math.max(a, b), 0);
+  const l = ['m', 's', 'k'].map(k => [k, LAST_OPEN - last(k)]); if (hasEng()) l.push(['e', Eng.left()]);
+  const low = l.filter(x => x[1] <= LOW_DAYS); if (all) return low;
+  return low.filter(x => (S.low || {})[x[0]] !== lowKey(x));
+}
+const lowKey = x => (x[0] === 'e' ? Eng.LAST : LAST_OPEN) + (x[1] ? '' : '끝');
 /* ---------- 부모 화면 ---------- */
 function Parent(tab) {
   tab = typeof tab === 'string' ? tab : 'rep';
@@ -11960,6 +12635,11 @@ function Parent(tab) {
   const nInk = Ink.list().filter(x => x.ok && !x.fix && x.t === today()).length;
   const tabs = el('div', 'htabs ptabs'); [['rep', '기록'], ['ink', '검사함' + (nInk ? ' <small>' + nInk + '</small>' : '')], ['study', '학습 관리'], ['mus', '박물관 관리'], ['game', '게임 관리'], ['bak', '백업'], ['set', '설정']].forEach(t => { const b = el('button', t[0] === tab ? 'on' : '', t[1]); b.onclick = () => Parent(t[0]); tabs.append(b); }); r.append(tabs);
   const sec = (title, node) => { const s = el('section', 'ps'); s.append(el('h3', '', title), node); r.append(s); return s; };
+  const low = lowDue();
+  if (low.length) {                                                        // 준비된 학습이 얼마 안 남았으면 알린다
+    const w = el('div', 'bakwarn', '<span>📚 준비된 학습이 얼마 남지 않았어요: <b>' + low.map(x => SUBJ[x[0]].n + ' ' + (x[1] ? x[1] + '일치' : '다 했음')).join(' · ') + '</b>. 다음 내용을 미리 만들어 주세요.</span>');
+    const b = el('button', 'btn sm', '알겠어요'); b.onclick = () => { const o = S.low || (S.low = {}); low.forEach(x => { o[x[0]] = lowKey(x); }); save(); w.remove(); }; w.append(b); r.append(w);
+  }
   if (bakDue() && tab !== 'bak') {                                         // 파일 백업을 한 지 오래되면 알린다
     const w = el('div', 'bakwarn', '<span>💾 ' + (S.bak ? '파일 백업을 한 지 <b>' + bakAge() + '일</b>이 지났어요.' : '아직 파일 백업을 한 적이 없어요.') + ' 기기를 바꾸거나 브라우저 자료가 지워지면 기록이 사라집니다.</span>');
     const b = el('button', 'btn sm', '지금 백업'); b.onclick = () => { const n = backupFile(); if (n) { w.innerHTML = '<span>💾 <b>' + n + '</b> 파일로 저장했어요.</span>'; } else Parent('bak'); }; w.append(b); r.append(w);
@@ -12437,7 +13117,7 @@ Steps.enpick = (st, host, ctx) => {
     const b = enCard({ v: st.o[i], hide: 1 });
     b.onclick = () => {
       if (fin || b.disabled || ctx.locked) return;
-      if (i === st.a) { fin = true; b.classList.add('good'); b.insertAdjacentHTML('beforeend', '<small>' + st.en + '</small>'); EN.say(st.en); ctx.done(wrong === 0); }
+      if (i === st.a) { fin = true; b.classList.add('good'); b.insertAdjacentHTML('beforeend', '<small>' + (st.lab || st.en) + '</small>'); EN.say(st.lab || st.en); ctx.done(wrong === 0); }
       else { wrong++; b.classList.add('bad'); b.disabled = true; ctx.miss(); EN.say(st.en, true); if (wrong >= hintAt()) g.querySelectorAll('.en-card').forEach((x, k) => { if (idx[k] === st.a) x.classList.add('heard'); }); }
     };
     g.append(b);
@@ -12450,7 +13130,7 @@ Steps.enpick = (st, host, ctx) => {
    녹음은 이 기기 안에서만 하고(어디로도 보내지 않는다), 화면을 떠나면 지운다. */
 Steps.ensay = (st, host, ctx) => {
   promptHead(host, Object.assign({ vc: 'sm' }, st));
-  const lines = st.lines.map(t => el('div', 'en-line', t)); lines.forEach(l => host.append(l));
+  const lines = st.lines.map(t => el('div', 'en-line sayl', t)); lines.forEach(l => host.append(l));
   const row = el('div', 'row'), hear = el('button', 'btn', '🔊 듣기'), slow = el('button', 'btn ghost', '🐢 천천히'), ok = el('button', 'btn', '따라 말했어요 ✓'); ok.disabled = true;
   const play = s => { hear.disabled = slow.disabled = true; let i = 0; const nxt = () => { lines.forEach(l => l.classList.remove('on')); if (i >= st.lines.length) { hear.disabled = slow.disabled = false; ok.disabled = false; return; } lines[i].classList.add('on'); EN.say(st.lines[i++], s, () => setTimeout(nxt, 300)); }; nxt(); };
   hear.onclick = () => play(false); slow.onclick = () => play(true); row.append(hear, slow); host.append(row);
@@ -12491,12 +13171,12 @@ Steps.ensame = (st, host, ctx) => {
       if (fin || b.disabled) return; wig(b);
       if (armed !== i) { armed = i; cards.forEach(c => c.classList.remove('heard')); b.classList.add('heard'); EN.say(w.en); note.textContent = '이걸로 할까요? 한 번 더 누르면 정해져요.'; return; }
       if (i === st.a) { fin = true; b.classList.add('good'); EN.seq([st.target.en, w.en], null, null, 200); noteNext(host, ctx, wrong === 0, st.tip); }
-      else { wrong++; armed = -1; b.classList.remove('heard'); b.classList.add('bad'); b.disabled = true; ctx.miss(); note.textContent = '첫소리를 잘 들어 봐요.'; EN.seq([st.target.en, w.en], null, null, 200); }
+      else { wrong++; armed = -1; b.classList.remove('heard'); b.classList.add('bad'); b.disabled = true; ctx.miss(); note.textContent = st.hint || '첫소리를 잘 들어 봐요.'; EN.seq([st.target.en, w.en], null, null, 200); }
     };
     g.append(b);
   });
   const note = el('div', 'sub', '그림을 누르면 소리가 나요. 같은 그림을 한 번 더 누르면 정해져요.');
-  host.append(tg, el('div', 'en-vs', '첫소리가 같은 친구는?'), g, note);
+  host.append(tg, el('div', 'en-vs', st.vs || '첫소리가 같은 친구는?'), g, note);
   const t = setTimeout(() => EN.seq([st.target.en].concat(st.o.map(w => w.en)), i => wig(i === 0 ? tg : cards[i - 1]), null, 450), 500);
   ctx.onLeave(() => { clearTimeout(t); EN.stop(); });
 };
@@ -12905,7 +13585,8 @@ const SianGames = (() => {
   const bingo = {
     id: 'sian_bingo', k: 'e', n: 'Listen! Bingo', e: '🎯', d: '영어 이름을 듣고 그림을 눌러요. 두 줄을 만들면 빙고!',
     run(a, api) {
-      const must = ANIM.slice(0, 4), board = shuffle(must.concat(sample(ANIM.slice(4), 5))), hit = {}; let cur = -1, order = [], timer = 0, wrong = 0, playing = false, lines = 0;
+      let nw = []; try { nw = EG.pics().filter(w => w.wk > 1 && w.v.indexOf('img:') === 0).map(w => [w.v.slice(4), w.en]); } catch (e) {}   // 영어 학습에서 새로 만난 낱말도 판에 나온다
+      const must = nw.length >= 4 ? sample(nw, 4) : ANIM.slice(0, 4), board = shuffle(must.concat(sample(ANIM.concat(nw).filter(w => !must.some(m => m[1] === w[1])), 5))), hit = {}; let cur = -1, order = [], timer = 0, wrong = 0, playing = false, lines = 0;
       const top = el('div', 'bg-top'), spk = el('button', 'en-big', '🔊'), msg = el('div', 'bg-msg', '먼저 그림을 눌러 이름을 들어 봐요'), grid = el('div', 'bg-grid'), row = el('div', 'row'), start = el('button', 'btn', '준비됐어요! 시작 ▶');
       top.append(spk); a.append(msg, grid, top, row, enVoiceNote()); row.append(start); spk.style.visibility = 'hidden';
       api.onLeave(() => { clearTimeout(timer); EN.stop(); });
