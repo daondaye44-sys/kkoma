@@ -1234,6 +1234,13 @@ table.hz td,table.hz th{text-align:center;font-size:13px;white-space:nowrap}
 .mgreet .mgbub{position:relative;background:#fff;border:3px solid #ffd43b;border-radius:18px;padding:9px 14px;font-size:18px;font-weight:700;line-height:1.4;color:#5c3d00;box-shadow:0 3px 0 rgba(0,0,0,.06)}
 .mgreet .mgbub:before{content:'';position:absolute;left:-11px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:#ffd43b;border-left:0}
 @keyframes mgbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+/* 먹는 먹이 (12/24): 자세히 창 · 먹이 고르기 */
+.sdiet{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.sdiet .fk{font-size:15px;padding:4px 12px}.sdiet .fk .pimg{width:30px;height:28px;object-fit:contain}.sdiet .fk small{font-weight:600;color:#6b5d4a;margin-left:2px}
+.sdiet .btn{margin-left:6px}
+.sfood.no{opacity:.45;box-shadow:none}.sfood.no em{color:#868e96;background:#f1f3f5}
+.snofood{grid-column:1/-1;line-height:1.9;margin:0}.sfoods .snofood .fk{font-size:14px}.sfoods .snofood .fk .pimg,.sdiet .fk .pimg{display:inline-block;width:26px;height:24px;object-fit:contain}
+.carebar .sfoods .btn{grid-column:1/-1;justify-self:center}
+.fk .pimg{width:22px;height:22px;object-fit:contain;display:inline-block}
 
 /* ================= 생물의 행동 (11/29) =================
    자리 옮기기는 코드가 하고(left · bottom), 여기서는 몸짓을 정한다.
@@ -8160,6 +8167,9 @@ function petInfo(p) {
   return { sp, s, egg: s.ph === 'egg', pupa: s.ph === 'pupa', cell: s.n === '번데기방', adult: s.ph === 'adult', eats: s.ph === 'young' || (s.ph === 'adult' && !sp.noeat), live: sp.life === 'livefish', stage: s.n, need, mm: curMM(p),
     fed: p.fd === t ? p.fn : 0, wet: p.wd === t, days: dayGap(p.born, t) + 1, love: Math.min(5, Math.floor((p.love || 0) / 6)) };
 }
+/* 지금 무엇을 먹나 (12/24 형님: 쏠배감펭에게 물고기 사료를 샀는데 못 먹음). 알은 깨어난 뒤, 번데기는 어른이 된 뒤에 먹을 것. 좋아하는 차례로 */
+function dietOf(p) { const i = petInfo(p), sp = i.sp, d = i.adult || i.pupa ? (sp.noeat ? {} : sp.a) : sp.y; return Object.keys(d).filter(f => d[f] > 0 && FOOD[f]).sort((a, b) => d[b] - d[a]); }
+const dietHTML = p => { const l = dietOf(p); return l.length ? l.map(f => '<i class="fk">' + pic(f) + FOOD[f].n + ' <small>가진 것 ' + (S.inv[f] || 0) + '</small></i>').join('') : '어른이 되면 아무것도 먹지 않아요.'; };
 const decKey = d => (d && d.k) || d;
 const likesEnv = p => { const h = S.habs[p.hab], sp = spOf(p.sp); return !!h && sp.likes.some(x => h.sub === x || h.dec.some(d => decKey(d) === x) || curBg(h) === x); };
 const swatch = k => '<i class="swatch" style="background-image:url(' + IMG['sb_' + k] + ')"></i>';
@@ -8523,7 +8533,7 @@ function Dex() {
       b.onclick = () => {
         if (!has) { info.innerHTML = '<b>' + RAR[s.r].n + ' 등급의 친구</b> ' + howToMeet(s); info.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
         const kn = S.know[s.id] || {}, seen = S.seen[s.id] || [];
-        const diet = (d, pre) => !Object.keys(d).length ? '아무것도 먹지 않아요' : Object.keys(d).map(f => { const v = kn[pre + f]; return v == null ? '<i class="fq">?</i>' : '<i class="fk">' + pic(f) + FOOD[f].n + ' +' + v + '</i>'; }).join('');
+        const diet = (d, pre) => { const l = Object.keys(d).filter(f => d[f] > 0 && FOOD[f]); return !l.length ? '아무것도 먹지 않아요' : l.map(f => { const v = kn[pre + f]; return '<i class="fk">' + pic(f) + FOOD[f].n + (v == null ? '' : ' +' + v) + '</i>'; }).join(''); };   // 먹는 먹이는 처음부터 보이고, 얼마나 좋아하는지(+숫자)는 먹여 봐야 보인다 (12/24)
         const seen2 = (S.seen2 || {})[s.id] || [], stages = stagesOf(s).map((g, si) => { const on = seen2.indexOf(si) >= 0 || (!seen2.length && seen.indexOf(g.st) >= 0); return '<i class="' + (on ? 'on' : '') + '">' + (on ? petPic({ sp: s.id, si }) : '?') + '<small>' + g.n + '</small></i>'; }).join('');
         info.innerHTML = '<div class="dxh">' + pic(own) + '<div><b>' + s.n + '</b> <span style="color:' + RAR[s.r].c + '">' + RAR[s.r].s + ' ' + RAR[s.r].n + '</span><br>' + s.facts.join(' ') + '</div></div>' +
           '<div class="dxs">' + stages + '</div><p><b>어릴 때 먹이</b> ' + diet(s.y, 'y') + '</p><p><b>어른 먹이</b> ' + diet(s.a, 'a') + '</p>' +
@@ -10302,7 +10312,7 @@ function Zoo(opt) {
     const x = el('button', 'cx', '✕'); x.onclick = () => { ZSEL = null; drawBar(); }; head.append(x); bar.append(head);
     if (i.eats && !i.adult) { const pct = Math.min(100, Math.round(p.g / i.need * 100)); bar.append(el('div', 'sgrow', '<span>다음 단계까지</span><div class="gbar"><i style="width:' + pct + '%"></i></div><em>' + (pct >= 100 ? (p.chg === today() ? '내일 자라요!' : '준비 끝!') : pct + '%') + '</em>')); }
     const acts = el('div', 'cacts'), act = (icon, label, sub, fn, off) => { const b = el('button', 'sact', (icon.charAt(0) === '<' ? icon : pic(icon)) + '<b>' + label + '</b><small>' + sub + '</small>'); b.disabled = !!off; b.onclick = fn; acts.append(b); return b; };
-    act(w === 'sea' ? 'flake' : 'crick', '먹이 주기', i.eats ? '오늘 ' + i.fed + ' / 2번' : (i.egg ? (i.live ? '아직 못 먹어요' : '알은 안 먹어요') : i.pupa ? '번데기는 안 먹어요' : '어른은 안 먹어요'), () => foods(p), !i.eats);
+    act(dietOf(p)[0] || (w === 'sea' ? 'flake' : 'crick'), '먹이 주기', i.eats ? '오늘 ' + i.fed + '번 · 하루 2번' : (i.egg ? (i.live ? '아직 못 먹어요' : '알은 안 먹어요') : i.pupa ? '번데기는 안 먹어요' : '어른은 안 먹어요'), () => foods(p), !i.eats);
     act(W.wicon, W.water, i.wet ? '오늘 했어요' : '하루 한 번', () => { const m = waterPet(p); w === 'sea' ? SFX.bubble() : SFX.spray(); save(); fx(p, w === 'sea' ? 'wave' : 'drops'); SCENE.react(p.id, 'water'); talk(p, m.msg, 0, null, 1); refreshNeed(p); drawBar(); });
     act('<span class="emo">' + W.ticon + '</span>', W.touch, '마음이 가까워져요', () => { const m = touchPet(p); SFX.tap(); save(); const pe = elOf(p); if (pe) { pe.classList.remove('pet-it'); void pe.offsetWidth; pe.classList.add('pet-it'); setTimeout(() => pe.classList.remove('pet-it'), 1100); } fx(p, 'heart'); SCENE.react(p.id, 'touch'); if (i.egg || i.pupa) talk(p, m.msg); else { const l = petLine(p, 'touch'); if (l) talk(p, l.t, l.ms, null, 1); } drawBar(); });
     act('<span class="emo">📏</span>', '자세히', '크기와 성장', () => PetDetail(p));
@@ -10313,10 +10323,15 @@ function Zoo(opt) {
   function foods(p) {
     bar.querySelectorAll('.sfoods').forEach(x => x.remove());
     const i = petInfo(p), have = Object.keys(FOOD).filter(f => S.inv[f] > 0 && (FOOD[f].w === i.sp.w || (FOOD[f].w === 'both' && (i.sp.w === 'bug' || f in i.sp.y || f in i.sp.a)))), box = el('div', 'sfoods');
-    if (!have.length) { box.append(el('p', 'sub', '가방에 먹이가 없어요.')); const g = el('button', 'btn', '상점에서 먹이 사기'); g.onclick = () => Shop('food'); box.append(g); }
+    const dl = dietOf(p); have.sort((a, b) => (dl.indexOf(a) < 0 ? 99 : dl.indexOf(a)) - (dl.indexOf(b) < 0 ? 99 : dl.indexOf(b)));   // 먹는 먹이를 앞에, 못 먹는 먹이는 흐리게 뒤에
+    if (!have.some(f => dl.indexOf(f) >= 0)) {
+      box.append(el('p', 'sub snofood', (have.length ? '가방에 이 친구가 먹는 먹이가 없어요.' : '가방에 먹이가 없어요.') + '<br>이 친구가 먹는 먹이 ' + dl.map(f => '<i class="fk">' + pic(f) + FOOD[f].n + '</i>').join('')));
+      const g = el('button', 'btn', '상점에서 먹이 사기'); g.onclick = () => Shop('food'); box.append(g);
+    }
     have.forEach(f => {
-      const kv = (S.know[i.sp.id] || {})[(i.adult ? 'a' : 'y') + f];
-      const b = el('button', 'sfood', pic(f) + '<b>' + FOOD[f].n + '</b><small>' + S.inv[f] + '개</small><em>' + (kv == null ? '?' : kv === 0 ? '못 먹어요' : '성장 +' + kv) + '</em>');
+      const kv = (S.know[i.sp.id] || {})[(i.adult ? 'a' : 'y') + f], ok = dl.indexOf(f) >= 0;
+      const b = el('button', 'sfood' + (ok ? '' : ' no'), pic(f) + '<b>' + FOOD[f].n + '</b><small>' + S.inv[f] + '개</small><em>' + (!ok ? '못 먹어요' : kv == null ? '먹어요' : '성장 +' + kv) + '</em>');
+      if (!ok) { b.disabled = true; box.append(b); return; }
       b.onclick = () => {
         const m0 = curMM(p), res = feedPet(p, f); res.bad ? SFX.no() : SFX.munch();
         const e = elOf(p); if (e && res.v) { const d = el('i', 'pfx food', pic(f)); e.append(d); setTimeout(() => d.remove(), 900); }
@@ -10415,6 +10430,9 @@ function PetDetail(p) {
       (i.adult ? '<span>' + pic(['', 'bronze', 'silver', 'gold'][p.medal]) + ' ' + matureText(p) + '</span>' : '') + (magnified(i.mm, sp.w) ? '<span>🔍 너무 작아서 사육장에서는 돋보기로 본 것처럼 크게 그렸어요.</span>' : '') + '</div>');
     card.append(big);
     if (i.eats && !i.adult) { const pct = Math.min(100, Math.round(p.g / i.need * 100)); card.append(el('div', 'sgrow', '<span>다음 단계까지</span><div class="gbar"><i style="width:' + pct + '%"></i></div><em>' + (pct >= 100 ? (p.chg === today() ? '내일 자라요!' : '준비 끝!') : pct + '%') + '</em>')); }
+    { const dl = dietOf(p), t = el('h4', '', '🍽️ ' + (i.egg ? '깨어나면 먹는 먹이' : i.pupa ? '어른이 되면 먹는 먹이' : '먹는 먹이')), d = el('div', 'sdiet', dietHTML(p));   // 무엇을 사야 하는지 여기서 바로 보인다 (12/24)
+      card.append(t, d);
+      if (dl.length && !dl.some(f => S.inv[f] > 0)) { const g = el('button', 'btn sm', '상점에서 먹이 사기'); g.onclick = () => { wrap.remove(); Shop('food'); }; d.append(g); } }
     card.append(el('h4', '', '📏 크기 견주기'), sizeCompare(i.mm, sp, p));
     if (h.length > 1) card.append(el('h4', '', '📈 자란 기록'), growChart(h, sp));
     /* 성장 앨범 */
