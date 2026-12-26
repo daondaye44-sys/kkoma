@@ -791,6 +791,19 @@ table.hz td,table.hz th{text-align:center;font-size:13px;white-space:nowrap}
 .wline.graded .wx{display:none}
 .bar .prevb{height:48px;padding:0 12px;border-radius:14px;background:#fff;border:3px solid #eadfca;font-size:16px;font-weight:800;color:#6b5d4a;flex:none}
 
+/* 쓰는 칸 크게 (12/26): 크기(--bh · --u · --th · --dk)는 steps2.js fitPads 가 남는 공간을 재서 넣는다 */
+@media (min-width:1000px) and (orientation:landscape){#app.wr{max-width:1150px}#app.wr>.bar{width:100%;max-width:872px;align-self:center}}
+#app.wr .sheet.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#app.wr .srow:not(.picrow) .wbox{flex:0 1 auto;width:calc(var(--bh)*1.45);height:var(--bh);min-width:84px}
+#app.wr .srow.picrow .wbox{height:var(--bh)}
+@media (min-width:700px){#app.wr .sheet:not(.g2) .srow:not(.picrow){justify-content:center}#app.wr .sheet:not(.g2) .srow:not(.picrow) .wclr,#app.wr .sheet:not(.g2) .srow:not(.picrow) .wmark{margin-left:18px}}
+#app.wr .wbox.word{height:max(84px,calc(var(--u)*1.25));width:calc(var(--u)*var(--n))!important}
+#app.wr .wline{font-size:clamp(24px,calc(var(--u)*.4),42px)}
+#app.wr .tight{gap:8px}#app.wr .tight .wline{padding:24px 8px 10px;gap:12px 4px}
+#app.wr .tracebox.small{height:var(--th,220px)}
+#app.wr .dbox{height:calc(92px*var(--dk,1))}#app.wr .dpad.draw .dbox{height:calc(min(34vh,230px)*var(--dk,1))}
+@media (min-width:700px){#app.wr .sheet:not(.g2) .srow:not(.picrow) .wbox{width:max(200px,calc(var(--bh)*1.45))}}
+
 /* ===== 곤충 박물관 ===== */
 .pimg{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
 .pimg.dark{filter:brightness(.42) sepia(.5)}
@@ -4819,7 +4832,7 @@ function erBtn() {
 function mkPad(box) {
   const cv = el('canvas'); box.append(cv);
   let g = null, lasts = {}, locked = false;
-  const api = { len: 0, onink: null, reset, lock() { locked = true; lasts = {}; }, unlock() { locked = false; }, busy: () => Object.keys(lasts).length > 0, shot };
+  const api = { len: 0, onink: null, reset, refit, lock() { locked = true; lasts = {}; }, unlock() { locked = false; }, busy: () => Object.keys(lasts).length > 0, shot };
   function shot(hh, ww) {                             // 검사함에 넣을 작은 그림 (흰 바탕, 높이 72. 관찰 일기는 더 크게)
     try {
       if (!cv.width || !cv.height || api.len < 3) return '';
@@ -4828,11 +4841,17 @@ function mkPad(box) {
     } catch (e) { return ''; }
   }
   function reset() {
-    const d = window.devicePixelRatio || 1, r = box.getBoundingClientRect();
+    const d = window.devicePixelRatio || 1, r = cv.getBoundingClientRect();
     cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
     g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, r.width, r.height);
     g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = Math.max(4, Math.min(9, r.height * 0.065)); g.strokeStyle = '#33415c'; g.fillStyle = '#33415c'; api.len = 0;
   }
+  function refit() {                                  // 칸 크기가 바뀌면(화면을 돌림) 이미 쓴 글씨를 살려서 옮긴다
+    if (!g) return; const d = window.devicePixelRatio || 1, r = cv.getBoundingClientRect(); if (!r.width || (Math.abs(cv.width - r.width * d) < 2 && Math.abs(cv.height - r.height * d) < 2)) return;
+    const old = el('canvas'), n = api.len; old.width = cv.width; old.height = cv.height; if (old.width && old.height) old.getContext('2d').drawImage(cv, 0, 0);
+    reset(); if (n && old.width && old.height) { const k = Math.min(r.width * d / old.width, r.height * d / old.height), w = old.width * k / d, h = old.height * k / d; g.drawImage(old, (r.width - w) / 2, (r.height - h) / 2, w, h); api.len = n; }
+  }
+  box._pad = api;
   const pt = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
   cv.addEventListener('pointerdown', e => {
     e.preventDefault(); if (!g || locked) return;
@@ -4857,6 +4876,41 @@ function mkPad(box) {
   requestAnimationFrame(() => { if (!g) reset(); }); setTimeout(() => { if (!g) reset(); }, 60);   // 준비는 한 번만 (늦게 다시 돌면 쓴 글씨가 지워진다)
   return api;
 }
+
+/* ---------- 쓰는 칸 크기 맞추기 (12/26 와이프분: "직접 쓰는 칸이 좀 작다") ----------
+   칸을 정해진 크기로 두지 않고, 남는 공간을 재서 스크롤이 생기지 않는 가장 큰 크기로 정한다. 단계를 그린 바로 뒤(칸이 준비되기 전)에 부른다.
+   넓은 화면에서는 문제 3개부터 두 칸으로 놓는다. 채점할 때 나오는 빨간 정답과 ○ 자리도 미리 비워 둔다. 아빠 화면에서 예전 크기로 되돌릴 수 있다 (S.padBig = 0) */
+function fitPads(host) {
+  const ap = host.closest('#app'); if (!ap) return; ap.classList.remove('wr'); host.classList.remove('tight');
+  const sheet = host.querySelector('.sheet'), line = host.querySelector('.wline'), tb = host.querySelector('.tracebox.small'), dp = host.querySelector('.dpad');
+  if (sheet) sheet.classList.remove('g2');
+  const pads = () => host.querySelectorAll('.wbox,.tracebox,.dbox').forEach(b => { if (b._pad) b._pad.refit(); });
+  if (S.padBig === 0 || !(sheet || line || tb || dp)) { pads(); return; }
+  ap.classList.add('wr');
+  const fits = () => host.scrollHeight <= host.clientHeight + 1, set = (n, v) => host.style.setProperty(n, v);
+  const best = (name, hi, lo, step, ok) => { for (let x = hi; x >= lo; x -= step) { set(name, x + 'px'); if (ok()) return x; } return 0; };
+  const base = window.innerWidth >= 700 ? 96 : 78;
+  if (sheet) {
+    const rows = [].slice.call(sheet.children).filter(r => r.style.display !== 'none'), hold = [], tmp = [];
+    sheet.classList.toggle('g2', rows.length >= 3 && host.clientWidth >= 980);
+    rows.forEach(r => { if (!r.classList.contains('graded')) { r.classList.add('graded'); tmp.push(r); } const a = r.querySelector('.wans'), m = r.querySelector('.wmark'); if (a && !a.textContent) { a.textContent = '88'; hold.push(a); } if (m && !m.textContent) { m.textContent = '○'; hold.push(m); } });
+    const ok = () => fits() && rows.every(r => r.scrollWidth <= r.clientWidth + 1 && (r.classList.contains('picrow') || r.querySelector('.wbox').getBoundingClientRect().width >= parseFloat(host.style.getPropertyValue('--bh')) * 1.15));
+    if (!best('--bh', 180, base, 3, ok)) { if (sheet.classList.contains('g2')) set('--bh', base + 'px'); else ap.classList.remove('wr'); }   // 그래도 안 들어가면 예전 크기 (스크롤)
+    hold.forEach(e => { e.textContent = ''; }); tmp.forEach(r => r.classList.remove('graded'));
+  } else if (line) {
+    if (!best('--u', 120, 72, 2, fits)) { host.classList.add('tight'); if (!best('--u', 120, 60, 2, fits)) set('--u', window.innerWidth >= 700 ? '72px' : '60px'); }
+  } else if (tb) {
+    if (tb.style.display !== 'none' && !best('--th', 330, 180, 6, fits)) set('--th', '220px');
+  } else {
+    let f = 1.6; for (; f > 1; f -= 0.05) { set('--dk', f); if (fits()) break; } if (f <= 1) set('--dk', 1);
+  }
+  pads();
+}
+let fitT = 0, fitAt = '';
+const fitNow = () => { const h = document.querySelector('#app.sess > .host'), at = window.innerWidth + 'x' + (h ? h.parentNode.clientHeight : 0); if (!h || at === fitAt) return; if ([].some.call(h.querySelectorAll('.wbox,.tracebox,.dbox'), b => b._pad && b._pad.busy())) { fitSoon(); return; } fitAt = at; fitPads(h); };   // 쓰는 도중에는 칸을 움직이지 않는다
+const fitSoon = () => { clearTimeout(fitT); fitT = setTimeout(fitNow, 160); };
+window.addEventListener('resize', fitSoon); if (window.visualViewport) window.visualViewport.addEventListener('resize', fitSoon);
+window.addEventListener('orientationchange', () => { [500, 1000].forEach(t => setTimeout(fitNow, t)); });
 
 const showEnd = e => setTimeout(() => { try { e.scrollIntoView({ block: 'end', behavior: 'smooth' }); } catch (x) {} }, 60);   // 채점 단추가 화면 밖에 있으면 보이게 내린다
 /* 손으로 쓰는 문제지: 여러 문제의 답을 칸에 쓰고, 한꺼번에 채점한 뒤 틀린 문제를 고쳐 쓴다.
@@ -4928,7 +4982,7 @@ Steps.wsent = (st, host, ctx) => {
   const upd = () => { if (phase !== 1) go.disabled = !pads.every(p => p.len > 14); };
   st.parts.forEach(p => {
     if (p !== '_') { line.append(el('span', 'fix', p)); full += p; return; }
-    const w = st.words[bi], box = el('span', 'wbox word'); box.style.width = Math.round(Math.max(1.6, w.length * 1.1) * 60) + 'px';
+    const w = st.words[bi], box = el('span', 'wbox word'); box.style.width = Math.round(Math.max(1.6, w.length * 1.1) * 60) + 'px'; box.style.setProperty('--n', Math.max(1.6, w.length * 1.1));
     if (st.hints && st.hints[bi]) box.dataset.h = st.hints[bi];
     line.append(box); full += '<b>' + w + '</b>'; bi++;
     const pad = mkPad(box), bx = el('button', 'wx', '↺'); pad.onink = upd; pads.push(pad);
@@ -4953,7 +5007,7 @@ Steps.wsent = (st, host, ctx) => {
 /* 학습 메뉴에서는 답을 손으로 쓰게 바꾼다: 숫자판 문제는 문제지로 묶고, 낱말 고르기는 낱말 쓰기로. (게임은 그대로 누르기) */
 const HQ = { 'k.sentA': '《 》 안의 낱말을 골라 써서 문장을 완성해요', 'k.sentB': '그림을 보고 《 》에서 알맞은 말을 골라 써요', 'k.cloze': '글을 읽고 빈칸에 알맞은 말을 써요' };
 function toHand(steps) {
-  const per = window.innerHeight < 700 ? 3 : window.innerHeight < 950 ? 4 : 6, out = [];
+  const per = window.innerHeight < 700 ? (window.innerWidth >= 1000 && window.innerHeight >= 560 && S.padBig !== 0 ? 4 : 3) : window.innerHeight < 950 ? 4 : 6, out = [];
   steps.forEach(s => {
     if (s.k === 'num') {
       const row = { expr: s.expr, ans: s.ans, tag: s.tag }, last = out[out.length - 1];
@@ -4982,7 +5036,7 @@ Steps.recall = (st, host, ctx) => {
   clr.onclick = () => { pad.reset(); a.disabled = true; };
   a.onclick = () => {
     if (phase === 0) {
-      phase = 1; show.classList.add('cover'); box.style.display = ''; clr.style.display = ''; er.style.display = ''; a.textContent = '다 썼어요 ✓'; a.disabled = true;
+      phase = 1; show.classList.add('cover'); box.style.display = ''; clr.style.display = ''; er.style.display = ''; a.textContent = '다 썼어요 ✓'; a.disabled = true; if (host.closest('#app.sess')) fitPads(host);
       pad = mkPad(box); pad.onink = () => { if (phase === 1) a.disabled = pad.len < 55 * st.text.length; };
     } else if (phase === 1) {
       phase = 2; show.classList.remove('cover'); a.textContent = '똑같이 썼어요 ✓'; clr.textContent = '다시 쓸래요';
@@ -11200,9 +11254,10 @@ function masterStudy(sec) {
   const am = mSel([[0, '짧게 (보통의 6할쯤)'], [1, '보통 (세 과목 한 시간쯤)'], [2, '길게 (보통의 1.3배쯤)']]); am.value = amtOf(); am.onchange = () => { S.amt = Number(am.value); alog('하루 분량을 바꿈'); save(); re(); };
   const hp = mSel([[0, '많이 (문제를 읽어 주고, 한 번 틀리면 바로 알려 줌)'], [1, '보통 (두 번 틀리면 알려 줌)'], [2, '적게 (세 번 틀리면 알려 줌)']]); hp.value = S.help === 0 || S.help === 2 ? S.help : 1; hp.onchange = () => { S.help = Number(hp.value); alog('도움 수준을 바꿈'); save(); re(); };
   const pvs = mSel([[1, '보이기'], [0, '숨기기']]); pvs.value = S.prevBtn === 0 ? 0 : 1; pvs.onchange = () => { S.prevBtn = Number(pvs.value); alog('학습 중 이전 단추를 ' + (S.prevBtn ? '보이게' : '숨기게') + ' 바꿈'); save(); re(); };
+  const pds = mSel([[1, '크게 (화면에 맞춰 저절로)'], [0, '예전 크기']]); pds.value = S.padBig === 0 ? 0 : 1; pds.onchange = () => { S.padBig = Number(pds.value); alog('쓰는 칸 크기를 ' + (S.padBig ? '크게' : '예전 크기로') + ' 바꿈'); save(); re(); };
   const aps = mSel([['', '분량에 맞춰 (2개, 분량이 적으면 1개)'], [0, '내지 않기'], [1, '하루 1개'], [2, '하루 2개'], [3, '하루 3개']]); aps.value = S.applyN == null ? '' : S.applyN; aps.onchange = () => { if (aps.value === '') delete S.applyN; else S.applyN = Number(aps.value); alog('수학 생각 문제 수를 바꿈'); save(); re(); };
   const mxs = mSel([[0, '따로 (한쪽을 다 풀고 다른 쪽)'], [1, '섞어서 (예전 방식)']]); mxs.value = S.mixops ? 1 : 0; mxs.onchange = () => { S.mixops = Number(mxs.value); alog('더하기 · 빼기를 ' + (S.mixops ? '섞어서' : '따로') + ' 내게 바꿈'); save(); re(); };
-  s0.append(mLine('하루 분량', am), mLine('도움 수준', hp), mLine('◀ 이전 단추', pvs), mLine('더하기 · 빼기', mxs), mLine('수학 생각 문제', aps),
+  s0.append(mLine('하루 분량', am), mLine('도움 수준', hp), mLine('◀ 이전 단추', pvs), mLine('더하기 · 빼기', mxs), mLine('수학 생각 문제', aps), mLine('쓰는 칸 크기', pds),
     el('p', 'sub', '단계를 바꾸면 그 과목의 <b>내용</b>이 바뀝니다. 3단계가 처음에 맞춰 둔 수준이고, 1~2주의 손으로 쓴 내용은 3단계에서 그대로 나옵니다. 하던 중인 과목(이어 하기)은 예전 단계의 문제로 끝까지 가고, 다음에 새로 시작할 때부터 바뀝니다. 1단계는 아직 글을 읽지 못하는 단계라서 문제를 늘 소리로 읽어 줍니다.'),
     el('p', 'sub', '한 과목 안에서 세 문제를 연달아 처음에 틀리면, 그 과목이 끝날 때까지만 도움을 한 칸 늘려 줍니다. 단계는 아이 화면에서 저절로 바뀌지 않고, 기록을 보고 올라온 제안을 "설정"에서 승인해야 바뀝니다.'));
   sec('단계 · 분량 · 도움', s0);
@@ -12822,7 +12877,7 @@ function runSession(d, k, mode) {
     const tx = (isE ? st.ptip : st.tip) || TIPS[st.tag] || TIPS[st.k];    // 영어 화면의 tip 은 아이에게 보여 주는 말이라서 따로 쓴다
     tip.innerHTML = tx ? '<b>💡 ' + S.who + ' 도움말</b>' + tx : ''; tip.style.display = tx ? '' : 'none';
     if (!(isE && /^en/.test(st.k))) TTS.say(st.say || st.q || st.t, !isE && (helpOf() === 0 || lvOf(k) === 1));   // 도움 "많이"이거나 1단계(아직 글을 못 읽는 단계)이면 문제를 늘 읽어 준다. 영어 소리가 나오는 화면에서는 우리말로 읽지 않는다(소리가 겹친다)
-    host.scrollTop = 0; window.scrollTo(0, 0);
+    fitPads(host); host.scrollTop = 0; window.scrollTo(0, 0);
   }
   function next() {
     if (ended) return; i++;
