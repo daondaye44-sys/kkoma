@@ -785,6 +785,12 @@ table.hz td,table.hz th{text-align:center;font-size:13px;white-space:nowrap}
 /* 영어 "알게 된 것"에 그림이 둘 이상이면 줄여서, 글과 단추가 함께 보이게 */
 .sess.s-e .card .cv .vimg:nth-last-child(n+2),.sess.s-e .card .cv .vimg:nth-last-child(n+2)~.vimg{width:auto;height:auto;max-width:min(26vw,170px);max-height:min(24vh,150px);object-fit:contain}
 
+/* 지우개 · 칸마다 지우기 (12/26) */
+.erb.on{background:#ffe8cc;color:#d9480f;box-shadow:0 0 0 3px #ffa94d inset}
+.wbox .wx{position:absolute;right:-12px;bottom:-12px;z-index:2;width:30px;height:30px;border-radius:50%;background:#f4efe3;color:#8a7a66;font-size:16px;line-height:30px;padding:0;box-shadow:0 2px 0 #e0d6c2}
+.wline.graded .wx{display:none}
+.bar .prevb{height:48px;padding:0 12px;border-radius:14px;background:#fff;border:3px solid #eadfca;font-size:16px;font-weight:800;color:#6b5d4a;flex:none}
+
 /* ===== 곤충 박물관 ===== */
 .pimg{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
 .pimg.dark{filter:brightness(.42) sepia(.5)}
@@ -1041,7 +1047,7 @@ table.hz td,table.hz th{text-align:center;font-size:13px;white-space:nowrap}
 .hab2 .pet.burrow .pimg{-webkit-mask-image:linear-gradient(#000 58%,transparent 86%);mask-image:linear-gradient(#000 58%,transparent 86%)}
 .hab2 .pet.burrow{margin-bottom:-2.5%}
 /* 생물: 코드가 자리를 정하고(left·bottom), 그 사이를 부드럽게 옮겨 간다 */
-.hab2 .pet{animation:none;transform:translateX(-50%);transition-property:left,bottom,width;transition-timing-function:linear;max-width:42%;touch-action:none;cursor:grab;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+.hab2 .pet{animation:none;transform:translateX(-50%);transition-property:left,bottom,width;transition-timing-function:linear;max-width:42%;touch-action:pan-y;cursor:grab;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
 .hab2 .pet::before{content:"";position:absolute;inset:-9px}
 .hab2 .pet .pm{animation:none;transition:transform .22s;position:relative}
 .hab2 .pet .pimg{width:100%;max-height:none;filter:var(--tint,none)}
@@ -1088,7 +1094,7 @@ table.hz td,table.hz th{text-align:center;font-size:13px;white-space:nowrap}
 @keyframes sway2{from{transform:translateX(-50%) scaleX(var(--fx,1)) rotate(-2.4deg)}to{transform:translateX(-50%) scaleX(var(--fx,1)) rotate(2.4deg)}}
 .hab2 .hdec.d-dish::after{content:"";position:absolute;left:22%;right:22%;top:30%;height:14%;border-radius:50%;background:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 70%);background-size:220% 100%;animation:shimmer 3.4s linear infinite;z-index:2}
 @keyframes shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
-.hab2.edit .hdec{pointer-events:auto;touch-action:none;cursor:grab}
+.hab2.edit .hdec{pointer-events:auto;touch-action:pan-y;cursor:grab}
 .hab2.edit .pet{pointer-events:none;opacity:.8}
 .hab2 .hdec.sel{outline:3px dashed #fab005;outline-offset:3px;border-radius:10px}
 .hab2 .hdec.dragging{opacity:.9;cursor:grabbing}
@@ -1171,7 +1177,7 @@ table.hz td,table.hz th{text-align:center;font-size:13px;white-space:nowrap}
 .hab2 .hdec.hang.sway{animation:sway2 6.5s ease-in-out infinite alternate}
 .dtool .dhelp{flex-basis:100%;font-size:13px;color:#7a6a55}
 /* 소품은 사육장 화면에서도 끌 수 있다 */
-.hab2 .hdec{pointer-events:auto;touch-action:none;cursor:grab}
+.hab2 .hdec{pointer-events:auto;touch-action:pan-y;cursor:grab}
 .hab2 .hdec .dsh,.hab2 .hdec .dbury{pointer-events:none}
 /* 사육 도우미와 새 소품 (11/29) */
 .dneeds{display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.9);border-radius:16px;padding:10px}
@@ -1241,6 +1247,20 @@ table.hz td,table.hz th{text-align:center;font-size:13px;white-space:nowrap}
 .snofood{grid-column:1/-1;line-height:1.9;margin:0}.sfoods .snofood .fk{font-size:14px}.sfoods .snofood .fk .pimg,.sdiet .fk .pimg{display:inline-block;width:26px;height:24px;object-fit:contain}
 .carebar .sfoods .btn{grid-column:1/-1;justify-self:center}
 .fk .pimg{width:22px;height:22px;object-fit:contain;display:inline-block}
+
+/* 먹이 수량 고르기 · 없는 먹이 (12/26) */
+.abqty{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0}
+.abq{width:52px;height:52px;border-radius:50%;background:#fff3bf;font-size:30px;font-weight:900;color:#e67700;box-shadow:0 3px 0 #f0c040}
+.abq:disabled{opacity:.35}
+.abqn{min-width:70px;text-align:center;font-size:28px}
+.abhave{margin:0}
+.sitem.rec.empty .recb{background:#e8590c}
+
+/* 곤충 집 나누기 (12/26) */
+.hgt{font-style:normal;font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap;color:#fff}
+.hgt.hunt{background:#c92a2a}.hgt.tree{background:#8f5a2a}.hgt.leaf{background:#5c940d}
+.hgnote{display:flex;align-items:center;gap:10px;background:#fff4e6;border:3px solid #ffc078;border-radius:16px;padding:8px 12px;font-size:15px;font-weight:700}
+.hgnote span{flex:1}
 
 /* ================= 생물의 행동 (11/29) =================
    자리 옮기기는 코드가 하고(left · bottom), 여기서는 몸짓을 정한다.
@@ -3706,7 +3726,7 @@ const TALK = {
   feed0: ['이건 내가 먹는 게 아니야…', '미안, 이건 못 먹어.'],
   full: ['배불러! 내일 또 줘.', '지금은 배가 빵빵해.'],
   water: ['아, 시원해! 목말랐는데 고마워.', '촉촉해서 기분이 좋아.', '물방울이 반짝반짝해!'],
-  touch: ['나도 네가 좋아~', '간질간질해!', '살살 만져 줘서 고마워.', '네 손은 따뜻하구나.', '오늘도 와 줘서 고마워.'],
+  touch: ['나도 네가 좋아', '간질간질해!', '살살 만져 줘서 고마워.', '네 손은 따뜻하구나.', '오늘도 와 줘서 고마워.'],
   touchPupa: ['쉿, 지금 몸이 바뀌는 중이야. 눈으로만 봐 줘.'],
   touchEgg: ['알 속에서 꼬물꼬물 자라는 중이야.'],
   hungry: ['배고파요…', '먹을 것 없을까?'],
@@ -4144,7 +4164,7 @@ const TK = {
   molt: ['몸이 근질근질해. 곧 허물을 벗을 것 같아.', '옷이 작아졌어. 내일이면 더 커질 거야.', '준비 끝! 내일 달라진 나를 보여 줄게.'],
   growSoon: ['많이 먹었더니 몸이 커지는 게 느껴져.', '내일이면 더 자라 있을 거야.', '준비 끝! 내일 달라진 나를 보여 줄게.'],
   tap: ['응? 나 불렀어?', '안녕! 뭐 해 줄 거야?', '와, 손가락이다!', '나 여기 있어!', '무슨 일이야?', '헤헤, 간지러워.', '나랑 놀아 줄 거야?', '응, 듣고 있어!', '나 보고 싶었어?', '오늘도 잘 부탁해!'],
-  touch: ['나도 네가 좋아~', '간질간질해!', '살살 만져 줘서 고마워.', '네 손은 따뜻하구나.', '기분 좋다. 한 번만 더!', '너는 참 다정해.', '헤헤, 좋아!', '마음이 가까워진 것 같아.', '나도 너를 쓰다듬어 주고 싶어.'],
+  touch: ['나도 네가 좋아', '간질간질해!', '살살 만져 줘서 고마워.', '네 손은 따뜻하구나.', '기분 좋다. 한 번만 더!', '너는 참 다정해.', '헤헤, 좋아!', '마음이 가까워진 것 같아.', '나도 너를 쓰다듬어 주고 싶어.'],
   hi: ['안녕! 나도 인사할게.', '반가워! 꼬리를 흔들어 줄게.', '너도 안녕! 오늘도 좋은 하루야.', '인사해 줘서 고마워!', '나도 네가 보여. 안녕!'],
   moved: ['우아, 둥실!', '여기가 좋아? 알았어!', '살살 옮겨 줘서 고마워.', '어디로 가는 거야? 재미있다!', '새 자리다! 구경해야지.', '깜짝이야! 그래도 재미있어.', '이쪽은 처음 와 봐.'],
   perch: ['여기 올라오니까 좋다!', '여기가 내 자리야.', '높은 데서 보니까 다 보여!', '여기 앉아서 쉴래.', '딱 내가 좋아하는 곳이야.'],
@@ -4249,11 +4269,11 @@ const tkVoc = n => !n ? '' : (n.length > 2 && n.slice(-1) === '이' && jong(n.sl
 const tkName = () => tkVoc(tkWho());
 const tkFillWho = (t, n) => t.replace(/\{call\}/g, tkVoc(n)).replace(/\{whoI\}/g, n + (jong(n) ? '이' : '')).replace(/\{who\}/g, n);
 Object.assign(TK, {
-  helloName: ['{call}~~ 왔구나!', '{call}~~! 기다리고 있었어.', '우리 {whoI} 왔다! 어서 와.', '{call}~ 오늘도 보고 싶었어.', '와, {whoI}다! 나 여기 있어!', '{call}~~ 이리 와서 나 좀 봐!', '{who}! {who}! 여기야, 여기!',
-    '{call}, 오늘은 뭐 하고 놀았어?', '어, {who} 발소리다! 반가워.', '{call}~ 오늘도 같이 놀자!', '{who} 대원, 어서 와! 탐험대가 다 모였어.', '{call}! 네가 오니까 힘이 나.', '{call}~~ 나 오늘도 잘 있었어!', '우리 {whoI}, 오늘도 와 줬네. 고마워!',
-    '{call}~ 나 조금 더 큰 것 같지 않아?', '기다렸어, {call}! 오늘은 무슨 얘기 해 줄 거야?'],
-  echoName: ['{call}~~!', '{whoI}다!', '안녕, {call}!', '{call}~ 나도 여기 있어!', '{who}! {who}!', '어서 와, {call}!', '우리 {whoI} 왔다!'],
-  backName: ['{call}~~ 어디 갔다 왔어? 보고 싶었어!', '{call}! 오랜만이야. 그동안 잘 지냈어?', '우리 {whoI} 왔다! 얼마나 기다렸는데.'],
+  helloName: ['{call} 왔구나!', '{call}! 기다리고 있었어.', '우리 {whoI} 왔다! 어서 와.', '{call} 오늘도 보고 싶었어.', '와, {whoI}다! 나 여기 있어!', '{call} 이리 와서 나 좀 봐!', '{who}! {who}! 여기야, 여기!',
+    '{call}, 오늘은 뭐 하고 놀았어?', '어, {who} 발소리다! 반가워.', '{call} 오늘도 같이 놀자!', '{who} 대원, 어서 와! 탐험대가 다 모였어.', '{call}! 네가 오니까 힘이 나.', '{call} 나 오늘도 잘 있었어!', '우리 {whoI}, 오늘도 와 줬네. 고마워!',
+    '{call} 나 조금 더 큰 것 같지 않아?', '기다렸어, {call}! 오늘은 무슨 얘기 해 줄 거야?'],
+  echoName: ['{call}!', '{whoI}다!', '안녕, {call}!', '{call} 나도 여기 있어!', '{who}! {who}!', '어서 와, {call}!', '우리 {whoI} 왔다!'],
+  backName: ['{call} 어디 갔다 왔어? 보고 싶었어!', '{call}! 오랜만이야. 그동안 잘 지냈어?', '우리 {whoI} 왔다! 얼마나 기다렸는데.'],
   thanksName: ['고마워, {call}!', '{call}, 네가 최고야!', '역시 우리 {whoI}!'],
   hatchedName: ['안녕, {call}! 나 방금 깨어났어.', '네가 {whoI}구나! 돌봐 줘서 고마워.']
 });
@@ -4573,6 +4593,7 @@ Object.assign(TIPS, {
   'm.blank': '□ 자리에 수를 하나씩 넣어 보며 식이 맞는지 소리 내어 읽어 보게 해 주세요.',
   'm.fam': '덧셈과 뺄셈은 짝이에요. "8에 1을 더하면 9니까, 9에서 1을 빼면 8"처럼 말로 이어 보세요.',
   'm.line': '뺄셈은 수직선에서 왼쪽(작은 쪽)으로 뛰는 것이라는 걸 손가락으로 따라가며 보여 주세요.',
+  'm.apply': '답보다 "어떻게 알았어?"를 먼저 물어봐 주세요. 종이에 그림을 그리거나 물건을 놓아 보면 훨씬 쉬워져요.',
   'm.story': '문제를 소리 내어 읽게 하고, "그래서 더해야 할까, 빼야 할까?"를 먼저 물어봐 주세요.',
   'k.cloze': '답이 생각나지 않으면 "글 다시 보기"를 눌러 글에서 찾아 손가락으로 짚게 해 주세요.',
   'k.sentA': '완성한 문장을 소리 내어 읽어 보게 하세요. "누가 · 무엇을 · 어찌한다" 차례가 귀에 익어요.',
@@ -4787,6 +4808,14 @@ Steps.part = (st, host, ctx) => {
 
 /* 손글씨 판. 손가락과 펜을 가리지 않고 닿은 대로 그린다 (12/19 형님: 손바닥 막기를 없앰, 잘못 그려지면 ↺ 로 지운다).
    예전에는 펜이 한 번 닿으면 앱을 다시 열 때까지 손가락이 무시되어 글씨가 안 써졌다. 닿은 것마다 따로 그려서, 손바닥이 닿아도 쓰던 획이 끊기지 않는다. */
+/* 지우개 (12/26 와이프분: 칸마다 지우거나 지우개로). 화면마다 🧽 단추 하나가 그 화면의 모든 칸을 지우개로 바꾼다. 지우개로 문지른 자리는 투명해진다 */
+const PadErase = { on: false, btns: [] };
+function erBtn() {
+  PadErase.on = false; PadErase.btns = PadErase.btns.filter(x => x.isConnected);
+  const b = el('button', 'btn ghost erb', '🧽 지우개');
+  b.onclick = () => { PadErase.on = !PadErase.on; SFX.tap(); PadErase.btns.forEach(x => { x.classList.toggle('on', PadErase.on); x.textContent = PadErase.on ? '✏️ 다시 쓰기' : '🧽 지우개'; }); };
+  PadErase.btns.push(b); return b;
+}
 function mkPad(box) {
   const cv = el('canvas'); box.append(cv);
   let g = null, lasts = {}, locked = false;
@@ -4808,17 +4837,22 @@ function mkPad(box) {
   cv.addEventListener('pointerdown', e => {
     e.preventDefault(); if (!g || locked) return;
     const last = lasts[e.pointerId] = pt(e); try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+    if (PadErase.on) { rub(() => { g.beginPath(); g.arc(last.x, last.y, g.lineWidth * 1.6, 0, 7); g.fill(); }); return; }
     g.beginPath(); g.arc(last.x, last.y, g.lineWidth / 2, 0, 7); g.fill(); api.len += 3; if (api.onink) api.onink();
   });
   cv.addEventListener('pointermove', e => {
     let last = lasts[e.pointerId]; if (!last || !g || locked) return; e.preventDefault();
     const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : null;
+    const er = PadErase.on;
     (evs && evs.length ? evs : [e]).forEach(m => {
-      const p = pt(m); g.beginPath(); g.moveTo(last.x, last.y); g.lineTo(p.x, p.y); g.stroke();
-      api.len += Math.hypot(p.x - last.x, p.y - last.y); last = p;
+      const p = pt(m);
+      if (er) rub(() => { g.beginPath(); g.moveTo(last.x, last.y); g.lineTo(p.x, p.y); g.stroke(); });
+      else { g.beginPath(); g.moveTo(last.x, last.y); g.lineTo(p.x, p.y); g.stroke(); api.len += Math.hypot(p.x - last.x, p.y - last.y); }
+      last = p;
     });
     lasts[e.pointerId] = last; if (api.onink) api.onink();
   });
+  function rub(f) { g.save(); g.globalCompositeOperation = 'destination-out'; g.lineWidth = g.lineWidth * 3.2; f(); g.restore(); }   // 지우개: 연필보다 굵게 문질러 지운다
   const up = e => { delete lasts[e.pointerId]; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   requestAnimationFrame(() => { if (!g) reset(); }); setTimeout(() => { if (!g) reset(); }, 60);   // 준비는 한 번만 (늦게 다시 돌면 쓴 글씨가 지워진다)
   return api;
@@ -4854,7 +4888,7 @@ Steps.sheet = (st, host, ctx) => {
   go.onclick = () => {
     clearTimeout(endT); endWant = false;
     if (phase === 0) {
-      phase = 1;
+      phase = 1; er.style.display = 'none';
       rows.forEach(x => { x.shot = x.pad.shot(); x.pad.lock(); x.ans.textContent = x.r.ans; x.row.classList.add('graded'); x.mark.textContent = '○'; x.mark.className = 'wmark o'; });
       note.innerHTML = '빨간 정답과 견주어 봐요. <b>틀린 문제는 ○ 를 눌러 ✗ 로</b> 바꿔요.'; go.textContent = '채점 끝 ✓'; showEnd(rw);
     } else if (phase === 1) {
@@ -4862,11 +4896,11 @@ Steps.sheet = (st, host, ctx) => {
       if (ctx.ink) ctx.ink(rows.map(x => ({ q: x.r.pic ? (x.r.name || '그림 보고 쓰기') : x.r.expr, a: String(x.r.ans), ok: x.ok, img: x.shot, tag: x.r.tag || st.tag, row: x.r })));
       const bad = rows.filter(x => !x.ok);
       if (!bad.length) { ctx.done('free'); return; }
-      phase = 2; go.disabled = true; go.textContent = '고쳐 썼어요 ✓'; note.textContent = '틀린 문제를 정답을 보고 다시 써요.';
+      phase = 2; er.style.display = ''; go.disabled = true; go.textContent = '고쳐 썼어요 ✓'; note.textContent = '틀린 문제를 정답을 보고 다시 써요.';
       rows.forEach(x => { if (x.ok) { x.out = true; x.row.style.display = 'none'; } else { x.row.classList.remove('graded'); x.row.classList.add('fixing'); x.pad.unlock(); x.pad.reset(); } });
     } else ctx.done('free');
   };
-  const rw = el('div', 'row'); rw.append(go);
+  const rw = el('div', 'row'), er = erBtn(); rw.append(er, go);
   if (st.nl) {                                        // 수직선에서 뛰는 모습을 보고 도착한 수를 쓴다
     const lo = Math.max(0, st.nl.start - 6), hi = st.nl.start + 2, target = st.nl.start + st.nl.jump, cells = {};
     const wrap = el('div', 'nl'), who = el('div', 'nlwho', vis(st.nl.who)), nrow = el('div', 'nlrow'), hop = el('button', 'btn ghost nlgo', vis(st.nl.who) + ' 뛰어 보기');
@@ -4897,21 +4931,23 @@ Steps.wsent = (st, host, ctx) => {
     const w = st.words[bi], box = el('span', 'wbox word'); box.style.width = Math.round(Math.max(1.6, w.length * 1.1) * 60) + 'px';
     if (st.hints && st.hints[bi]) box.dataset.h = st.hints[bi];
     line.append(box); full += '<b>' + w + '</b>'; bi++;
-    const pad = mkPad(box); pad.onink = upd; pads.push(pad);
+    const pad = mkPad(box), bx = el('button', 'wx', '↺'); pad.onink = upd; pads.push(pad);
+    bx.onclick = e => { e.stopPropagation(); pad.reset(); SFX.tap(); upd(); }; box.append(bx);   // 이 칸만 지운다 (12/26 와이프분: 지우기 하면 모든 칸이 지워짐)
   });
+  const er = erBtn(); clr.textContent = '모두 지우기';
   clr.onclick = () => { pads.forEach(p => p.reset()); upd(); };
   go.onclick = () => {
     if (phase === 0) {
       phase = 1; shots = pads.map(p => p.shot()); pads.forEach(p => p.lock()); key.innerHTML = '<small>정답</small>' + full; key.style.display = '';
-      note.textContent = '정답과 견주어 봐요. 글자가 모두 맞았나요?'; clr.style.display = 'none'; no.style.display = ''; go.textContent = '맞았어요 ○'; showEnd(row);
+      note.textContent = '정답과 견주어 봐요. 글자가 모두 맞았나요?'; clr.style.display = 'none'; er.style.display = 'none'; line.classList.add('graded'); no.style.display = ''; go.textContent = '맞았어요 ○'; showEnd(row);
     } else if (phase === 1) { ink(true); ctx.done(true); }
     else ctx.done(false);
   };
   no.onclick = () => {
-    ink(false); phase = 2; SFX.tap(); pads.forEach(p => { p.unlock(); p.reset(); }); no.style.display = 'none'; clr.style.display = '';
+    ink(false); phase = 2; SFX.tap(); pads.forEach(p => { p.unlock(); p.reset(); }); no.style.display = 'none'; clr.style.display = ''; er.style.display = ''; line.classList.remove('graded');
     note.textContent = '정답을 보고 다시 써요.'; go.textContent = '고쳐 썼어요 ✓'; go.disabled = true;
   };
-  row.append(clr, no, go); host.append(line, key, note, row);
+  row.append(er, clr, no, go); host.append(line, key, note, row);
 };
 
 /* 학습 메뉴에서는 답을 손으로 쓰게 바꾼다: 숫자판 문제는 문제지로 묶고, 낱말 고르기는 낱말 쓰기로. (게임은 그대로 누르기) */
@@ -4942,18 +4978,18 @@ Steps.recall = (st, host, ctx) => {
   promptHead(host, st);
   const show = el('div', 'rword', st.sent ? st.sent.replace(st.text, '<b>' + st.text + '</b>') : '<b>' + st.text + '</b>');
   const box = el('div', 'tracebox small'), row = el('div', 'row'), clr = el('button', 'btn ghost', '지우기'), a = el('button', 'btn', '기억했어요! 가리고 쓰기');
-  let phase = 0, pad = null; box.style.display = 'none'; clr.style.display = 'none';
+  let phase = 0, pad = null; const er = erBtn(); box.style.display = 'none'; clr.style.display = 'none'; er.style.display = 'none';
   clr.onclick = () => { pad.reset(); a.disabled = true; };
   a.onclick = () => {
     if (phase === 0) {
-      phase = 1; show.classList.add('cover'); box.style.display = ''; clr.style.display = ''; a.textContent = '다 썼어요 ✓'; a.disabled = true;
+      phase = 1; show.classList.add('cover'); box.style.display = ''; clr.style.display = ''; er.style.display = ''; a.textContent = '다 썼어요 ✓'; a.disabled = true;
       pad = mkPad(box); pad.onink = () => { if (phase === 1) a.disabled = pad.len < 55 * st.text.length; };
     } else if (phase === 1) {
       phase = 2; show.classList.remove('cover'); a.textContent = '똑같이 썼어요 ✓'; clr.textContent = '다시 쓸래요';
       clr.onclick = () => { phase = 1; show.classList.add('cover'); pad.reset(); a.textContent = '다 썼어요 ✓'; a.disabled = true; clr.textContent = '지우기'; clr.onclick = () => { pad.reset(); a.disabled = true; }; };
     } else ctx.done('free');
   };
-  row.append(clr, a); host.append(show, box, row);
+  row.append(er, clr, a); host.append(show, box, row);
 };
 
 /* ================= 문제 화면 종류 3 (6개월 과정에서 더한 것) =================
@@ -4977,6 +5013,7 @@ Object.assign(TIPS, {
   'k.main': '글을 다 읽은 뒤 "이 글은 무엇에 대한 이야기야?" 하고 한 문장으로 말해 보게 해 주세요.',
   's.odd': '고르기 전에 넷의 같은 점을 먼저 말해 보게 하세요. 그러면 다른 하나가 저절로 보여요.',
   's.size': '예상이 틀려도 좋아요. 예상한 까닭을 말해 보고, 재 본 뒤 무엇이 달랐는지 이야기해 보세요.',
+  's.fact': '정답을 맞힌 뒤 "이 친구는 또 어떤 점이 특별할까?" 하고 박물관 도감에서 함께 찾아보면 좋아요.',
   's.food': '박물관에서 먹이를 줘 본 친구라면 그때를 떠올려 보게 해 주세요.',
   's.home': '"어디에서 숨을 쉴까?"를 먼저 물어봐 주세요. 사는 곳과 몸의 생김새는 이어져 있어요.',
   's.name': '그림을 보며 이름을 소리 내어 말해 보게 해 주세요. 눈에 띄는 생김새 한 가지를 함께 찾아보세요.',
@@ -5179,7 +5216,7 @@ Steps.diary = (st, host, ctx) => {
     if (ctx.ink) ctx.ink(xs.filter(x => x.pad.len > 10).map(x => ({ q: (st.title || '만든 것') + ' · ' + x.p.label, a: '', ok: true, free: 1, img: x.pad.shot(x.p.h === 'draw' ? 150 : 84, 330) })));
     ctx.done('free');
   };
-  row.append(go); host.append(row);
+  row.append(erBtn(), go); host.append(row);
 };
 
 /* ================= 수학: 암산 뺄셈 (빼기 1 → 빼기 2 → 빼기 3), 덧셈 복습 =================
@@ -6058,8 +6095,8 @@ const Sci = (() => {
   }
   function day(d) {
     const x = D[d];
-    if (x.game) return x.game.concat(review(12, d));
-    if (x.missions) return x.missions.concat(review(10, d));
+    if (x.game) return x.game.concat(shuffle(review(4, d).concat(GenS.extra(d, 7))));   // 예전에는 12문제가 며칠 전과 똑같았다 (12/26)
+    if (x.missions) return x.missions.concat(shuffle(review(3, d).concat(GenS.extra(d, 6))));
     // 낱말 쓰기 문항은 맨 끝에 몰지 않고, 사이사이에 고르게 끼워 넣는다
     const w = x.s.filter(s => s.tag === 's.write'), out = x.s.filter(s => s.tag !== 's.write'), gap = Math.floor(out.length / (w.length + 1));
     w.forEach((s, i) => out.splice(Math.min((i + 1) * gap + i, out.length - 1), 0, s));
@@ -6617,12 +6654,14 @@ const GenM = (() => {
     const a = rint(21, 45), b = rint(11, 30), k = rint(5, 15);                // 5단계: 두 고개
     return { k: 'num', tag: 'm.story', q: c[2] + ' ' + nm + ' ' + a + '마리가 있어요. ' + b + '마리가 더 ' + c[4] + '. 조금 뒤에 ' + k + '마리가 ' + c[3] + '. 지금 ' + J(nm, '은', '는') + ' 몇 마리일까요?', v: c[1], vc: 'sm', expr: '□ 마리', ans: a + b - k };
   }
+  /* 하루치를 만드는 동안 놀이 문제(저울 · 잡기 · 짝 짓기)도 그날의 셈 하나로만 낸다 (12/26). 게임에서는 null 이라 예전처럼 섞인다 */
+  let OPX = null; const pm = () => OPX ? OPX === 'plus' : rnd(2);
   function cmp(lv) {                                                         // 저울: 양쪽 식의 크기 견주기
     if (lv === 1) return X.more(9);
-    const side = () => { if (lv === 2) { const a = rint(1, 6), b = rint(1, 9 - a); return rnd(2) ? [a + ' + ' + b, a + b] : [(a + b) + ' − ' + b, a]; }
-      if (lv === 3) { const a = rint(6, 14), b = rint(1, 5); return rnd(2) ? [a + ' + ' + b, a + b] : [a + ' − ' + b, a - b]; }
-      if (lv === 4) { const a = rint(5, 9), b = rint(4, 9); return rnd(2) ? [a + ' + ' + b, a + b] : [(a + 9) + ' − ' + b, a + 9 - b]; }
-      const a = rint(20, 60), b = rint(11, 30); return rnd(2) ? [a + ' + ' + b, a + b] : [(a + 30) + ' − ' + b, a + 30 - b]; };
+    const side = () => { if (lv === 2) { const a = rint(1, 6), b = rint(1, 9 - a); return pm() ? [a + ' + ' + b, a + b] : [(a + b) + ' − ' + b, a]; }
+      if (lv === 3) { const a = rint(6, 14), b = rint(1, 5); return pm() ? [a + ' + ' + b, a + b] : [a + ' − ' + b, a - b]; }
+      if (lv === 4) { const a = rint(5, 9), b = rint(4, 9); return pm() ? [a + ' + ' + b, a + b] : [(a + 9) + ' − ' + b, a + 9 - b]; }
+      const a = rint(20, 60), b = rint(11, 30); return pm() ? [a + ' + ' + b, a + b] : [(a + 30) + ' − ' + b, a + 30 - b]; };
     const L = side(), Rr = side();
     return { k: 'scale', tag: 'm.cmp', q: '어느 쪽이 더 무거울까요? 식을 계산해서 견주어요', l: '<b class="sclx">' + L[0] + '</b>', r: '<b class="sclx">' + Rr[0] + '</b>', a: L[1] > Rr[1] ? 0 : L[1] < Rr[1] ? 2 : 1, eq: true, why: '왼쪽은 ' + L[1] + ', 오른쪽은 ' + numJ(Rr[1], '이에요', '예요') + '.' + (L[1] === Rr[1] ? ' 두 쪽이 똑같아요.' : '') };
   }
@@ -6632,7 +6671,10 @@ const GenM = (() => {
     const s = down ? k * rint(6, 9) + rnd(k) : rnd(lv <= 3 ? 6 : 12), xs = []; for (let i = 0; i < 6; i++) xs.push(down ? s - i * k : s + i * k);
     return { k: 'pattern', tag: 'm.pattern', num: 1, q: '수가 놓인 규칙을 찾아 빈칸을 채워요', seq: xs.slice(0, 4), ans: xs.slice(4), extra: [xs[4] + 1, xs[5] - 1, xs[5] + k + 1, xs[4] - 1].filter(x => x >= 0 && xs.indexOf(x) < 0) };
   }
-  function exprs(lv, v) {                                                    // 답이 v 인 식들
+  function exprs(lv, v) {
+    const all = exprsAll(lv, v), one = OPX ? all.filter(e => e.indexOf(OPX === 'plus' ? '+' : '−') >= 0) : all; return one.length >= 2 ? one : all;
+  }
+  function exprsAll(lv, v) {                                                    // 답이 v 인 식들
     const out = [];
     if (lv <= 2) { for (let a = 0; a <= v; a++) out.push(a + ' + ' + (v - a)); for (let b = 1; v + b <= 10; b++) out.push((v + b) + ' − ' + b); }
     else if (lv === 3) { for (let b = 1; b <= 6 && b < v; b++) out.push((v - b) + ' + ' + b); for (let b = 1; b <= 7 && v + b <= 20; b++) out.push((v + b) + ' − ' + b); }
@@ -6640,7 +6682,7 @@ const GenM = (() => {
     else { for (let b = 11; b <= 30 && b < v - 5; b += rint(2, 5)) out.push((v - b) + ' + ' + b); for (let b = 11; b <= 30 && v + b < 100; b += rint(2, 5)) out.push((v + b) + ' − ' + b); }
     return out;
   }
-  const target = lv => lv <= 2 ? rint(lv === 1 ? 3 : 4, lv === 1 ? 6 : 9) : lv === 3 ? rint(6, 14) : lv === 4 ? rint(11, 17) : rint(40, 70);
+  const target = lv => lv === 2 && OPX === 'minus' ? rint(3, 6) : lv <= 2 ? rint(lv === 1 ? 3 : 4, lv === 1 ? 6 : 9) : lv === 3 ? rint(6, 14) : lv === 4 ? rint(11, 17) : rint(40, 70);
   function catchIt(lv) {
     const v = target(lv), good = sample(exprs(lv, v), 6), bad = []; [v - 1, v + 1, v - 2, v + 2].forEach(x => { if (x > 0) sample(exprs(lv, x), 2).forEach(e => bad.push(e)); });
     return { k: 'catch', tag: 'm.catch', txt: 1, need: 6, q: '답이 ' + numJ(v, '이', '가') + ' 되는 식만 잡아요!', good, bad };
@@ -6673,6 +6715,13 @@ const GenM = (() => {
   const amt = n => Math.max(1, Math.round(n * [0.6, 1, 1.35][amtOf()]));
   /* ---------- 하루 만들기 ---------- */
   function day(d, lv) {
+    if (!S.mixops) {                                                         // 이번 주 새 내용이 더하기인지 빼기인지 몇 문제 만들어 본다
+      let p = 0, m = 0; for (let i = 0; i < 9; i++) { const e = (core(lv, weekOf(d))() || {}).expr || ''; if (e.indexOf('+') >= 0) p++; if (e.indexOf('−') >= 0) m++; }
+      OPX = p === m ? (d % 2 ? 'plus' : 'minus') : p > m ? 'plus' : 'minus';
+    }
+    try { return build(d, lv); } finally { OPX = null; }
+  }
+  function build(d, lv) {
     const w = weekOf(d), f = dowOf(d), c = core(lv, w), p = prev(lv, w), m = mix(lv, w), fo = F[lv][clamp(w, 1, 13)], st = () => story(lv, w), mis = MIS[(w + f) % MIS.length];
     const blank = () => lv <= 1 ? X.split(3, 9) : lv === 2 ? X.blank10() : lv === 3 ? G.blank(pick([2, 3, 4, 5, 6]), 7, 18) : G.blank(pick([5, 6, 7, 8, 9]), 11, 18);
     const vary = w % 3;                                                      // 주마다 놀이 구성이 달라지게
@@ -6689,10 +6738,85 @@ const GenM = (() => {
   const KIND = ['', '놀이', '쓰기', '탐구', '빨리 풀기', '이야기 문제', '복습'];
   const title = (d, lv) => { const f = dowOf(d), t = F[lv][clamp(weekOf(d), 1, 13)][0]; return f === 0 ? t : t + ' · ' + KIND[f]; };
   /* 며칠 전에 어려워했던 종류를 다시 낼 때 쓰는 문제 */
-  const again = (tag, lv, w) => ({ 'm.sub': () => lv <= 2 ? X.sub10(10) : lv === 3 ? X.sub20([2, 3, 4, 5, 6]) : lv === 4 ? X.borrow(11, 18) : X.t2sub(0), 'm.add': () => lv <= 2 ? X.add10(10) : lv === 3 ? X.add20() : lv === 4 ? X.carry([9, 8, 7]) : X.t2add(0),
+  const again = (tag, lv, w) => ({ 'm.apply': () => Apply.again(lv), 'm.sub': () => lv <= 2 ? X.sub10(10) : lv === 3 ? X.sub20([2, 3, 4, 5, 6]) : lv === 4 ? X.borrow(11, 18) : X.t2sub(0), 'm.add': () => lv <= 2 ? X.add10(10) : lv === 3 ? X.add20() : lv === 4 ? X.carry([9, 8, 7]) : X.t2add(0),
     'm.blank': () => lv <= 2 ? X.make10() : G.blank(pick([2, 3, 4, 5]), 7, 18), 'm.story': () => story(lv, w), 'm.seq': () => lv >= 5 ? X.skip([2, 5, 10]) : G.seq(pick([1, 2]), lv <= 2 ? 10 : 20), 'm.fam': () => lv <= 2 ? X.fam10() : G.fam(pick([2, 3, 4, 5]), 7, 18),
     'm.two': () => lv === 4 ? X.t1add(0) : X.t2add(0), 'm.split': () => X.split(4, 10), 'm.merge': () => X.merge(10), 'm.next': () => X.next(10), 'm.place': () => X.place(), 'm.clock': () => X.clock(1), 'm.cmp': () => cmp(lv), 'm.pattern': () => pat(lv), 'm.count': () => X.cnt(4, 12), 'm.group': () => X.group([2, 5]) })[tag];
   return { day, title, F, X, again, story, cmp, pat };
+})();
+
+/* ================= 수학 생각 문제 (12/26 와이프분: "새 탐험 같이 응용해서 풀 수 있는 문제가 더 있으면 좋겠다") =================
+   12종류. 날마다 끝에 두 문제(아빠 화면에서 0~3)를 차례로 돌려 낸다. 종류는 엿새에 한 바퀴 돌고, 수와 이야기는 그때그때 새로 만든다.
+   수의 크기는 단계를 따른다: 1단계 5까지 · 2단계 9까지 · 3단계 20까지 · 4단계 받아올림 · 5단계 두 자리 */
+const Apply = (() => {
+  const T = 'm.apply', ask = (q, o, a, why, x) => Object.assign({ k: 'ask', tag: T, q, o, a, why }, x || {});
+  const pair = lv => lv <= 1 ? [rint(2, 3), rint(1, 2)] : lv === 2 ? [rint(3, 6), rint(1, 3)] : lv === 3 ? [rint(7, 14), rint(2, 5)] : lv === 4 ? [rint(6, 9), rint(5, 9)] : [rint(12, 38), rint(4, 19)];
+  const WHO = [['무당벌레', 'img:ladybug', '나뭇잎 위에', '날아갔어요'], ['개구리', 'img:frog', '연못가에', '물속으로 뛰어들었어요'], ['메뚜기', 'img:hopper', '풀밭에', '뛰어갔어요'], ['꿀벌', 'img:bee', '꽃밭에', '벌집으로 돌아갔어요'], ['참새', 'img:sparrow', '전깃줄에', '날아갔어요'], ['꽃게', 'img:crab', '모래밭에', '바다로 들어갔어요']];
+  const THING = [['과자', 'img:cookie'], ['도토리', 'img:acorn'], ['바나나', 'img:banana'], ['사과', 'img:f_apple']];
+  const three = (a, xs) => { const o = [a]; xs.concat([a + 1, a - 1, a + 2, a + 3]).forEach(x => { if (o.length < 3 && x >= 0 && o.indexOf(x) < 0) o.push(x); }); return o; };   // 정답과 자주 하는 실수
+  const MAKE = {
+    /* 1. 나눠 주기: 남을까 모자랄까 */
+    share(lv) {
+      const t = pick(THING), n = pair(lv)[0], d = pick(lv <= 1 ? [-1, 0, 1] : [-3, -2, -1, 0, 1, 2, 3]), f = Math.max(1, n - d), r = n - f;
+      const say = x => x === 0 ? '딱 맞아요' : Math.abs(x) + '개가 ' + (x > 0 ? '남아요' : '모자라요'), o = [r].concat(shuffle([-r || 1, r > 0 ? r + 1 : r - 1, 0]).filter((x, i, l) => x !== r && l.indexOf(x) === i)).slice(0, 3);
+      return ask(J(t[0], '이', '가') + ' ' + n + '개 있어요. 친구 ' + f + '명에게 한 개씩 주면 어떻게 될까요?', o.map(say), 0, r === 0 ? '친구도 ' + f + '명, ' + J(t[0], '은', '는') + ' ' + n + '개라서 딱 맞아요.' : (r > 0 ? n + ' − ' + f + ' = ' + r + '. ' + r + '개가 남아요.' : f + ' − ' + n + ' = ' + -r + '. ' + -r + '개가 더 있어야 해요.'), { v: t[1], vc: 'sm' });
+    },
+    /* 2. 거꾸로 생각하기: 처음에는 몇이었을까 */
+    before(lv) { const w = pick(WHO), p = pair(lv); return { k: 'num', tag: T, v: w[1], vc: 'sm', q: w[2] + ' ' + J(w[0], '이', '가') + ' 있었어요. ' + p[1] + '마리가 ' + w[3] + '. 이제 ' + p[0] + '마리가 있어요. 처음에는 몇 마리였을까요?', expr: '□ 마리', ans: p[0] + p[1] }; },
+    /* 3. 필요 없는 수 골라내기 */
+    extra(lv) { const p = pair(lv), a = sample(WHO.slice(0, 4), 2), c = rint(2, 6); return ask(a[0][0] + ' ' + p[0] + '마리, ' + a[1][0] + ' ' + p[1] + '마리, 꽃 ' + c + '송이가 있어요. 동물은 모두 몇 마리일까요?', three(p[0] + p[1], [p[0] + p[1] + c, p[0] + c]), 0, '꽃은 동물이 아니니까 세지 않아요. ' + p[0] + ' + ' + p[1] + ' = ' + (p[0] + p[1]), { oc: 'num' }); },
+    /* 4. 줄 서기: 나를 빼먹지 않기 */
+    line(lv) { const p = pair(lv), a = Math.max(1, Math.min(p[0], 12) - 1), b = Math.min(p[1], 9), s = pick(['미끄럼틀 앞에 줄을 섰어요', '버스를 기다리며 줄을 섰어요', '아이스크림 가게 앞에 줄을 섰어요']); return ask(s + '. 내 앞에 ' + a + '명, 내 뒤에 ' + b + '명이 있어요. 줄을 선 사람은 모두 몇 명일까요?', three(a + b + 1, [a + b, a + b + 2]), 0, '앞에 ' + a + '명, 뒤에 ' + b + '명, 그리고 <b>나</b>까지 세어요. ' + a + ' + ' + b + ' + 1 = ' + (a + b + 1), { v: '🧍🧍‍♀️🧍‍♂️', vc: 'sm', oc: 'num' }); },
+    /* 5. 양쪽을 똑같이: 몇 개를 더 놓을까 */
+    even(lv) { const p = pair(lv), t = pick(THING), n = p[0] + p[1], r = rint(1, Math.min(n - 1, lv <= 2 ? 4 : 6)), l = n - r; return ask('내 접시에는 ' + t[0] + ' ' + n + '개, 동생 접시에는 ' + l + '개가 있어요. 동생 접시에 몇 개를 더 놓으면 똑같아질까요?', three(r, [n, l]), 0, l + '에 ' + numJ(r, '을', '를') + ' 더하면 ' + n + '. 그래서 ' + r + '개예요.', { v: t[1], vc: 'sm', oc: 'num' }); },
+    /* 6. 옮겨서 똑같이: 한쪽에서 빼면 다른 쪽은 늘어난다 */
+    move(lv) { const t = pick(THING), m = rint(1, lv <= 2 ? 2 : lv === 3 ? 3 : 5), b = rint(1, lv <= 1 ? 2 : lv === 2 ? 4 : 6), a = b + 2 * m; return ask('나는 ' + t[0] + ' ' + a + '개, 동생은 ' + b + '개를 가졌어요. 내가 동생에게 몇 개를 주면 둘이 똑같아질까요?', three(m, [a - b, m + 1]), 0, m + '개를 주면 나는 ' + (a - m) + '개, 동생은 ' + (b + m) + '개. 똑같아요!', { v: t[1], vc: 'sm', oc: 'num' }); },
+    /* 7. 이야기에 맞는 식 고르기 */
+    story(lv) { const p = pair(lv), w = pick(WHO), a = Math.max(p[0], p[1] + 1), b = p[1], add = rnd(2); return ask(w[2] + ' ' + w[0] + ' ' + a + '마리가 있어요. ' + b + '마리가 ' + (add ? '더 왔어요' : w[3]) + '. 이 이야기에 맞는 식은 무엇일까요?', [a + ' + ' + b, a + ' − ' + b, (a + b) + ' − ' + a], add ? 0 : 1, add ? '더 왔으니까 더해요. ' + a + ' + ' + b + ' = ' + (a + b) : '가 버렸으니까 빼요. ' + a + ' − ' + b + ' = ' + (a - b), { v: w[1], vc: 'sm' }); },
+    /* 8. 두 장을 골라 수 만들기 (답은 하나뿐) */
+    cards(lv) {
+      const hi = lv <= 1 ? 4 : lv === 2 ? 6 : lv === 5 ? 19 : 9;
+      for (let g = 0; g < 200; g++) {
+        const xs = sample(Array.from({ length: hi }, (_, i) => i + 1), lv <= 1 ? 3 : 4), s = xs[0] + xs[1]; if (lv >= 4 && s <= 10) continue; let n = 0; xs.forEach((x, i) => xs.forEach((y, j) => { if (i < j && x + y === s) n++; }));
+        if (n === 1) return { k: 'multi', tag: T, q: '수 카드 두 장을 골라 더해서 ' + numJ(s, '을', '를') + ' 만들어요', o: xs.map(String), a: [0, 1] };
+      }
+      return MAKE.share(lv);
+    },
+    /* 9. 누구 말이 맞을까 */
+    fix(lv) { const p = pair(lv), w = pick(WHO), a = p[0] + p[1], ok = rnd(3) === 0, r = p[0], bad = r + pick([1, 2]); const say = n => w[0] + ' ' + a + '마리 중에 ' + p[1] + '마리가 떠나면 ' + n + '마리가 남아.'; return { k: 'fix', tag: T, q: J(w[0], '이', '가') + ' 한 말이 맞을까요?', who: w[1], claim: say(ok ? r : bad), ok, o: [say(r), say(r - 1), say(a)], a: 0, why: a + ' − ' + p[1] + ' = ' + r + '. ' + r + '마리가 남아요.' }; },
+    /* 10. 말을 듣고 차례 알아내기 */
+    rank(lv) {
+      const t = pick([['탑', '높아요', '낮은 탑'], ['끈', '길어요', '짧은 끈'], ['상자', '무거워요', '가벼운 상자'], ['공', '커요', '작은 공']]), c = sample([['🟥', '빨간 '], ['🟦', '파란 '], ['🟨', '노란 '], ['🟩', '초록 ']], lv <= 2 ? 3 : 4).map(x => [x[0], x[1] + t[0]]), s = [];
+      for (let i = 0; i + 1 < c.length; i++) s.push(J(c[i + 1][1], '은', '는') + ' ' + c[i][1] + '보다 ' + t[1] + '.');
+      return { k: 'order', tag: T, q: shuffle(s).join(' ') + ' ' + t[2] + '부터 차례대로 눌러요', items: c };
+    },
+    /* 11. 가게 놀이: 하나를 사고 남은 돈으로 살 수 있는 것 */
+    shop(lv) {
+      const g = sample(['🍬 사탕', '🍪 쿠키', '🧃 주스', '✏️ 연필', '🎈 풍선', '⚽ 공'], 5), p = pair(lv), have = p[0] + p[1], left = lv === 2 ? Math.max(2, p[0]) : p[0], cost = have - left;
+      const n = rint(1, Math.min(3, left)), xs = [left].concat(sample(Array.from({ length: Math.min(left - 1, 9) }, (_, i) => left - 1 - i), n - 1)), first = g[4];   // 살 수 있는 것은 1~3개 (늘 같으면 찍는다)
+      while (xs.length < 4) xs.push(Math.max.apply(null, xs) + rint(1, 2));
+      return { k: 'multi', tag: T, q: have + '원이 있어요. ' + cost + '원짜리 ' + first.split(' ')[1] + ' 하나를 샀어요. 남은 돈으로 살 수 있는 것을 모두 골라요', o: xs.map((x, i) => g[i] + ' ' + x + '원'), a: xs.map((x, i) => i).filter(i => xs[i] <= left) };
+    },
+    /* 12. 다리 수 맞추기: 답이 여러 개 */
+    legs(lv) {
+      const all = [{ n: '참새', v: 'img:sparrow', legs: 2 }, { n: '개구리', v: 'img:frog', legs: 4 }, { n: '토끼', v: 'img:rabbit', legs: 4 }, { n: '개미', v: 'img:ant', legs: 6 }, { n: '장수풍뎅이', v: 'img:rhino', legs: 6 }, { n: '거미', v: 'img:spider', legs: 8 }, { n: '꽃게', v: 'img:crab', legs: 10 }];
+      const by = n => pick(all.filter(x => x.legs === n)), who = [by(2), by(4), by(6)].concat(lv >= 3 ? [by(pick([8, 10]))] : []), t = pick(lv === 2 ? [6, 8, 10] : lv === 3 ? [10, 12, 14] : lv === 4 ? [14, 16, 18] : [18, 20, 24]);
+      return { k: 'legs', tag: T, q: '다리가 모두 ' + t + '개가 되게 친구들을 불러요. 서로 다른 방법을 2가지 찾아봐요', target: t, need: 2, who, why: '<b>답이 하나가 아닌 문제예요.</b> 다른 방법은 또 없을까요?' };
+    }
+  };
+  const TYPES = ['share', 'legs', 'before', 'rank', 'line', 'shop', 'story', 'cards', 'extra', 'move', 'fix', 'even'], EASY = ['share', 'rank', 'before', 'cards', 'line', 'move', 'fix', 'even', 'extra'];
+  const types = lv => lv <= 1 ? EASY : TYPES;
+  function one(type, lv) {                                                   // 며칠 안에 낸 것과 똑같은 문제는 피한다
+    const log = Seen.log('map'); let q = null, id = ''; for (let i = 0; i < 20; i++) { q = MAKE[type](lv); id = type + '|' + q.q + '|' + (q.o || q.who || []).map(x => x.n || x).join('/'); if (log.indexOf(id) < 0) break; }
+    Seen.mark('map', [id], 60); return q;
+  }
+  const count = () => S.applyN == null ? (S.amt === 0 ? 1 : 2) : S.applyN;
+  function day(d, lv) {
+    const n = count(), l = types(lv), out = []; if (!n) return out;
+    out.push({ k: 'card', v: '🧩', t: '<b>생각 문제 ' + n + '개!</b><br>빨리 풀지 않아도 돼요.<br>그림을 그려 보거나, 손가락으로 세어 봐도 좋아요.', anim: 'still' });
+    for (let i = 0; i < n; i++) out.push(one(l[((d - 1) * n + i) % l.length], lv));
+    return out;
+  }
+  return { day, one, types, MAKE, again: lv => one(pick(types(lv).filter(t => t !== 'legs')), lv) };
 })();
 
 /* ================= 국어: 단계와 요일 형식에 따라 만들어 내는 하루 =================
@@ -6983,10 +7107,33 @@ const GenS = (() => {
   const CHAINS = [[['img:grass', '풀'], ['img:hopper', '메뚜기'], ['img:frog', '개구리']], [['img:algae', '이끼'], ['img:tad1', '올챙이'], ['img:dbeetle', '물방개']], [['img:plankton', '플랑크톤'], ['img:clown', '작은 물고기'], ['img:shark', '상어']], [['img:grass', '풀'], ['img:aphid', '진딧물'], ['img:ladybug', '무당벌레']]];
   const chainOrder = () => ({ k: 'order', tag: 's.order', q: '먹히는 것부터 먹는 것까지 차례대로 눌러요', items: pick(CHAINS), tc: 'stage', arrows: true });
 
+  /* ---------- 되풀이 막기 (12/26 와이프분: "비슷한 문제가 자주 반복") ----------
+     오래 기억해 두고 안 낸 것부터 낸다. 그 달의 생물이 바닥나면 지난달까지 만난 생물로 넓힌다 */
+  const wide = pool => pool === Theme.fresh ? Theme.fresh.concat(Theme.bugs) : pool === Theme.sea ? Theme.sea.concat(Theme.fresh, Theme.bugs) : pool;
+  function next1(name, pool, ok) {
+    const log = Seen.log(name), good = ok || (() => true), a = pool.filter(good), b = wide(pool).filter(good), all = b.length ? b : SPEC.filter(good), un = xs => xs.filter(x => log.indexOf(x.id) < 0);
+    let s = pick(un(a).length ? un(a) : un(all).length ? un(all) : [null]);
+    if (!s) s = all.slice().sort((x, y) => log.indexOf(x.id) - log.indexOf(y.id))[0];
+    Seen.mark(name, [s.id], Math.max(1, all.length - 1)); return s;
+  }
+  function uniq(name, make, sigs) {                                          // 여러 번 만들어 보고 가장 덜 겹치는 것을 고른다
+    const log = Seen.log(name); let best = null, bs = null, bn = 99;
+    for (let i = 0; i < 40 && bn > 0; i++) { const q = make(); if (!q) continue; const g = sigs(q), n = g.filter(x => log.indexOf(x) >= 0).length; if (n < bn) { best = q; bs = g; bn = n; } }
+    if (best) Seen.mark(name, bs, 120); return best;
+  }
+  /* 누가 한 말일까 (한 마디): 박물관 생물 이야기 148개를 하나씩. 다른 보기는 사는 관이 다른 친구로 */
+  function factQ(pool) {
+    const log = Seen.log('sfq'), all = xs => [].concat.apply([], xs.map(s => usable(s).map(f => [s, f]))), un = xs => xs.filter(x => log.indexOf(x[1]) < 0);
+    const a = un(all(pool)), b = a.length ? a : un(all(wide(pool))), c = b.length ? b : all(wide(pool)).sort((x, y) => log.indexOf(x[1]) - log.indexOf(y[1])).slice(0, 3), x = pick(c), s = x[0];
+    Seen.mark('sfq', [x[1]], 140);
+    const o1 = pick(SPEC.filter(t => t.hall !== s.hall && t.w === s.w && t.life !== s.life)) || pick(SPEC.filter(t => t.hall !== s.hall)), o2 = pick(SPEC.filter(t => t.hall !== s.hall && t.hall !== o1.hall && t.id !== o1.id));
+    return { k: 'choice', tag: 's.fact', q: '"' + x[1] + '" 누가 한 말일까요?', o: [img(s), img(o1), img(o2)], a: 0, oc: 'emo' };
+  }
+
   /* ---------- 박물관 생물 자료에서 만드는 문제 ---------- */
   const KINDS = ['곤충', '물고기', '게와 새우 무리', '거북'];
-  const nameIt = (pool, hard) => { const s = Seen.one('sn1', pool, x => x.id); return { k: 'choice', tag: 's.name', q: '이 친구의 이름은 무엇일까요?', v: img(s), vc: 'sm', o: [s.n].concat(sample(SPEC.filter(x => x.id !== s.id && (hard ? x.hall === s.hall : Theme.kind(x) !== Theme.kind(s))), 2).map(x => x.n)), a: 0, oc: 'word' }; };
-  const whoIs = (pool, hard) => { const s = Seen.one('sn2', pool, x => x.id); return { k: 'choice', tag: 's.name', q: '"' + s.n + '"' + (jong(s.n) ? '은' : '는') + ' 누구일까요?', o: [img(s)].concat(sample(SPEC.filter(x => x.id !== s.id && (hard ? x.hall === s.hall : Theme.kind(x) !== Theme.kind(s))), 2).map(img)), a: 0, oc: 'emo' }; };
+  const nameIt = (pool, hard) => { const s = next1('sn1', pool); return { k: 'choice', tag: 's.name', q: '이 친구의 이름은 무엇일까요?', v: img(s), vc: 'sm', o: [s.n].concat(sample(SPEC.filter(x => x.id !== s.id && (hard ? x.hall === s.hall : Theme.kind(x) !== Theme.kind(s))), 2).map(x => x.n)), a: 0, oc: 'word' }; };
+  const whoIs = (pool, hard) => { const s = next1('sn2', pool); return { k: 'choice', tag: 's.name', q: '"' + s.n + '"' + (jong(s.n) ? '은' : '는') + ' 누구일까요?', o: [img(s)].concat(sample(SPEC.filter(x => x.id !== s.id && (hard ? x.hall === s.hall : Theme.kind(x) !== Theme.kind(s))), 2).map(img)), a: 0, oc: 'emo' }; };
   function same(pool) {                                                      // 같은 무리 찾기
     const cand = pool.filter(s => KINDS.indexOf(Theme.kind(s)) >= 0), a = pick(cand.length ? cand : Theme.bugs), k = Theme.kind(a), mate = pick(SPEC.filter(x => x.id !== a.id && Theme.kind(x) === k)), dis = sample(SPEC.filter(x => Theme.kind(x) !== k), 2);
     return { k: 'choice', tag: 's.name', q: J(a.n, '과', '와') + ' 같은 무리의 친구는 누구일까요?', v: img(a), vc: 'sm', o: [img(mate)].concat(dis.map(img)), a: 0, oc: 'emo' };
@@ -7016,7 +7163,8 @@ const GenS = (() => {
     [0, 1, 2, 3].forEach(b => sample(pool.filter(s => bin(s) === b), 2).forEach(s => out.push(it(s, b))));
     return { k: 'sort', tag: 's.sort', q: '사는 물과 무리, 두 가지를 함께 보고 나누어요', bins: ['민물 · 물고기', '민물 · 물고기 아님', '바닷물 · 물고기', '바닷물 · 물고기 아님'], items: out };
   }
-  function odd(w) {                                                          // 다른 하나 찾기
+  const odd = w => uniq('sod', () => odd0(w), q => [q.items[3][1], q.items.slice(0, 3).map(x => x[1]).sort().join('/')]);
+  function odd0(w) {                                                          // 다른 하나 찾기
     const m = monthOf(w);
     if (m >= 2 && rnd(2)) { const fr = rnd(2), a = sample(Theme.water.filter(s => !!s.salt !== !!fr && s.id !== 'mudskip'), 3), b = pick(Theme.water.filter(s => !!s.salt === !!fr && s.id !== 'mudskip'));
       return { k: 'odd', tag: 's.odd', q: '넷 가운데 사는 곳이 다른 하나를 찾아요', items: a.concat([b]).map(s => [img(s), s.n]), a: 3, why: J(b.n, '만', '만') + ' ' + (fr ? '바닷물' : '민물') + '에 살아요. 나머지 셋은 ' + (fr ? '민물' : '바닷물') + '에 살아요.' }; }
@@ -7024,39 +7172,42 @@ const GenS = (() => {
     return { k: 'odd', tag: 's.odd', q: '넷 가운데 무리가 다른 하나를 찾아요', items: a.concat([b]).map(s => [img(s), s.n]), a: 3, why: b.n + '만 ' + J(K, '이', '가') + ' 아니에요. 나머지 셋은 모두 ' + K + (jong(K) ? '이에요.' : '예요.') };
   }
   function food(pool) {
-    const s = Seen.one('sfd', pool.filter(x => Theme.fav(x, true).length || Theme.fav(x, false).length), x => x.id), ad = Theme.fav(s, true).length > 0, f = pick(Theme.fav(s, ad));
+    const s = next1('sfd', pool, x => Theme.fav(x, true).length || Theme.fav(x, false).length), ad = Theme.fav(s, true).length > 0, f = pick(Theme.fav(s, ad));
     const no = sample(Object.keys(FOOD).filter(x => !(x in s.a) && !(x in s.y)), 2);
     return { k: 'choice', tag: 's.food', q: '박물관에서 ' + (ad ? '다 자란 ' : '어린 ') + J(s.n, '이', '가') + ' 가장 좋아하는 먹이는 무엇일까요?', v: img(s), vc: 'sm', o: [FOOD[f].n].concat(no.map(x => FOOD[x].n)), a: 0, oc: 'txt' };
   }
-  const staged = pool => { const c = pool.filter(s => Theme.stages(s)); return c.length ? c : SPEC.filter(s => Theme.stages(s)); };
-  const grow = pool => { const s = Seen.one('sgr', staged(pool), x => x.id); return { k: 'order', tag: 's.order', q: J(s.n, '이', '가') + ' 자라는 차례대로 눌러요', items: Theme.stages(s), tc: 'stage', arrows: true }; };
-  const cycle = pool => { const s = pick(staged(pool)); return { k: 'cycle', t: s.n + '의 한살이', items: Theme.stages(s) }; };
-  function size(pool) {
+  const grow = pool => { const s = next1('sgr', pool, x => Theme.stages(x)); return { k: 'order', tag: 's.order', q: J(s.n, '이', '가') + ' 자라는 차례대로 눌러요', items: Theme.stages(s), tc: 'stage', arrows: true }; };
+  const cycle = pool => { const s = next1('sgr', pool, x => Theme.stages(x)); return { k: 'cycle', t: s.n + '의 한살이', items: Theme.stages(s) }; };
+  const size = pool => uniq('ssz', () => size0(pool), q => [q.a.n, q.b.n, [q.a.n, q.b.n].sort().join('/')]);
+  function size0(pool) {
     let a, b, g = 0; do { a = pick(pool); b = pick(pool); } while ((a === b || !(a.mm[0] > b.mm[1])) && g++ < 300); if (!(a.mm[0] > b.mm[1])) { a = by('rhino'); b = by('ladybug'); }
     const sw = rnd(2), L = sw ? b : a, Rr = sw ? a : b;
     return { k: 'measure', tag: 's.size', q: '다 자란 ' + J(L.n, '과', '와') + ' ' + Rr.n + ' 가운데 누가 더 클까요?', a: { v: img(L), n: L.n, mm: L.mm[1] }, b: { v: img(Rr), n: Rr.n, mm: Rr.mm[1] }, why: J(a.n, '은', '는') + ' 크게 자라면 ' + a.mm[1] + 'mm쯤, ' + J(b.n, '은', '는') + ' ' + b.mm[1] + 'mm쯤 돼요. ' + J(a.n, '이', '가') + ' 더 커요.' };
   }
   const usable = s => s.facts.filter(f => f.indexOf(s.n) < 0 && (s.n.length < 4 || f.indexOf(s.n.slice(-3)) < 0));
-  function said(pool) {                                                      // 누가 한 말일까
+  const said = pool => uniq('ssd', () => said0(pool), q => q.pairs.map(p => p[1]));
+  function said0(pool) {                                                      // 누가 한 말일까
     const xs = [], halls = {}; shuffle(pool.length >= 6 ? pool : SPEC).forEach(s => { if (xs.length < 3 && !halls[Theme.kind(s) + s.hall] && usable(s).length) { halls[Theme.kind(s) + s.hall] = 1; xs.push(s); } });
     if (xs.length < 3) shuffle(SPEC).forEach(s => { if (xs.length < 3 && xs.indexOf(s) < 0 && usable(s).length) xs.push(s); });
     return { k: 'match', tag: 's.match', q: '누가 한 말일까요? 친구와 말을 짝 지어요', pairs: xs.map(s => [img(s), pick(usable(s))]) };
   }
-  function pickAll(w) {                                                      // 옳은 것 모두 고르기
+  const pickAll = w => uniq('spa', () => pickAll0(w), q => q.o.slice());
+  function pickAll0(w) {                                                      // 옳은 것 모두 고르기
     const m = monthOf(w), c = m === 1 ? pick([['번데기가 되는 곤충', insects, s => s.life === 'full'], ['번데기가 되지 않는 곤충', insects, s => s.life !== 'full']]) : pick([['물고기', m === 3 ? Theme.sea : Theme.fresh, Theme.isFish], ['바닷물에 사는 동물', Theme.water.filter(s => s.id !== 'mudskip'), s => !!s.salt], ['민물에 사는 동물', Theme.water.filter(s => s.id !== 'mudskip'), s => !s.salt]]);
     const yes = sample(c[1].filter(c[2]), 2), no = sample(c[1].filter(s => !c[2](s)), 1);
     return { k: 'multi', tag: 's.multi', q: J(c[0], '을', '를') + ' 모두 골라요. (정답 2개)', o: yes.concat(no).map(s => s.n), a: [0, 1] };
   }
   const HOMEX = ['frog', 'strider', 'axolotl', 'molecr', 'mudskip', 'dbeetle', 'waterbug', 'reddrag', 'kingdrag', 'firefly', 'silkmoth', 'hermit'];
   const home = () => { const s = Seen.one('shm', SPEC.filter(x => HOMEX.indexOf(x.id) < 0), x => x.id), o = ['풀숲이나 나무', '강이나 연못', '바다'], a = s.w === 'bug' ? 0 : s.salt ? 2 : 1; return { k: 'choice', tag: 's.home', q: J(s.n, '은', '는') + ' 어디에 살까요?', v: img(s), vc: 'sm', o: [o[a]].concat(o.filter((_, i) => i !== a)), a: 0, oc: 'txt' }; };
-  function two(w) {                                                          // 두 가지로 견주기 (4단계부터)
+  const two = w => uniq('stw', () => two0(w), q => [q.v]);
+  function two0(w) {                                                          // 두 가지로 견주기 (4단계부터)
     const bug = monthOf(w) === 1, pool = bug ? insects.filter(s => s.w === 'bug') : Theme.water.filter(s => s.id !== 'mudskip'); let a, b, g = 0;
     do { a = pick(pool); b = pick(pool); } while ((a === b || !(a.mm[0] > b.mm[1])) && g++ < 300); if (!(a.mm[0] > b.mm[1])) { a = by('rhino'); b = by('ladybug'); }
     const pv = s => bug ? s.life === 'full' : !!s.salt, word = bug ? ['번데기가 됩니다', '번데기가 되지 않습니다'] : ['바닷물에 삽니다', '민물에 삽니다'];
     const second = (x, y) => pv(x) === pv(y) ? '둘 다 ' + word[pv(x) ? 0 : 1] : (pv(x) ? x.n : y.n) + '만 ' + word[0], wrong2 = (x, y) => pv(x) === pv(y) ? '둘 다 ' + word[pv(x) ? 1 : 0] : (pv(x) ? y.n : x.n) + '만 ' + word[0];
     return { k: 'choice', tag: 's.two', q: J(a.n, '과', '와') + ' ' + J(b.n, '을', '를') + ' 견주어 바르게 말한 것은 무엇입니까?', v: img(a) + ' ' + img(b), vc: 'scene', o: [J(a.n, '이', '가') + ' 더 크고, ' + second(a, b) + '.', J(b.n, '이', '가') + ' 더 크고, ' + second(a, b) + '.', J(a.n, '이', '가') + ' 더 크고, ' + wrong2(a, b) + '.'], a: 0, oc: 'txt' };
   }
-  const myDex = () => { const own = S.dex && S.dex.length ? S.dex : ['mantis'], sp = by(pick(own)) || SPEC[0]; return { k: 'diary', tag: 'diary', title: '관찰 기록 · ' + sp.n, q: J(sp.n, '을', '를') + ' 잘 보고 그려요. 눈에 띄는 생김새를 한 가지 써요', v: img(sp), vc: 'sm', pads: [{ label: '그림', h: 'draw' }, { label: '눈에 띄는 생김새', h: 'line' }], min: 200 }; };
+  const myDex = () => { const own = S.dex && S.dex.length ? S.dex : ['mantis'], sp = by(Seen.one('sdx', own)) || SPEC[0]; return { k: 'diary', tag: 'diary', title: '관찰 기록 · ' + sp.n, q: J(sp.n, '을', '를') + ' 잘 보고 그려요. 눈에 띄는 생김새를 한 가지 써요', v: img(sp), vc: 'sm', pads: [{ label: '그림', h: 'draw' }, { label: '눈에 띄는 생김새', h: 'line' }], min: 200 }; };
   const nameSheet = pool => { const xs = Seen.draw('sn3', pool.filter(s => s.n.length <= 5), 4, s => s.id); return { k: 'sheet', tag: 's.write', q: '그림을 보고 이름을 써요', bank: shuffle(xs.map(s => s.n)), rows: xs.map(s => ({ pic: img(s), name: '', expr: '□', ans: s.n, tag: 's.write' })) }; };
   /* 지금까지 배운 주의 까닭 문제에서 복습 */
   function review(w, n) {
@@ -7064,6 +7215,16 @@ const GenS = (() => {
     [1, 2, 3, 4, 5, 8, 9, 10, 11, 12].forEach(d => (Sci.D[d].s || []).forEach(x => { if (x.k === 'choice' && x.tag === 's.why') pool.push(x); }));
     return Seen.draw('srv', pool, n, x => x.q);
   }
+  /* 한 주에 같은 나누기 · 잡기 · 문장 · 미션이 되풀이되지 않게, 첫날이 아니면 지난 주들에서 배운 것을 꺼내 온다 */
+  const past = w => { const l = []; for (let i = 3; i < Math.min(w, 13); i++) l.push(i); return l; };
+  const early14 = f => [].concat.apply([], [1, 2, 3, 4, 5, 8, 9, 10, 11, 12].map(d => (Sci.D[d].s || []).filter(f)));
+  function altSort(w) {
+    const mine = CRIT[wk(w).crit].q, seen = {}, xs = early14(x => x.k === 'sort').concat(past(w).map(i => sortBy(i))).filter(x => x.q !== mine && !seen[x.q] && (seen[x.q] = 1));
+    return Object.assign({}, Seen.one('sso', xs, x => x.q));
+  }
+  function altCatch(w) { const mine = wk(w).crit, xs = ['pupa'].concat(past(w).map(i => wk(i).crit)).filter((c, i, l) => c !== mine && l.indexOf(c) === i); const c = Seen.one('sct', xs); const at = past(w).filter(i => wk(i).crit === c)[0]; const C = CRIT[c]; return { k: 'catch', tag: 's.catch', q: C.cq, good: C.good(at || w), bad: C.bad(at || w), need: 8 }; }
+  function altWr(w, n) { const xs = early14(x => x.tag === 's.write' && x.k === 'sent').concat([].concat.apply([], past(w).map(i => W[i].wr.map(wr)))); return Seen.draw('swr', xs, n, x => x.parts.join('_')).map(x => Object.assign({}, x)); }
+  function altMis(w) { const xs = past(w).map(i => W[i].talk.slice()).concat(early14(x => x.k === 'talk').map(x => ['💬', x.t])); const t = Seen.one('sms', xs, x => x[1]); return mission(t[0], t[1]); }
   const weave = (cards, qs) => { const out = []; let qi = 0; cards.forEach((c, i) => { out.push(c); if (i % 2 === 1 || i === cards.length - 1) { if (qi < qs.length) out.push(qs[qi++]); if (i === cards.length - 1) while (qi < qs.length) out.push(qs[qi++]); } }); return out; };
   /* 1~2단계: 예전 생물 탐험대의 쉬운 카드와 퀴즈 */
   const bioEasy = (nums, lv) => { let cs = [], qs = [], ss = []; nums.forEach(n => (Bio.D[n].s || []).forEach(x => { if (x.k === 'card') cs.push(x); else if (x.k === 'choice') qs.push(x); else if (x.k === 'sort') ss.push(x); })); return weave(cs.slice(0, amt(7)), qs.slice(0, amt(lv === 1 ? 4 : 6))).concat(lv >= 2 ? ss.slice(0, 1) : []); };
@@ -7077,22 +7238,28 @@ const GenS = (() => {
   function day(d, lv) {
     if (d <= 14) return early(d, lv);
     const w = weekOf(d), f = dowOf(d), X = wk(w), pool = Theme.spec(w), hard = lv >= 3, R1 = (n, fn) => R(amt(n), fn), deep = lv >= 5 ? X.why4.map(x => why(x)).concat(X.q5.map(x => why(x, 's.guess'))) : lv === 4 ? X.why4.map(x => why(x)) : [];
-    const mis = mission(X.talk[0], X.talk[1]); let out;
+    const mis = f === 0 ? mission(X.talk[0], X.talk[1]) : altMis(w), up = lv >= 3, half1 = deep.filter((_, i) => i % 2 === 0), half2 = deep.filter((_, i) => i % 2 === 1); let out;
+    /* 3단계부터: "좋아하는 먹이" · "다른 하나"를 줄이고(한 주 21개 → 6개), 생물 이야기 문제로 바꾼다 */
+    const eat = (n, m) => up ? R1(m, () => food(pool)).concat(R1(n - m, () => factQ(pool))) : R1(n, () => food(pool));
+    if (f === 0) Seen.mark('srv', X.why3.map(x => x[0]));                    // 오늘 푼 까닭 문제는 이번 주 복습에서 나중으로
     if (f === 0) {
       if (lv <= 2) out = [X.bio.length ? bioEasy(X.bio, lv) : X.cards.slice(0, 4).map(card), R1(4, () => nameIt(pool)), R1(3, () => whoIs(pool)), lv === 1 ? R1(3, () => same(pool)) : [sortBy(w)].concat(R1(2, () => odd(w))), X.crit === 'float' ? R1(3, labFloat) : [], [mis]];
-      else { const main = weave(X.cards.map(card), X.why3.map(x => why(x))), ws = X.wr.map(wr); out = [main.slice(0, 6), [ws[0]], main.slice(6), [sortBy(w)], [ws[1]], X.crit === 'float' ? R1(3, labFloat) : [grow(pool)], R1(2, () => pickAll(w)), R1(3, () => food(pool)), deep, [ws[2]], R1(2, () => size(pool)), [mis]]; }
-    } else if (f === 1) out = [[catchBy(w)], R1(4, () => odd(w)), R1(hard ? 2 : 1, () => said(pool)), lv <= 2 ? R1(5, () => nameIt(pool)) : R1(3, () => size(pool)), [sortBy(w)], lv === 1 ? R1(4, () => same(pool)) : R1(2, () => grow(pool)), R1(4, () => food(pool)), [catchBy(w)], lv >= 4 ? [sort4(w)] : R1(3, () => whoIs(pool, hard))];
-    else if (f === 2) out = [lv >= 3 ? X.wr.map(wr) : R1(3, () => nameIt(pool)), [S.hand && lv >= 2 ? nameSheet(pool) : whoIs(pool, hard)], [myDex()], lv >= 3 ? review(w, amt(4)) : R1(4, () => whoIs(pool)), lv >= 3 ? R1(2, () => pickAll(w)) : R1(2, () => same(pool)), R1(2, () => grow(pool)), R1(3, () => food(pool)), R1(3, () => odd(w)), lv >= 3 ? R1(3, home) : []];
-    else if (f === 3) out = [[mis], R1(4, () => size(pool)), X.crit === 'float' ? R1(5, labFloat) : R1(4, () => food(pool)), R1(3, () => odd(w)), lv >= 4 ? deep.concat(R1(3, () => two(w))) : lv === 3 ? review(w, amt(4)) : R1(4, () => nameIt(pool)), lv >= 4 ? [sort4(w)] : [sortBy(w)], lv >= 5 ? [chainOrder()] : [], R1(2, () => grow(pool)), [said(pool)], lv >= 3 ? R1(2, () => pickAll(w)) : R1(2, () => whoIs(pool))];
-    else if (f === 4) out = [[{ k: 'talk', v: '⏱', t: '오늘은 지금까지 배운 것을 쉬지 않고 빨리 풀어 봐요. 끝나면 걸린 시간이 나와요.', label: '함께하는 탐험 미션', btn: '시작해요 ✓' }], lv >= 3 ? review(w, amt(6)) : R1(6, () => nameIt(pool)), lv >= 3 ? R1(3, () => pickAll(w)) : R1(4, () => whoIs(pool)), R1(4, () => food(pool)), lv >= 3 ? R1(4, home) : R1(3, () => same(pool)), R1(4, () => whoIs(pool, hard)), R1(3, () => odd(w)), lv >= 4 ? R1(3, () => two(w)) : []];
-    else if (f === 5) out = [[cycle(pool)], R1(2, () => grow(pool)), R1(2, () => odd(w)), [said(pool)], R1(3, () => food(pool)), lv >= 5 ? [chainOrder()] : []];
-    else out = [[mis], lv >= 3 ? review(w, amt(5)) : R1(5, () => nameIt(pool)), [sortBy(w)], [myDex()], R1(2, () => size(pool))];
+      else { const main = weave(X.cards.map(card), X.why3.map(x => why(x))), ws = X.wr.map(wr); out = [main.slice(0, 6), [ws[0]], main.slice(6), [sortBy(w)], [ws[1]], X.crit === 'float' ? R1(3, labFloat) : [grow(pool)], R1(2, () => pickAll(w)), eat(3, 1), half1, [ws[2]], R1(1, () => size(pool)), [mis]]; }
+    } else if (f === 1) out = [[catchBy(w)], R1(up ? 2 : 4, () => odd(w)), R1(hard ? 2 : 1, () => said(pool)), lv <= 2 ? R1(5, () => nameIt(pool)) : R1(2, () => size(pool)), [altSort(w)], lv === 1 ? R1(4, () => same(pool)) : R1(2, () => grow(pool)), eat(5, 1), [altCatch(w)], lv >= 4 ? [sort4(w)] : R1(3, () => whoIs(pool, hard))];
+    else if (f === 2) out = [lv >= 3 ? altWr(w, 3) : R1(3, () => nameIt(pool)), [S.hand && lv >= 2 ? nameSheet(pool) : whoIs(pool, hard)], [myDex()], lv >= 3 ? review(w, amt(4)) : R1(4, () => whoIs(pool)), lv >= 3 ? R1(2, () => pickAll(w)) : R1(2, () => same(pool)), R1(1, () => grow(pool)), eat(4, 1), R1(up ? 2 : 3, () => odd(w)), lv >= 3 ? R1(3, home) : []];
+    else if (f === 3) out = [[mis], R1(up ? 3 : 4, () => size(pool)), X.crit === 'float' ? R1(5, labFloat) : eat(5, 1), R1(up ? 2 : 3, () => odd(w)), lv >= 4 ? half2.concat(R1(3, () => two(w))) : lv === 3 ? review(w, amt(4)) : R1(4, () => nameIt(pool)), lv >= 4 ? [sort4(w)] : [altSort(w)], lv >= 5 ? [chainOrder()] : [], R1(2, () => grow(pool)), [said(pool)], lv >= 3 ? R1(2, () => pickAll(w)) : R1(2, () => whoIs(pool))];
+    else if (f === 4) out = [[{ k: 'talk', v: '⏱', t: '오늘은 지금까지 배운 것을 쉬지 않고 빨리 풀어 봐요. 끝나면 걸린 시간이 나와요.', label: '함께하는 탐험 미션', btn: '시작해요 ✓' }], lv >= 3 ? review(w, amt(6)) : R1(6, () => nameIt(pool)), lv >= 3 ? R1(3, () => pickAll(w)) : R1(4, () => whoIs(pool)), eat(5, 1), lv >= 3 ? R1(3, home) : R1(3, () => same(pool)), R1(4, () => whoIs(pool, hard)), R1(3, () => odd(w)), lv >= 4 ? R1(3, () => two(w)) : []];
+    else if (f === 5) out = [[cycle(pool)], R1(2, () => grow(pool)), R1(2, () => odd(w)), [said(pool)], eat(4, 1), lv >= 5 ? [chainOrder()] : []];
+    else out = [[mis], lv >= 3 ? review(w, amt(5)) : R1(5, () => nameIt(pool)), [altSort(w)], [myDex()], up ? R1(1, () => size(pool)).concat(R1(3, () => factQ(pool))) : R1(2, () => size(pool))];
     return [].concat.apply([], out).filter(Boolean);
   }
   const KIND = ['', '놀이', '쓰기', '탐구', '빨리 풀기', '한살이 이야기', '복습'];
   const title = (d, lv) => d <= 14 ? Sci.title(d) : WEEKS[weekOf(d)].t + (dowOf(d) ? ' · ' + KIND[dowOf(d)] : '');
-  const again = (tag, lv, w) => { const pool = Theme.spec(w); return ({ 's.why': lv >= 3 ? () => review(w, 1)[0] : null, 's.sort': () => sortBy(w), 's.food': () => food(pool), 's.name': () => nameIt(pool, lv >= 3), 's.order': () => grow(pool), 's.multi': lv >= 3 ? () => pickAll(w) : null, 's.size': () => size(pool), 's.odd': () => odd(w), 's.home': lv >= 3 ? home : null, 's.two': lv >= 4 ? () => two(w) : null })[tag]; };
-  return { day, title, again, W, FLOAT };
+  const again = (tag, lv, w) => { const pool = Theme.spec(w); return ({ 's.why': lv >= 3 ? () => review(w, 1)[0] : null, 's.sort': () => sortBy(w), 's.food': () => food(pool), 's.name': () => nameIt(pool, lv >= 3), 's.order': () => grow(pool), 's.multi': lv >= 3 ? () => pickAll(w) : null, 's.size': () => size(pool), 's.fact': () => factQ(pool), 's.odd': () => odd(w), 's.home': lv >= 3 ? home : null, 's.two': lv >= 4 ? () => two(w) : null })[tag]; };
+  /* 1~14일의 복습하는 날(6 · 7 · 13 · 14일)에 되풀이 대신 넣는 새 문제 */
+  const OLDF = ['f_wspoon', 'f_ispoon', 'f_marble'];                         // 첫 주 실험에서 이미 해 본 것
+  const extra = (d, n) => d <= 7 ? R(Math.min(4, n), () => { const q = labFloat(); return OLDF.some(x => q.item === 'img:' + x) ? null : q; }).concat(R(Math.max(0, n - 4), () => factQ(Theme.bugs))) : R(n, () => factQ(Theme.bugs));
+  return { day, title, again, W, FLOAT, extra };
 })();
 
 /* ================= 하루치 학습 만들기 =================
@@ -7146,17 +7313,39 @@ const Course = (() => {
     });
     return out;
   }
+  /* 더하기 · 빼기 따로 풀기 (12/26 와이프분: "더하기 빼기가 헷갈려 따로 나올 수 있도록"). 아빠 화면에서 섞기로 되돌릴 수 있다 (S.mixops).
+     카드 · 놀이 · 규칙 같은 화면은 제자리에 두고, 계산 문제 자리만 그날 많은 쪽 → 다른 쪽 → 둘이 함께 나오는 것 차례로 다시 채운다 */
+  function opOf(s) {
+    if (s.k === 'nline') return 'minus'; if (s.k !== 'num') return '';
+    if (s.tag === 'm.fam') return 'both';
+    const e = s.expr || '', p = e.indexOf('+') >= 0, m = e.indexOf('−') >= 0;
+    if (p || m) return p && m ? 'both' : p ? 'plus' : 'minus';
+    return s.tag !== 'm.story' ? '' : /모두/.test(s.q) ? 'plus' : /남/.test(s.q) ? 'minus' : 'both';
+  }
+  const OPCARD = { plus: ['➕', '<b>여기부터는 더하기예요.</b><br>더하면 수가 커져요. 큰 수에서 이어 세어 봐요.'], minus: ['➖', '<b>여기부터는 빼기예요.</b><br>빼면 수가 작아져요. 거꾸로 세어 봐요.'], both: ['➕➖', '<b>이제 더하기와 빼기가 함께 나와요.</b><br>풀기 전에 더하기인지 빼기인지 먼저 봐요.'] };
+  function opSplit(steps) {
+    if (S.mixops) return steps;
+    const g = { plus: [], minus: [], both: [] }; steps.forEach(s => { const o = opOf(s); if (o) g[o].push(s); });
+    const order = (g.plus.length > g.minus.length ? ['plus', 'minus', 'both'] : ['minus', 'plus', 'both']).filter(o => g[o].length); if (order.length < 2) return steps;
+    const q = [].concat.apply([], order.map(o => g[o].map(s => [o, s]))), out = []; let at = 0, now = '';
+    steps.forEach(s => {
+      if (!opOf(s)) { out.push(s); return; }
+      const x = q[at++]; if (x[0] !== now) { now = x[0]; out.push({ k: 'card', v: OPCARD[now][0], t: OPCARD[now][1], anim: 'still' }); }
+      out.push(x[1]);
+    });
+    return out;
+  }
   function steps(k, d) {
     const lv = lvOf(k), a = amtOf(); let out;
     if (!dayOpen(d)) throw new Error('아직 준비 중인 날이에요');
-    if (d <= 14 && lv === 3) { out = OLD[k].day(d); if (k === 'k') out = slimK(out); out = trim(out, a); if (a === 2) out = out.concat(more(k, d, lv)); return out; }   // 손으로 쓴 하루치는 예전과 똑같이 (다시 내기도 끼워 넣지 않는다)
-    out = GEN[k].day(d, lv).filter(Boolean); if (k === 'k') out = slimK(out);
+    if (d <= 14 && lv === 3) { out = OLD[k].day(d); if (k === 'k') out = slimK(out); out = trim(out, a); if (a === 2) out = out.concat(more(k, d, lv)); return k === 'm' ? opSplit(out).concat(Apply.day(d, lv)) : out; }   // 손으로 쓴 하루치는 예전과 똑같이 (다시 내기도 끼워 넣지 않는다)
+    out = GEN[k].day(d, lv).filter(Boolean); if (k === 'k') out = slimK(out); if (k === 'm') out = opSplit(out).concat(Apply.day(d, lv));
     return due(k, d, lv).concat(out);
   }
   const title = (k, d) => !dayOpen(d) ? '준비 중' : d <= 14 && lvOf(k) === 3 ? OLD[k].title(d) : GEN[k].title(d, lvOf(k));
   /* 부모 화면의 미리 보기: 그날의 구성을 세어 보여 준다 (기억 장치는 건드리지 않는다) */
   const KN = { card: '설명 카드', talk: '함께하는 미션', read: '글 읽기', num: '계산 문제', sheet: '문제지', nline: '수직선', choice: '고르기', multi: '모두 고르기', sent: '문장 완성', wsent: '문장 쓰기', part: '문장에서 찾기', recall: '가리고 쓰기', trace: '따라 쓰기',
-    lab: '예상하고 실험', sort: '나누기', match: '짝 짓기', order: '차례 맞추기', catch: '잡기 놀이', cycle: '한살이 보기', count: '세기', clock: '시계', scale: '저울 견주기', pattern: '규칙 잇기', group: '묶어 세기', riddle: '수수께끼', chain: '끝말잇기', odd: '다른 하나 찾기', find: '글자판', measure: '예상하고 재 보기', diary: '그리고 쓰기' };
+    legs: '다리 수 맞추기', fix: '고쳐 주기', ask: '생각하고 고르기', lab: '예상하고 실험', sort: '나누기', match: '짝 짓기', order: '차례 맞추기', catch: '잡기 놀이', cycle: '한살이 보기', count: '세기', clock: '시계', scale: '저울 견주기', pattern: '규칙 잇기', group: '묶어 세기', riddle: '수수께끼', chain: '끝말잇기', odd: '다른 하나 찾기', find: '글자판', measure: '예상하고 재 보기', diary: '그리고 쓰기' };
   function peek(k, d) {
     const keep = JSON.stringify([S.seenq || {}, S.lastp || [], S.rev || []]); let xs = [];
     try { xs = steps(k, d); } catch (e) {}
@@ -8188,8 +8377,11 @@ function becomeAdult(p) {
   recBest(p).n++;
 }
 /* 조건이 되면 한 단계 자란다. 하루에 한 단계까지만. 자라는 모습은 한살이 종류마다 다르다. */
+/* 먹이 하루 제한 (12/26 와이프분: 제한 없이 많이 주면 빨리 크게). 아빠 화면에서 고른다. 0 = 제한 없음(기본) */
+const feedCap = () => S.feedCap || 0;
 function advance(p, events) {
-  const i = petInfo(p), t = today(), sp = i.sp, K = growKind(sp), a = stagesOf(sp); if (p.chg === t || i.adult) return false;
+  const i = petInfo(p), t = today(), sp = i.sp, K = growKind(sp), a = stagesOf(sp); if (i.adult) return false;
+  if (p.chg === t && (i.egg || i.pupa || feedCap())) return false;   // 먹고 자라는 단계는 제한이 없으면 하루에 여러 단계도 자란다. 알 · 번데기는 날짜대로
   const nx = a[p.si + 1], molts = !!K.molt; let how;
   if (i.egg) { if (!p.care || dayGap(p.care, t) < RAR[sp.r].egg) return false; how = i.live ? '스스로 헤엄치기 시작했어요' : K.key === 'mantis' ? '알집에서 깨어났어요' : '알에서 깨어났어요'; }
   else if (i.pupa) {
@@ -8216,7 +8408,7 @@ function know(sp, adult, fid, v) { const k = S.know[sp.id] || (S.know[sp.id] = {
 function feedPet(p, fid) {
   const i = petInfo(p), w = i.sp.w;
   if (!i.eats) return { msg: i.egg ? (i.live ? '아기 물고기는 아직 먹지 못해요.' : say(w, 'touchEgg')) : i.pupa ? say(w, 'touchPupa') : '나는 어른이 되면 아무것도 먹지 않아.' };
-  if (i.fed >= 2) return { msg: say(w, 'full') };
+  if (feedCap() && i.fed >= feedCap()) return { msg: say(w, 'full') };
   const v = (i.adult ? i.sp.a : i.sp.y)[fid] || 0; know(i.sp, i.adult, fid, v);
   if (!v) return { msg: say(w, 'feed0'), bad: 1 };                           // 못 먹는 먹이는 줄지 않는다
   S.inv[fid]--; p.fd = today(); p.fn = i.fed + 1; p.love = (p.love || 0) + 1; p.eat = (p.eat || 0) + 1;
@@ -8238,13 +8430,37 @@ function touchPet(p) {
   if (p.tn < 3) { p.tn++; p.love = (p.love || 0) + 1; }
   return { msg: i.egg && i.live ? '아기 물고기가 가만히 쉬고 있어요.' : say(i.sp.w, i.egg ? 'touchEgg' : i.pupa ? 'touchPupa' : 'touch') };
 }
+/* ---------- 곤충 집 나누기 (12/26 와이프분: "사마귀랑 방아깨비 메뚜기랑 같이 키워 이상함") ----------
+   사냥꾼(다른 곤충을 잡아먹는 친구)은 다른 곤충과 한 집에 살지 않는다. 나무즙 · 풀꽃 친구는 함께 살 수 있지만 끼리끼리 먼저 모은다.
+   집이 다섯 채까지라 사냥꾼끼리는 함께 살게 둔다. 수중관은 나누지 않는다. 아빠 화면에서 끌 수 있다 (S.habMix) */
+const HG = { hunt: ['사냥꾼', '다른 곤충을 잡아먹어서 따로 살아요'], tree: ['나무즙', '나무즙이나 젤리를 먹어요'], leaf: ['풀꽃', '풀이나 꽃꿀을 먹어요'] };
+const HG_HUNT = ['tiger', 'reddrag', 'kingdrag', 'strider'], HG_TREE = ['chafer', 'cicada'], HG_LEAF = ['ladybug', 'firefly'];
+const hgOf = sp => sp.w !== 'bug' ? '' : sp.hall === 'mantis' || HG_HUNT.indexOf(sp.id) >= 0 ? 'hunt' : HG_TREE.indexOf(sp.id) >= 0 || (sp.hall === 'beetle' && HG_LEAF.indexOf(sp.id) < 0) ? 'tree' : 'leaf';
+const inHab = i => S.pets.filter(p => p.hab === i);
+function habGroup(i) {                                      // 이 집에 사는 무리 ('' = 빈집이나 수중관, 'mix' = 사냥꾼이 다른 곤충과 섞여 있음)
+  const c = {}; inHab(i).forEach(p => { const g = hgOf(spOf(p.sp)); if (g) c[g] = (c[g] || 0) + 1; }); const k = Object.keys(c);
+  return !k.length ? '' : c.hunt && k.length > 1 ? 'mix' : k.sort((a, b) => c[b] - c[a])[0];
+}
+function habClash(sp, i) { const g = hgOf(sp); return !!g && !S.habMix && inHab(i).some(p => (hgOf(spOf(p.sp)) === 'hunt') !== (g === 'hunt')); }
+/* 빈자리가 있는 집들(room) 가운데 맞는 집: 같은 무리 → 빈집 → 나머지. 지금 보던 집(cur)은 같은 조건이면 먼저. 없으면 -1 */
+function pickHab(sp, room, cur) {
+  const g = hgOf(sp), rank = i => { const h = habGroup(i); return (!g || S.habMix ? 0 : h === g ? 0 : h === '' ? 2 : 4) + (i === cur ? 0 : 1); };
+  const ok = room.filter(i => !habClash(sp, i)).sort((a, b) => rank(a) - rank(b)); return ok.length ? ok[0] : -1;
+}
+const needHouse = sp => hgOf(sp) === 'hunt' ? sp.n + josa(sp.n, '은', '는').slice(sp.n.length) + ' 다른 곤충을 잡아먹어서 따로 살아야 해요. 사냥꾼만 사는 집이나 빈집이 필요해요. 상점의 "집 · 바닥"에서 새 집을 사요.' : '남은 자리가 사냥꾼 집뿐이에요. 같이 살면 잡아먹힐 수 있어요. 상점의 "집 · 바닥"에서 새 집을 사요.';
+/* 섞여 사는 집을 나눈다: 적은 쪽부터 맞는 집으로 옮긴다. 옮긴 수를 돌려준다 */
+function splitHab(i) {
+  const hunt = inHab(i).filter(p => hgOf(spOf(p.sp)) === 'hunt'), rest = inHab(i).filter(p => hunt.indexOf(p) < 0); let done = 0;
+  const tryMove = xs => { xs.forEach(p => { const sp = spOf(p.sp), h = pickHab(sp, hallRoom(sp).filter(k => k !== i)); if (h >= 0) { p.hab = h; delete p.px; delete p.py; done++; } }); };
+  const two = hunt.length <= rest.length ? [hunt, rest] : [rest, hunt]; tryMove(two[0]); if (habGroup(i) === 'mix') tryMove(two[1]); save(); return done;
+}
 function buyEgg(sp) {
   const price = RAR[sp.r].p; if (S.mile < price) return '용돈이 모자라요.';
   const fits = i => habW(S.habs[i]) === sp.w && (sp.w !== 'sea' || !!HAB[S.habs[i].t].salt === !!sp.salt);
   const cand = habsOf(sp.w).filter(fits);
   if (!cand.length) return sp.salt ? '바다 생물은 바닷물에서만 살 수 있어요. 상점에서 바닷물 수조를 먼저 사요.' : '이 친구가 살 수 있는 집이 없어요. 상점에서 집을 먼저 사요.';
-  const order = [curHabOf[sp.w]].filter(i => cand.indexOf(i) >= 0).concat(cand); let h = -1;
-  for (let k = 0; k < order.length; k++) if (S.pets.filter(p => p.hab === order[k]).length < HAB[S.habs[order[k]].t].cap) { h = order[k]; break; }
+  const room = cand.filter(i => inHab(i).length < HAB[S.habs[i].t].cap), h = pickHab(sp, room, curHabOf[sp.w]);
+  if (h < 0 && room.length) return needHouse(sp);
   if (h < 0) return '집이 꽉 찼어요. 상점에서 집을 더 사거나, 다 자란 친구를 전시관에 보내요.';
   money(-price, sp.n + (sp.life === 'livefish' ? ' 새끼' : ' 알')); const t = today();
   const p = { id: S.pid++, sp: sp.id, born: t, st: 0, si: 0, g: 0, hab: h, log: [[t, sp.life === 'livefish' ? '갓 태어난 새끼를 데려왔어요' : '알을 데려왔어요']], nut: 0, meals: 0, love: 0 }; S.pets.push(p); markSeen(p); curHabOf[sp.w] = h; save(); return '';
@@ -8272,6 +8488,7 @@ function bringHome(x) {                                     // 성공하면 '' ,
   if (x.home) return '이미 집에서 지내고 있어요.';
   const sp = spOf(x.sp); if (!sp) return '이 친구의 정보를 찾을 수 없어요.';
   const room = hallRoom(sp); if (!room.length) return sp.salt ? '바닷물 수조에 빈자리가 없어요. 다른 친구를 전시관에 보내거나 집을 더 마련해요.' : '맞는 집에 빈자리가 없어요. 다른 친구를 전시관에 보내거나 집을 더 마련해요.';
+  const hh = pickHab(sp, room, curHabOf[sp.w]); if (hh < 0) return needHouse(sp);
   const t = today(); let p;
   if (x.pet) p = x.pet;
   else {                                                    // 12/18 이전에 보낸 친구: 남아 있는 기록으로 어른 모습을 다시 꾸린다 (마음은 처음부터)
@@ -8279,7 +8496,7 @@ function bringHome(x) {                                     // 성공하면 '' ,
     p = { sp: x.sp, born: b.getFullYear() + '-' + (b.getMonth() + 1) + '-' + b.getDate(), st: 5, si: a.length - 1, g: 0, mm: x.mm, pm: x.mm, medal: x.medal || 1, nm: x.nm || '', gen: x.gen || 1, chg: x.date, log: (x.log || []).slice(), nut: 0, meals: 0, love: 0, nv: 1 };
   }
   if (p.id == null || S.pets.some(y => y.id === p.id) || S.hall.some(y => y !== x && y.pid === p.id)) p.id = S.pid++;
-  p.hab = room.indexOf(curHabOf[sp.w]) >= 0 ? curHabOf[sp.w] : room[0]; delete p.px; delete p.py;
+  p.hab = hh; delete p.px; delete p.py;
   (p.log || (p.log = [])).push([t, '전시관에서 집으로 돌아왔어요']);
   S.pets.push(p); x.pid = p.id; x.home = true; delete x.pet; x.log = p.log.slice(-14); save(); return '';
 }
@@ -8300,16 +8517,26 @@ function goalBar(redraw) {                                  // 모으는 목표�
   const x = el('button', 'gx', '✕'); x.setAttribute('aria-label', '목표 없애기'); x.onclick = e => { e.stopPropagation(); if (!confirm('목표를 없앨까요?')) return; S.goal = null; save(); if (redraw) redraw(); };
   b.append(x); return b;
 }
-function askBuy(g, price, onYes) {                          // "얼마를 내면 얼마가 남아요. 살까요?"
+function askBuy(g, price, onYes) {                          // "얼마를 내면 얼마가 남아요. 살까요?"  g.qty 이면 몇 개 살지 고른다 (12/26 와이프분: 먹이 수량)
   document.querySelectorAll('.psheet').forEach(x => x.remove());
-  const wrap = el('div', 'psheet askbuy'), c = el('div', 'scard'), left = S.mile - price, goal = S.goal && S.goal.k !== g.k ? S.goal : null; wrap.append(c);
+  const unit = price, most = g.qty ? Math.max(1, Math.min(10, Math.floor(S.mile / unit))) : 1; let qn = 1;
+  const wrap = el('div', 'psheet askbuy'), c = el('div', 'scard'), goal = S.goal && S.goal.k !== g.k ? S.goal : null; wrap.append(c);
   const close = () => wrap.remove(); wrap.onclick = e => { if (e.target === wrap) close(); };
-  c.append(el('div', 'abpic', pic(g.img)), el('h3', '', g.n),
-    el('p', 'abmath', '<span>' + won(S.mile) + '</span> − <span class="out">' + won(price) + '</span> = <b>' + won(left) + '</b>'),
-    el('p', 'abline', '<b>' + won(price) + '</b>을 내면 <b>' + won(left) + '</b>이 남아요. 살까요?'));
+  const math = el('p', 'abmath'), line = el('p', 'abline');
+  c.append(el('div', 'abpic', pic(g.img)), el('h3', '', g.n));
+  if (g.qty) {
+    const q = el('div', 'abqty'), mi = el('button', 'abq', '−'), pl = el('button', 'abq', '+'), nv = el('b', 'abqn', '1개');
+    const set = k => { qn = Math.max(1, Math.min(most, k)); nv.textContent = qn + '개'; mi.disabled = qn <= 1; pl.disabled = qn >= most; draw(); SFX.tap(); };
+    mi.onclick = () => set(qn - 1); pl.onclick = () => set(qn + 1); q.append(mi, nv, pl); c.append(q);
+    if (g.have != null) c.append(el('p', 'sub abhave', '지금 가진 것 ' + g.have + '개'));
+    setTimeout(() => { mi.disabled = true; pl.disabled = most <= 1; }, 0);
+  }
+  const draw = () => { const pr = unit * qn, left = S.mile - pr; math.innerHTML = '<span>' + won(S.mile) + '</span> − <span class="out">' + won(pr) + '</span> = <b>' + won(left) + '</b>';
+    line.innerHTML = (g.qty ? '<b>' + qn + '개</b>에 ' : '') + '<b>' + won(pr) + '</b>을 내면 <b>' + won(left) + '</b>이 남아요. 살까요?'; };
+  draw(); c.append(math, line); const left = S.mile - price;
   if (goal) { const a = Math.max(0, goal.p - S.mile), b2 = Math.max(0, goal.p - left); if (b2 > a) c.append(el('p', 'abgoal', a ? '모으는 목표 <b>' + goal.n + '</b>까지 ' + won(a) + ' 남았는데, 이것을 사면 <b>' + won(b2) + '</b>을 더 모아야 해요.' : '지금은 모으는 목표 <b>' + goal.n + '</b>을(를) 살 수 있는데, 이것을 사면 <b>' + won(b2) + '</b>이 모자라게 돼요.')); }
   const row = el('div', 'row'), y = el('button', 'btn big', '살래요'), n = el('button', 'btn ghost', '다음에 살래요');
-  y.onclick = () => { close(); onYes(); }; n.onclick = () => { SFX.tap(); close(); }; row.append(y, n); c.append(row); app.append(wrap);
+  y.onclick = () => { close(); onYes(qn); }; n.onclick = () => { SFX.tap(); close(); }; row.append(y, n); c.append(row); app.append(wrap);
 }
 function Wallet() {
   document.querySelectorAll('.psheet').forEach(x => x.remove());
@@ -8365,8 +8592,9 @@ function Museum() {
 
 
 /* ---------- 상점 ---------- */
-function Shop(tab) {
+function Shop(tab, keepY) {
   if (leaveSession) { leaveSession(); leaveSession = null; }
+  if (keepY != null) requestAnimationFrame(() => window.scrollTo(0, keepY));   // 사고 나서 보던 자리 그대로 (12/26: 살 때마다 맨 위로 올라가 스크롤이 안 되는 것처럼 보였다)
   const w = CW, r = screen('shop w-' + w); musBar(r, '🛒 ' + WORLD[w].n + ' 상점', Zoo);
   const tabs = el('div', 'htabs'); [['egg', '알'], ['food', '먹이'], ['home', '집 · 바닥'], ['place', '장소'], ['deco', '소품']].forEach(t => { const b = el('button', t[0] === tab ? 'on' : '', t[1]); b.onclick = () => Shop(t[0]); tabs.append(b); }); r.append(tabs);
   const list = el('div', 'slist'); r.append(list); const mine = o => Object.keys(o).filter(k => o[k].w === w || o[k].w === 'both');
@@ -8375,12 +8603,12 @@ function Shop(tab) {
   const item = (img, name, desc, price, label, fn, g) => {
     const b = el('div', 'sitem', '<div class="si">' + img + '</div><div class="st"><b>' + name + '</b><small>' + desc + '</small></div>');
     const buy = el('button', 'btn buy', label || (pic('coin') + ' ' + won(price))); buy.disabled = !fn || (price > S.mile);
-    const pay = () => { const m = fn(); if (m) { alert(m); return; } SFX.coin(); let hit = false; if (g && S.goal && S.goal.k === g.k) { S.goal = null; hit = true; } save(); Shop(tab); if (hit) toast('🎉 목표 달성! 모은 용돈으로 샀어요.'); };
+    const pay = cnt => { const m = fn(cnt || 1); if (m) { alert(m); return; } SFX.coin(); let hit = false; if (g && S.goal && S.goal.k === g.k) { S.goal = null; hit = true; } save(); Shop(tab, window.scrollY); if (hit) toast('🎉 목표 달성! 모은 용돈으로 샀어요.'); };
     buy.onclick = () => { if (g) askBuy(g, price, pay); else pay(); };
     const side = el('div', 'sbuy'); side.append(buy);
     if (g && fn && !label && !g.nogoal) {
       const on = S.goal && S.goal.k === g.k, gbtn = el('button', 'btn goalb' + (on ? ' on' : ''), on ? '★ 내 목표' : '☆ 목표로');
-      gbtn.onclick = () => { S.goal = on ? null : { k: g.k, n: g.n, img: g.img, p: price, tab, w }; SFX.tap(); save(); Shop(tab); };
+      gbtn.onclick = () => { S.goal = on ? null : { k: g.k, n: g.n, img: g.img, p: price, tab, w }; SFX.tap(); save(); Shop(tab, window.scrollY); };
       side.append(gbtn); if (on) b.classList.add('goal');
       if (price > S.mile) side.append(el('small', 'lack', won(price - S.mile) + ' 모자라요'));
     }
@@ -8388,7 +8616,7 @@ function Shop(tab) {
   };
   if (tab === 'egg') {
     const all = SPEC.filter(s => s.w === w);
-    all.filter(s => S.dex.indexOf(s.id) >= 0).sort((a, b) => a.r - b.r).forEach(s => item(pic(s.egg) + pic(s.img || s.id, 'mini'), s.n + (s.life === 'livefish' ? ' 새끼' : ' 알') + ' <span style="color:' + RAR[s.r].c + '">' + RAR[s.r].s + '</span>', (s.salt ? '바닷물 수조에서 살아요 · ' : '') + '어른까지 약 ' + GDAYS[s.r] + '일 · 키우는 중 ' + S.pets.filter(p => p.sp === s.id).length + '마리', RAR[s.r].p, null, () => buyEgg(s), { k: 'egg:' + s.id, n: s.n + (s.life === 'livefish' ? ' 새끼' : ' 알'), img: s.img || s.id }));
+    all.filter(s => S.dex.indexOf(s.id) >= 0).sort((a, b) => a.r - b.r).forEach(s => item(pic(s.egg) + pic(s.img || s.id, 'mini'), s.n + (s.life === 'livefish' ? ' 새끼' : ' 알') + (hgOf(s) ? ' <em class="hgt ' + hgOf(s) + '">' + HG[hgOf(s)][0] + '</em>' : '') + ' <span style="color:' + RAR[s.r].c + '">' + RAR[s.r].s + '</span>', (s.salt ? '바닷물 수조에서 살아요 · ' : '') + '' + (feedCap() ? '어른까지 약 ' + GDAYS[s.r] + '일' : '많이 먹이면 빨리 자라요') + ' · 키우는 중 ' + S.pets.filter(p => p.sp === s.id).length + '마리', RAR[s.r].p, null, () => buyEgg(s), { k: 'egg:' + s.id, n: s.n + (s.life === 'livefish' ? ' 새끼' : ' 알'), img: s.img || s.id }));
     const lock = all.filter(s => S.dex.indexOf(s.id) < 0).sort((a, b) => a.r - b.r);
     if (lock.length) {                                                       // 아직 못 만난 친구는 그림자로 보여 주고, 누르면 만나는 방법을 알려 준다
       list.append(el('div', 'mw', '아직 못 만난 친구 ' + lock.length + '종'));
@@ -8406,19 +8634,25 @@ function Shop(tab) {
     const dietNow = p => { const sp = spOf(p.sp); return p.st === 4 ? sp.a : p.st === 5 ? (sp.noeat ? {} : sp.a) : sp.y; };   // 알은 깨어난 뒤, 번데기는 어른이 된 뒤에 먹을 것
     const myPets = S.pets.filter(p => spOf(p.sp).w === w), users = f => myPets.filter(p => dietNow(p)[f] > 0);
     const eaters = f => SPEC.filter(s => s.w === w && S.dex.indexOf(s.id) >= 0 && (s.y[f] > 0 || s.a[f] > 0));
-    if (myPets.length) list.append(el('div', 'recnote', '<b>추천</b> 표시는 지금 키우는 친구가 먹는 먹이예요. ' + myPets.map(p => petPic(p)).join('')));
-    mine(FOOD).sort((a, b) => (users(b).length ? 1 : 0) - (users(a).length ? 1 : 0)).forEach(f => {
+    if (myPets.length) list.append(el('div', 'recnote', '<b>추천</b> 표시는 지금 키우는 친구가 먹는 먹이예요. 가방에 없는 먹이가 맨 위에 와요. ' + myPets.map(p => petPic(p)).join('')));
+    const rank = f => !users(f).length ? 2 : (S.inv[f] || 0) > 0 ? 1 : 0;   // 키우는 친구가 먹는데 가방에 없는 것 → 먹는데 있는 것 → 나머지 (12/26 와이프분)
+    mine(FOOD).sort((a, b) => rank(a) - rank(b)).forEach(f => {
       const us = users(f), es = eaters(f);
-      const card = item(pic(f), FOOD[f].n + ' <em class="have">가진 것 ' + (S.inv[f] || 0) + '</em>', FOOD[f].d, FOOD[f].p, null, () => { money(-FOOD[f].p, FOOD[f].n + ' (먹이)'); S.inv[f] = (S.inv[f] || 0) + 1; }, { k: 'food:' + f, n: FOOD[f].n, img: f, nogoal: 1 });   // 먹이도 살 때 한 번 묻는다(실수로 눌러 사지 않게). 모으기 목표로는 삼지 않는다
+      const card = item(pic(f), FOOD[f].n + ' <em class="have">가진 것 ' + (S.inv[f] || 0) + '</em>', FOOD[f].d, FOOD[f].p, null, cnt => { money(-FOOD[f].p * cnt, FOOD[f].n + (cnt > 1 ? ' ' + cnt + '개' : '') + ' (먹이)'); S.inv[f] = (S.inv[f] || 0) + cnt; }, { k: 'food:' + f, n: FOOD[f].n, img: f, nogoal: 1, qty: 1, have: S.inv[f] || 0 });   // 먹이도 살 때 한 번 묻는다(실수로 눌러 사지 않게). 모으기 목표로는 삼지 않는다
       card.querySelector('.st').append(el('div', 'eaters', es.length ? '<span>먹는 친구</span>' + es.slice(0, 7).map(s => '<i' + (us.some(p => p.sp === s.id) ? ' class="cur"' : '') + '>' + pic(s.img || s.id) + '</i>').join('') + (es.length > 7 ? '<span>+' + (es.length - 7) + '</span>' : '') : '<span>도감에 있는 친구 가운데에는 먹는 친구가 없어요</span>'));
       if (us.length) {
         const fav = us.some(p => (S.know[p.sp] || {})[(p.st >= 4 ? 'a' : 'y') + f] === 3), names = us.map(p => p.nm || spOf(p.sp).n).filter((x, i, arr) => arr.indexOf(x) === i);
-        card.classList.add('rec'); card.append(el('div', 'recb', '추천 · ' + names.slice(0, 2).join(', ') + (names.length > 2 ? ' 등' : '') + (fav ? ' ★ 가장 좋아해요' : ' 먹어요')));
+        const none = !(S.inv[f] > 0); card.classList.add('rec'); if (none) card.classList.add('empty');
+        card.append(el('div', 'recb', (none ? '없어요! · ' : '추천 · ') + names.slice(0, 2).join(', ') + (names.length > 2 ? ' 등' : '') + (fav ? ' ★ 가장 좋아해요' : ' 먹어요')));
       } else if (myPets.length) card.classList.add('norec');
     });
     list.append(el('p', 'sub', '얼마나 좋아하는지는 생물마다 달라요. 친구가 말해 주는 힌트를 듣거나 먹여 보면 "★ 가장 좋아해요"가 표시돼요.'));
   } else if (tab === 'home') {
     const full = habsOf(w).length >= 5;
+    if (w === 'bug' && !S.habMix) {                          // 누구에게 집이 필요한지 알려 준다
+      const mixed = habsOf(w).filter(i => habGroup(i) === 'mix'), xs = [].concat.apply([], mixed.map(i => inHab(i).filter(p => hgOf(spOf(p.sp)) === 'hunt'))), names = xs.map(p => p.nm || spOf(p.sp).n).filter((x, i, a) => a.indexOf(x) === i);
+      list.append(el('div', 'recnote', (names.length ? '<b>' + names.join(', ') + '</b>에게 따로 살 집이 필요해요. 다른 곤충을 잡아먹거든요. ' + xs.map(p => petPic(p)).join('') + '<br>' : '') + '집마다 <em class="hgt hunt">사냥꾼</em> <em class="hgt tree">나무즙</em> <em class="hgt leaf">풀꽃</em> 친구끼리 모여 살아요. 알을 사면 맞는 집에 저절로 들어가요.'));
+    }
     mine(HAB).filter(k => HAB[k].p).forEach(k => item(pic(HAB[k].v), HAB[k].n, '새 집이 한 채 늘어요. ' + HAB[k].cap + '마리까지 살 수 있어요.' + (w === 'sea' ? (HAB[k].salt ? ' 바다 생물이 살아요.' : ' 민물 생물이 살아요.') : ''), HAB[k].p, full ? '집이 다 찼어요' : null, full ? null : () => { money(-HAB[k].p, HAB[k].n); S.habs.push({ t: k, sub: null, dec: [] }); curHabOf[w] = S.habs.length - 1; }, { k: 'hab:' + k, n: HAB[k].n, img: HAB[k].v }));
     mine(SUBS).forEach(k => item(swatch(k), SUBS[k].n + ' (바닥재)', '한 번 사면 이 관의 모든 집에 깔 수 있어요.', SUBS[k].p, S.own.sub[k] ? '가지고 있어요' : null, S.own.sub[k] ? null : () => { money(-SUBS[k].p, SUBS[k].n + ' (바닥재)'); S.own.sub[k] = 1; }, { k: 'sub:' + k, n: SUBS[k].n + ' (바닥재)', img: 'sb_' + k }));
   } else if (tab === 'place') {
@@ -8468,7 +8702,8 @@ const canLay = p => { const i = petInfo(p); return i.adult && !p.laid && dayGap(
 function layEgg(p) {
   const sp = spOf(p.sp), room = habsOf(sp.w).filter(i => (sp.w !== 'sea' || !!HAB[S.habs[i].t].salt === !!sp.salt) && S.pets.filter(x => x.hab === i).length < HAB[S.habs[i].t].cap);
   if (!room.length) return '집이 꽉 차서 알을 둘 곳이 없어요. 전시관에 친구를 보내거나 집을 더 마련해요.';
-  const t = today(), h = room.indexOf(p.hab) >= 0 ? p.hab : room[0], live = sp.life === 'livefish', gen = (p.gen || 1) + 1;
+  const h = room.indexOf(p.hab) >= 0 ? p.hab : pickHab(sp, room); if (h < 0) return needHouse(sp);
+  const t = today(), live = sp.life === 'livefish', gen = (p.gen || 1) + 1;
   p.laid = t; p.log.push([t, live ? '새끼를 낳았어요' : '알을 낳았어요']);
   const c = { id: S.pid++, sp: sp.id, born: t, st: 0, si: 0, g: 0, hab: h, gen, log: [[t, (p.nm || sp.n) + (live ? '가 낳은 새끼예요 (' : '가 낳은 알이에요 (') + gen + '세대)']], nut: 0, meals: 0, love: 0 };
   S.pets.push(c); markSeen(c); save(); return '';
@@ -8573,10 +8808,10 @@ const BHV = {
   bug: { gait: 'walk', acts: [['feel', 3], ['sip', 1]], fly: 0.08, wb: 1 },
   strider: { gait: 'skate', acts: [['feel', 1]] },
   hopper: { gait: 'hop', acts: [['clean', 3]], fly: 0.04, wb: 1 },
-  katydid: { gait: 'hop', acts: [['sing', 4], ['clean', 2]], ono: { sing: '찌르르~' } },
+  katydid: { gait: 'hop', acts: [['sing', 4], ['clean', 2]], ono: { sing: '찌르르' } },
   stick: { gait: 'creep', acts: [['sway', 6]], hang: 1 },
   digger: { gait: 'walk', acts: [['dig', 5]] },
-  cicada: { gait: 'walk', acts: [['sing', 5]], fly: 0.3, wb: 1, ono: { sing: '맴맴~' } },
+  cicada: { gait: 'walk', acts: [['sing', 5]], fly: 0.3, wb: 1, ono: { sing: '맴맴' } },
   dragon: { gait: 'dart', acts: [['hover', 4], ['look', 2], ['obelisk', 3]] },
   naiad: { gait: 'creep', acts: [['feel', 2]] },
   // ---- 수중관 ----
@@ -8684,13 +8919,13 @@ const TKA = {
   win: ['영차! 힘겨루기에서 이겼다!', '내가 이겼어! 힘이 세지?'],
   lose: ['아이코, 뒤집혔네. 영차!', '졌다… 다음엔 이길 거야.'],
   lick: ['쩝쩝, 맛있다.', '나는 솔처럼 생긴 입으로 핥아 먹어.'],
-  flyoff: ['부웅~ 날아 볼게!', '날개를 펴고 날아 볼게!'],
-  'stag.flyoff': ['부웅~ 딱딱한 겉날개를 열고 속날개로 나는 거야.'], 'rhino.flyoff': ['부웅~ 딱딱한 겉날개를 열고 속날개로 나는 거야.'], 'ladybug.flyoff': ['딱딱한 겉날개를 열고 속날개로 나는 거야.'],
+  flyoff: ['부웅 날아 볼게!', '날개를 펴고 날아 볼게!'],
+  'stag.flyoff': ['부웅 딱딱한 겉날개를 열고 속날개로 나는 거야.'], 'rhino.flyoff': ['부웅 딱딱한 겉날개를 열고 속날개로 나는 거야.'], 'ladybug.flyoff': ['딱딱한 겉날개를 열고 속날개로 나는 거야.'],
   'mantis.flyoff': ['훌쩍! 나도 날 수 있어.', '어른이 되니까 날개가 생겨서 날 수 있어.'],
   'cicada.flyoff': ['다른 나무로 날아갈게!'],
   topfly: ['꼭대기까지 올라가서 날아오르는 거야!', '나는 높은 데까지 기어 올라가서 날아.'],
-  'cicada.sing': ['맴맴맴~ 내 노래 어때?'],
-  'katydid.sing': ['찌르르~ 날개를 비벼서 내는 소리야.'],
+  'cicada.sing': ['맴맴맴 내 노래 어때?'],
+  'katydid.sing': ['찌르르 날개를 비벼서 내는 소리야.'],
   hover: ['나는 제자리에서 붕 떠 있을 수 있어.'],
   wings: ['날개를 접었다 폈다, 쉬는 중이야.'],
   sip: ['돌돌 말린 입을 펴서 쪽쪽 빨아 먹어.'],
@@ -8801,18 +9036,18 @@ function posePreload(sp) { const P = POSE[sp]; if (!P || P._ok) return; P._ok = 
    역할: 0 차분한 아이 · 1 씩씩하고 낮은 목소리 · 2 밝은 아이 · 3 장난꾸러기 · 4 느긋한 아이 · 5 아기
    (성우 목소리 파일이 있으면 역할마다 다른 목소리로 나오고, 없으면 기기 목소리의 높낮이 · 빠르기를 바꿔 낸다) */
 const VOX = {
-  mantis: { p: 1.2, r: 0.9, s: 'swish', v: 0, c: ['흠, ', '쉿! '] }, stick: { p: 1.05, r: 0.76, s: 'swish', v: 4, c: ['가만가만… '] }, dragon: { p: 1.45, r: 1.2, s: 'whoosh', v: 0, c: ['쌩~ ', '휘익~ '] },
-  stag: { p: 0.72, r: 0.9, s: 'click2', v: 1, c: ['딱딱! ', '어흠! '] }, rhino: { p: 0.66, r: 0.86, s: 'thump', v: 1, c: ['으랏차! ', '영차! '] }, chafer: { p: 0.95, r: 1, s: 'hum', v: 1, c: ['붕붕~ '] },
+  mantis: { p: 1.2, r: 0.9, s: 'swish', v: 0, c: ['흠, ', '쉿! '] }, stick: { p: 1.05, r: 0.76, s: 'swish', v: 4, c: ['가만가만… '] }, dragon: { p: 1.45, r: 1.2, s: 'whoosh', v: 0, c: ['쌩', '휘익'] },
+  stag: { p: 0.72, r: 0.9, s: 'click2', v: 1, c: ['딱딱! ', '어흠! '] }, rhino: { p: 0.66, r: 0.86, s: 'thump', v: 1, c: ['으랏차! ', '영차! '] }, chafer: { p: 0.95, r: 1, s: 'hum', v: 1, c: ['붕붕'] },
   digger: { p: 1, r: 1.05, s: 'dig', v: 3, c: ['영차영차! '] }, waterbug: { p: 0.8, r: 0.9, s: 'blub', v: 1, c: ['스윽… '] }, dbeetle: { p: 1.2, r: 1.12, s: 'blub', v: 3, c: ['첨벙! '] },
-  ladybug: { p: 1.9, r: 1.12, s: 'pip', v: 2, c: ['뽈뽈뽈~ ', '콩콩! '] }, firefly: { p: 1.7, r: 0.94, s: 'twinkle', v: 2, c: ['깜빡깜빡~ '] }, bfly: { p: 1.8, r: 1, s: 'flutter', v: 2, c: ['팔랑팔랑~ ', '사뿐~ '] },
-  moth: { p: 1.5, r: 0.94, s: 'flutter', v: 2, c: ['파르르~ '] }, bug: { p: 1.4, r: 1, s: 'pip', v: 2, c: ['반짝반짝~ '] }, strider: { p: 1.6, r: 1.15, s: 'tick3', v: 3, c: ['스르륵~ '] },
-  tiger: { p: 1.5, r: 1.3, s: 'patter', v: 3, c: ['다다다! '] }, hopper: { p: 1.55, r: 1.25, s: 'boing', v: 3, c: ['폴짝! ', '통통! '] }, katydid: { p: 1.45, r: 1.2, s: 'chirp', v: 3, c: ['찌르르~ '] }, cicada: { p: 1.3, r: 1.15, s: 'cicada', v: 3, c: ['맴맴! '] },
-  cater: { p: 1.75, r: 0.84, s: 'soft', v: 5, c: ['꼬물꼬물~ ', '냠냠~ '] }, grub: { p: 1.6, r: 0.82, s: 'soft', v: 5, c: ['꼬물꼬물~ '] }, naiad: { p: 1.6, r: 0.95, s: 'blub', v: 5, c: ['꼬르륵~ '] }, tadpole: { p: 1.95, r: 1.1, s: 'blub', v: 5, c: ['꼬물꼬물~ '] },
-  fish: { p: 1.7, r: 1.06, s: 'blub', v: 2, c: ['뻐끔뻐끔~ ', '살랑살랑~ '] }, school: { p: 1.8, r: 1.12, s: 'blub', v: 2, c: ['뻐끔뻐끔~ ', '졸졸~ '] }, clown: { p: 1.75, r: 1.1, s: 'blub', v: 3, c: ['살랑살랑~ '] }, betta: { p: 1.5, r: 0.95, s: 'blub', v: 0, c: ['하늘하늘~ '] },
-  loach: { p: 1.1, r: 0.92, s: 'blub', v: 4, c: ['꾸물꾸물~ '] }, catfish: { p: 0.85, r: 0.86, s: 'blub', v: 1, c: ['어슬렁~ '] }, axo: { p: 1.8, r: 0.9, s: 'soft', v: 5, c: ['방긋~ '] }, puffer: { p: 1.5, r: 0.95, s: 'blub', v: 3, c: ['뽀옹~ ', '통통~ '] },
-  seahorse: { p: 1.65, r: 0.88, s: 'soft', v: 5, c: ['둥실둥실~ '] }, flat: { p: 1, r: 0.84, s: 'whoosh', v: 4, c: ['스르르~ '] }, mudskip: { p: 1.5, r: 1.2, s: 'boing', v: 3, c: ['폴짝폴짝! '] }, shark: { p: 0.7, r: 0.9, s: 'whoosh', v: 1, c: ['스윽… '] }, lion: { p: 1.2, r: 0.9, s: 'whoosh', v: 0, c: ['하늘하늘~ '] },
-  shrimp: { p: 1.85, r: 1.2, s: 'tick3', v: 3, c: ['톡톡! '] }, cray: { p: 1.05, r: 1.08, s: 'tick3', v: 1, c: ['척척! '] }, crab: { p: 1.15, r: 1.12, s: 'tick3', v: 3, c: ['딱딱! ', '옆으로 옆으로~ '] }, hermit: { p: 1.4, r: 1, s: 'tick3', v: 0, c: ['쏙! ', '달그락~ '] },
-  octopus: { p: 1.15, r: 0.95, s: 'blub', v: 4, c: ['꾸물꾸물~ '] }, cuttle: { p: 1.3, r: 0.95, s: 'whoosh', v: 0, c: ['스르륵~ '] }, jelly: { p: 1.9, r: 0.76, s: 'soft', v: 5, c: ['둥실둥실~ '] }, star: { p: 1.25, r: 0.72, s: 'slow', v: 4, c: ['느릿느릿… '] }, snail: { p: 1.4, r: 0.7, s: 'slow', v: 4, c: ['꾸물꾸물… '] },
+  ladybug: { p: 1.9, r: 1.12, s: 'pip', v: 2, c: ['뽈뽈뽈', '콩콩! '] }, firefly: { p: 1.7, r: 0.94, s: 'twinkle', v: 2, c: ['깜빡깜빡'] }, bfly: { p: 1.8, r: 1, s: 'flutter', v: 2, c: ['팔랑팔랑', '사뿐'] },
+  moth: { p: 1.5, r: 0.94, s: 'flutter', v: 2, c: ['파르르'] }, bug: { p: 1.4, r: 1, s: 'pip', v: 2, c: ['반짝반짝'] }, strider: { p: 1.6, r: 1.15, s: 'tick3', v: 3, c: ['스르륵'] },
+  tiger: { p: 1.5, r: 1.3, s: 'patter', v: 3, c: ['다다다! '] }, hopper: { p: 1.55, r: 1.25, s: 'boing', v: 3, c: ['폴짝! ', '통통! '] }, katydid: { p: 1.45, r: 1.2, s: 'chirp', v: 3, c: ['찌르르'] }, cicada: { p: 1.3, r: 1.15, s: 'cicada', v: 3, c: ['맴맴! '] },
+  cater: { p: 1.75, r: 0.84, s: 'soft', v: 5, c: ['꼬물꼬물', '냠냠'] }, grub: { p: 1.6, r: 0.82, s: 'soft', v: 5, c: ['꼬물꼬물'] }, naiad: { p: 1.6, r: 0.95, s: 'blub', v: 5, c: ['꼬르륵'] }, tadpole: { p: 1.95, r: 1.1, s: 'blub', v: 5, c: ['꼬물꼬물'] },
+  fish: { p: 1.7, r: 1.06, s: 'blub', v: 2, c: ['뻐끔뻐끔', '살랑살랑'] }, school: { p: 1.8, r: 1.12, s: 'blub', v: 2, c: ['뻐끔뻐끔', '졸졸'] }, clown: { p: 1.75, r: 1.1, s: 'blub', v: 3, c: ['살랑살랑'] }, betta: { p: 1.5, r: 0.95, s: 'blub', v: 0, c: ['하늘하늘'] },
+  loach: { p: 1.1, r: 0.92, s: 'blub', v: 4, c: ['꾸물꾸물'] }, catfish: { p: 0.85, r: 0.86, s: 'blub', v: 1, c: ['어슬렁'] }, axo: { p: 1.8, r: 0.9, s: 'soft', v: 5, c: ['방긋'] }, puffer: { p: 1.5, r: 0.95, s: 'blub', v: 3, c: ['뽀옹', '통통'] },
+  seahorse: { p: 1.65, r: 0.88, s: 'soft', v: 5, c: ['둥실둥실'] }, flat: { p: 1, r: 0.84, s: 'whoosh', v: 4, c: ['스르르'] }, mudskip: { p: 1.5, r: 1.2, s: 'boing', v: 3, c: ['폴짝폴짝! '] }, shark: { p: 0.7, r: 0.9, s: 'whoosh', v: 1, c: ['스윽… '] }, lion: { p: 1.2, r: 0.9, s: 'whoosh', v: 0, c: ['하늘하늘'] },
+  shrimp: { p: 1.85, r: 1.2, s: 'tick3', v: 3, c: ['톡톡! '] }, cray: { p: 1.05, r: 1.08, s: 'tick3', v: 1, c: ['척척! '] }, crab: { p: 1.15, r: 1.12, s: 'tick3', v: 3, c: ['딱딱! ', '옆으로 옆으로'] }, hermit: { p: 1.4, r: 1, s: 'tick3', v: 0, c: ['쏙! ', '달그락'] },
+  octopus: { p: 1.15, r: 0.95, s: 'blub', v: 4, c: ['꾸물꾸물'] }, cuttle: { p: 1.3, r: 0.95, s: 'whoosh', v: 0, c: ['스르륵'] }, jelly: { p: 1.9, r: 0.76, s: 'soft', v: 5, c: ['둥실둥실'] }, star: { p: 1.25, r: 0.72, s: 'slow', v: 4, c: ['느릿느릿… '] }, snail: { p: 1.4, r: 0.7, s: 'slow', v: 4, c: ['꾸물꾸물… '] },
   frog: { p: 1.35, r: 1.1, s: 'croak', v: 3, c: ['개굴! ', '폴짝! '] }, softturtle: { p: 0.7, r: 0.72, s: 'slow', v: 4, c: ['느릿느릿… ', '엉금엉금… '] }, pondturtle: { p: 0.75, r: 0.72, s: 'slow', v: 4, c: ['엉금엉금… ', '느릿느릿… '] }, seaturtle: { p: 0.65, r: 0.7, s: 'slow', v: 4, c: ['느릿느릿… '] }
 };
 const voxOf = p => { const i = petInfo(p); return VOX[bhvKey(i.sp, i)] || VOX.bug; };
@@ -9834,15 +10069,28 @@ function dragBind(e, h) {
   e.addEventListener('pointermove', ev => { if (!skip(ev)) mv(ev.clientX, ev.clientY); });
   const pup = ev => { if (!skip(ev)) en(ev.clientX, ev.clientY); };
   e.addEventListener('pointerup', pup); e.addEventListener('pointercancel', pup);
-  e.addEventListener('touchstart', ev => { if (tid != null) return; const t = ev.changedTouches[0]; tid = t.identifier; st(t.clientX, t.clientY); ev.preventDefault(); }, { passive: false });
-  e.addEventListener('touchmove', ev => { for (let i = 0; i < ev.changedTouches.length; i++) { const t = ev.changedTouches[i]; if (t.identifier === tid) { mv(t.clientX, t.clientY); ev.preventDefault(); } } }, { passive: false });
-  const tend = ev => { for (let i = 0; i < ev.changedTouches.length; i++) { const t = ev.changedTouches[i]; if (t.identifier === tid) { tid = null; en(t.clientX, t.clientY); } } };
-  e.addEventListener('touchend', tend); e.addEventListener('touchcancel', tend);
+  /* 손가락 (12/26 와이프분: 박물관에서 스크롤이 안 될 때가 있다): 생물 위에서 시작해도 위아래로 밀면 화면이 스크롤된다.
+     옆으로 밀거나 0.2초 꾹 누르면 끌기, 짧게 누르면 고르기. */
+  let sx = 0, sy = 0, hold = 0;
+  const own = ev => { for (let i = 0; i < ev.changedTouches.length; i++) if (ev.changedTouches[i].identifier === tid) return ev.changedTouches[i]; return null; };
+  e.addEventListener('touchstart', ev => { if (tid != null) return; const t = ev.changedTouches[0]; tid = t.identifier; sx = t.clientX; sy = t.clientY; clearTimeout(hold); hold = setTimeout(() => { if (tid != null && !on) st(sx, sy); }, 200); }, { passive: true });
+  e.addEventListener('touchmove', ev => {
+    const t = own(ev); if (!t) return;
+    if (!on) {
+      const dx = Math.abs(t.clientX - sx), dy = Math.abs(t.clientY - sy);
+      if (dy > 10 && dy >= dx) { clearTimeout(hold); tid = null; return; }        // 위아래로 밀면 스크롤에 맡긴다
+      if (dx <= 8) return; clearTimeout(hold); st(sx, sy);
+    }
+    mv(t.clientX, t.clientY); ev.preventDefault();
+  }, { passive: false });
+  e.addEventListener('touchend', ev => { const t = own(ev); if (!t) return; clearTimeout(hold); tid = null; if (!on) st(sx, sy); en(t.clientX, t.clientY); ev.preventDefault(); }, { passive: false });
+  e.addEventListener('touchcancel', ev => { const t = own(ev); if (!t) return; clearTimeout(hold); tid = null; if (on) en(t.clientX, t.clientY); });
 }
 
 /* ---------- 말풍선 ---------- */
 function bubble(host, text, ms, onTap) {
   const box = host.closest('.hab') || host; box.querySelectorAll('.bub').forEach(b => b.remove());
+  text = String(text).replace(/(^|[^\d])~+(?!\d)/g, '$1');   // 말에는 물결표를 쓰지 않는다 (12/26 와이프분)
   const b = el('div', 'bub' + (onTap ? ' tap' : ''), text); host.append(b);
   const r = b.getBoundingClientRect(), R = box.getBoundingClientRect();          // 사육장 밖으로 나가지 않게
   if (r.left < R.left + 6) b.style.marginLeft = (R.left + 6 - r.left) + 'px'; else if (r.right > R.right - 6) b.style.marginLeft = (R.right - 6 - r.right) + 'px';
@@ -10285,8 +10533,13 @@ function Zoo(opt) {
   r.style.backgroundImage = 'linear-gradient(rgba(255,248,232,.55),rgba(255,248,232,.9) 46%,#fff8e8 72%),url(' + IMG.musbg + ')';
   musBar(r, (w === 'bug' ? '🌿 ' : '🌊 ') + W.n, Museum);
   const tabs = el('div', 'htabs');
-  list.forEach((i, k) => { const h = S.habs[i]; const b = el('button', i === hi ? 'on' : '', (k + 1) + '관 · ' + HAB[h.t].n + ' <small>' + S.pets.filter(p => p.hab === i).length + '/' + HAB[h.t].cap + '</small>'); b.dataset.hab = i; b.onclick = () => { curHabOf[w] = i; ZSEL = null; Zoo(); }; tabs.append(b); });
+  list.forEach((i, k) => { const h = S.habs[i]; const b = el('button', i === hi ? 'on' : '', (k + 1) + '관 · ' + HAB[h.t].n + ' <small>' + S.pets.filter(p => p.hab === i).length + '/' + HAB[h.t].cap + '</small>' + (HG[habGroup(i)] ? ' <em class="hgt ' + habGroup(i) + '">' + HG[habGroup(i)][0] + '</em>' : '')); b.dataset.hab = i; b.onclick = () => { curHabOf[w] = i; ZSEL = null; Zoo(); }; tabs.append(b); });
   r.append(tabs);
+  if (!S.habMix && habGroup(hi) === 'mix') {                 // 이미 섞여 사는 집: 억지로 옮기지 않고, 단추로 나눈다
+    const nt = el('div', 'hgnote', '<span>🏠 잡아먹는 친구와 다른 곤충이 한 집에 있어요. 따로 살게 해 줄까요?</span>'), sb = el('button', 'btn sm', '집 나누기');
+    sb.onclick = () => { SFX.tap(); const n = splitHab(hi); if (habGroup(hi) === 'mix') { Shop('home'); toast(n ? n + '마리는 옮겼어요. 나머지는 빈집이 더 필요해요.' : '옮겨 갈 집이 없어요. 새 집을 하나 사면 나눌 수 있어요.'); } else { ZSEL = null; Zoo(); toast('이제 따로 살아요!'); } };
+    nt.append(sb); r.append(nt);
+  }
   const scene = habScene(hi); r.append(scene);
   const fit = () => scene.style.setProperty('--k', clamp(Math.min(scene.clientWidth / 340, scene.clientHeight / 300), 1, 2.6).toFixed(2));   // 화면이 크면 생물과 소품도 크게
   fit(); requestAnimationFrame(fit); const ro = window.ResizeObserver ? new ResizeObserver(fit) : null; if (ro) ro.observe(scene);
@@ -10312,7 +10565,7 @@ function Zoo(opt) {
     const x = el('button', 'cx', '✕'); x.onclick = () => { ZSEL = null; drawBar(); }; head.append(x); bar.append(head);
     if (i.eats && !i.adult) { const pct = Math.min(100, Math.round(p.g / i.need * 100)); bar.append(el('div', 'sgrow', '<span>다음 단계까지</span><div class="gbar"><i style="width:' + pct + '%"></i></div><em>' + (pct >= 100 ? (p.chg === today() ? '내일 자라요!' : '준비 끝!') : pct + '%') + '</em>')); }
     const acts = el('div', 'cacts'), act = (icon, label, sub, fn, off) => { const b = el('button', 'sact', (icon.charAt(0) === '<' ? icon : pic(icon)) + '<b>' + label + '</b><small>' + sub + '</small>'); b.disabled = !!off; b.onclick = fn; acts.append(b); return b; };
-    act(dietOf(p)[0] || (w === 'sea' ? 'flake' : 'crick'), '먹이 주기', i.eats ? '오늘 ' + i.fed + '번 · 하루 2번' : (i.egg ? (i.live ? '아직 못 먹어요' : '알은 안 먹어요') : i.pupa ? '번데기는 안 먹어요' : '어른은 안 먹어요'), () => foods(p), !i.eats);
+    act(dietOf(p)[0] || (w === 'sea' ? 'flake' : 'crick'), '먹이 주기', i.eats ? (feedCap() ? '오늘 ' + i.fed + '번 · 하루 ' + feedCap() + '번' : '오늘 ' + i.fed + '번 먹었어요') : (i.egg ? (i.live ? '아직 못 먹어요' : '알은 안 먹어요') : i.pupa ? '번데기는 안 먹어요' : '어른은 안 먹어요'), () => foods(p), !i.eats);
     act(W.wicon, W.water, i.wet ? '오늘 했어요' : '하루 한 번', () => { const m = waterPet(p); w === 'sea' ? SFX.bubble() : SFX.spray(); save(); fx(p, w === 'sea' ? 'wave' : 'drops'); SCENE.react(p.id, 'water'); talk(p, m.msg, 0, null, 1); refreshNeed(p); drawBar(); });
     act('<span class="emo">' + W.ticon + '</span>', W.touch, '마음이 가까워져요', () => { const m = touchPet(p); SFX.tap(); save(); const pe = elOf(p); if (pe) { pe.classList.remove('pet-it'); void pe.offsetWidth; pe.classList.add('pet-it'); setTimeout(() => pe.classList.remove('pet-it'), 1100); } fx(p, 'heart'); SCENE.react(p.id, 'touch'); if (i.egg || i.pupa) talk(p, m.msg); else { const l = petLine(p, 'touch'); if (l) talk(p, l.t, l.ms, null, 1); } drawBar(); });
     act('<span class="emo">📏</span>', '자세히', '크기와 성장', () => PetDetail(p));
@@ -10409,6 +10662,7 @@ function movePet(p, to) {
   if (habW(h) !== sp.w) return '이 친구는 그 집에서 살 수 없어요.';
   if (sp.w === 'sea' && !!HAB[h.t].salt !== !!sp.salt) return sp.salt ? '바다 생물은 바닷물에서만 살 수 있어요.' : '민물 생물은 바닷물에서 살 수 없어요.';
   if (S.pets.filter(x => x.hab === to).length >= HAB[h.t].cap) return '그 집은 꽉 찼어요.';
+  if (habClash(sp, to)) { const o = inHab(to)[0], on = o.nm || spOf(o.sp).n, me = p.nm || sp.n, hunter = hgOf(sp) === 'hunt'; return josa(hunter ? me : on, '은', '는') + ' 다른 곤충을 잡아먹어서 ' + josa(hunter ? on : me, '과', '와') + ' 한 집에 살 수 없어요.'; }
   p.hab = to; delete p.px; delete p.py; save(); return '';
 }
 
@@ -10945,7 +11199,10 @@ function masterStudy(sec) {
   });
   const am = mSel([[0, '짧게 (보통의 6할쯤)'], [1, '보통 (세 과목 한 시간쯤)'], [2, '길게 (보통의 1.3배쯤)']]); am.value = amtOf(); am.onchange = () => { S.amt = Number(am.value); alog('하루 분량을 바꿈'); save(); re(); };
   const hp = mSel([[0, '많이 (문제를 읽어 주고, 한 번 틀리면 바로 알려 줌)'], [1, '보통 (두 번 틀리면 알려 줌)'], [2, '적게 (세 번 틀리면 알려 줌)']]); hp.value = S.help === 0 || S.help === 2 ? S.help : 1; hp.onchange = () => { S.help = Number(hp.value); alog('도움 수준을 바꿈'); save(); re(); };
-  s0.append(mLine('하루 분량', am), mLine('도움 수준', hp),
+  const pvs = mSel([[1, '보이기'], [0, '숨기기']]); pvs.value = S.prevBtn === 0 ? 0 : 1; pvs.onchange = () => { S.prevBtn = Number(pvs.value); alog('학습 중 이전 단추를 ' + (S.prevBtn ? '보이게' : '숨기게') + ' 바꿈'); save(); re(); };
+  const aps = mSel([['', '분량에 맞춰 (2개, 분량이 적으면 1개)'], [0, '내지 않기'], [1, '하루 1개'], [2, '하루 2개'], [3, '하루 3개']]); aps.value = S.applyN == null ? '' : S.applyN; aps.onchange = () => { if (aps.value === '') delete S.applyN; else S.applyN = Number(aps.value); alog('수학 생각 문제 수를 바꿈'); save(); re(); };
+  const mxs = mSel([[0, '따로 (한쪽을 다 풀고 다른 쪽)'], [1, '섞어서 (예전 방식)']]); mxs.value = S.mixops ? 1 : 0; mxs.onchange = () => { S.mixops = Number(mxs.value); alog('더하기 · 빼기를 ' + (S.mixops ? '섞어서' : '따로') + ' 내게 바꿈'); save(); re(); };
+  s0.append(mLine('하루 분량', am), mLine('도움 수준', hp), mLine('◀ 이전 단추', pvs), mLine('더하기 · 빼기', mxs), mLine('수학 생각 문제', aps),
     el('p', 'sub', '단계를 바꾸면 그 과목의 <b>내용</b>이 바뀝니다. 3단계가 처음에 맞춰 둔 수준이고, 1~2주의 손으로 쓴 내용은 3단계에서 그대로 나옵니다. 하던 중인 과목(이어 하기)은 예전 단계의 문제로 끝까지 가고, 다음에 새로 시작할 때부터 바뀝니다. 1단계는 아직 글을 읽지 못하는 단계라서 문제를 늘 소리로 읽어 줍니다.'),
     el('p', 'sub', '한 과목 안에서 세 문제를 연달아 처음에 틀리면, 그 과목이 끝날 때까지만 도움을 한 칸 늘려 줍니다. 단계는 아이 화면에서 저절로 바뀌지 않고, 기록을 보고 올라온 제안을 "설정"에서 승인해야 바뀝니다.'));
   sec('단계 · 분량 · 도움', s0);
@@ -11099,7 +11356,14 @@ function masterMuseum(sec) {
   // 2) 먹이
   const fd = el('div', ''), fs = mSel(Object.keys(FOOD).map(f => [f, (FOOD[f].w === 'sea' ? '수중관 · ' : FOOD[f].w === 'both' ? '두 관 · ' : '곤충관 · ') + FOOD[f].n + ' (가진 것 ' + (S.inv[f] || 0) + ')'])), fn = mNum(3, 80);
   fd.append(mLine(fs, fn, mBtn('넣기', () => { const n = Math.max(1, Math.min(99, Math.round(Number(fn.value) || 0))); S.inv[fs.value] = (S.inv[fs.value] || 0) + n; alog('먹이 ' + FOOD[fs.value].n + ' +' + n); save(); re(); }, 'pri')));
+  const fcap = mSel([[0, '제한 없음 (많이 줄수록 빨리 자람)'], [2, '하루 2번까지 (예전 방식)'], [3, '하루 3번까지']]); fcap.value = S.feedCap || 0;
+  fcap.onchange = () => { S.feedCap = Number(fcap.value); alog('먹이 하루 제한을 바꿈: ' + fcap.selectedOptions[0].textContent); save(); re(); };
+  fd.append(mLine('먹이 하루 제한', fcap), el('p', 'sub', '제한이 없으면 먹일 때마다 자라고, 하루에 여러 단계도 자랄 수 있어요. 먹이는 공부로 번 용돈으로 사니까 저절로 조절됩니다. 알과 번데기 기간은 그대로예요.'));
   sec('먹이 넣어 주기', fd);
+  const hm = el('div', ''), hs = mSel([[0, '나누기 (잡아먹는 친구는 따로)'], [1, '나누지 않기 (예전 방식)']]); hs.value = S.habMix ? 1 : 0;
+  hs.onchange = () => { S.habMix = Number(hs.value); alog('곤충 집 나누기를 ' + (S.habMix ? '끔' : '켬')); save(); re(); };
+  hm.append(mLine('곤충 집 나누기', hs), el('p', 'sub', '사마귀 · 잠자리 · 길앞잡이 · 소금쟁이는 "사냥꾼"이라 메뚜기 같은 다른 곤충과 한 집에 넣을 수 없습니다. 이미 같이 사는 친구는 그대로 두고, 곤충관에 "집 나누기" 단추가 나옵니다. 집은 관마다 다섯 채까지라 사냥꾼끼리는 함께 살게 했습니다.'));
+  sec('곤충 집 나누기', hm);
   // 2-1) 장소 · 바닥재 · 소품
   const gv = el('div', ''), wn = k => (k.w === 'sea' ? '수중관' : '곤충관');
   const gs = mSel([].concat(Object.keys(PLACE).filter(k => PLACE[k].p && !S.own.bg[k]).map(k => ['bg:' + k, wn(PLACE[k]) + ' 장소 · ' + PLACE[k].n]),
@@ -12346,12 +12610,12 @@ const SUBJ = {
 };
 if (hasEng()) SUBJ.e = { n: '영어', e: '🔤', steps: n => Eng.steps(n), title: n => Eng.title(n) };   // 영어는 진도를 따로 센다 (english.js)
 const TAGN = {
-  'm.sub': '뺄셈', 'm.add': '덧셈', 'm.blank': '□ 채우기', 'm.fam': '덧셈과 뺄셈의 짝', 'm.line': '수직선에서 뛰기', 'm.seq': '거꾸로 세기', 'm.story': '이야기 문제',
+  'm.apply': '생각 문제', 'm.sub': '뺄셈', 'm.add': '덧셈', 'm.blank': '□ 채우기', 'm.fam': '덧셈과 뺄셈의 짝', 'm.line': '수직선에서 뛰기', 'm.seq': '거꾸로 세기', 'm.story': '이야기 문제',
   'k.cloze': '글 읽고 답하기', 'k.sentA': '문장 만들기', 'k.sentB': '그림 보고 문장 만들기', 'k.part': '문장에서 찾기', 'k.spell': '맞춤법',
   's.why': '까닭 고르기', 's.multi': '옳은 것 모두 고르기', 's.write': '과학 낱말 쓰기', 's.sort': '분류하기', 's.order': '자라는 차례', 's.match': '짝 짓기', 's.catch': '잡기 놀이',
   'm.count': '세기', 'm.cmp': '크기 견주기', 'm.next': '수의 차례', 'm.order': '수 늘어놓기', 'm.split': '가르기', 'm.merge': '모으기', 'm.pattern': '규칙 찾기', 'm.place': '몇십 몇', 'm.two': '두 자리 계산', 'm.group': '묶어 세기', 'm.clock': '시계', 'm.catch': '식 잡기', 'm.match': '식과 답 짝 짓기', 'm.len': '길이 견주기',
   'k.word': '낱말 읽기', 'k.find': '글자판에서 찾기', 'k.build': '낱말 만들기', 'k.match': '그림과 낱말', 'k.chain': '끝말잇기', 'k.riddle': '수수께끼', 'k.sound': '흉내 내는 말', 'k.opp': '반대말', 'k.link': '이어 주는 말', 'k.order': '일의 차례', 'k.main': '중심 내용',
-  's.name': '이름과 무리', 's.odd': '다른 하나 찾기', 's.food': '먹이', 's.size': '크기 예상하기', 's.home': '사는 곳', 's.two': '두 가지로 견주기', 's.guess': '예상하기',
+  's.name': '이름과 무리', 's.odd': '다른 하나 찾기', 's.food': '먹이', 's.fact': '생물 이야기', 's.size': '크기 예상하기', 's.home': '사는 곳', 's.two': '두 가지로 견주기', 's.guess': '예상하기',
   'e.listen': '듣고 고르기', 'e.sound': '첫소리 찾기', 'e.yn': '맞는 말 가리기', 'e.memory': '없어진 친구 찾기', 'e.story': '이야기 차례',
   'e.rhyme': '끝소리 찾기', 'e.clap': '소리 마디 세기', 'e.seq': '들은 차례대로', 'e.basket': '듣고 담기', 'e.color': '듣고 색칠', 'e.count': '영어로 세기'
 };
@@ -12499,24 +12763,26 @@ function runSession(d, k, mode) {
   helpBoost = 0;
   if (kept && mode === 'go') { steps = kept.steps; i = kept.i; firsts = kept.f || 0; counted = kept.c || 0; base = kept.sec || 0; redo = kept.redo || []; }
   else {
-    try { steps = SUBJ[k].steps(d); if (S.hand) steps = toHand(steps); } catch (e) { alert('문제를 만들지 못했어요: ' + e.message); return; }
+    try { steps = SUBJ[k].steps(d); if (S.hand) steps = toHand(steps); steps = steps.map(s => { const o = Object.assign({}, s); delete o.bk; return o; }); } catch (e) { alert('문제를 만들지 못했어요: ' + e.message); return; }   // 손으로 쓴 하루치는 원본을 함께 쓰므로 베껴서 쓴다
     const carry = (S.redo || {})[k] || [];
     if (carry.length) { steps = redoSteps(carry, '지난번에 틀렸던 문제예요. 한 번 더 풀어 봐요').concat(steps); S.redo[k] = []; save(); }
     Sess.put(k, null);
   }
   const t0 = Date.now(), spent = () => base + Math.round((Date.now() - t0) / 1000);
   const r = screen('sess s-' + k), isE = k === 'e';
-  const bar = el('div', 'bar'), x = el('button', 'x', '✕'), prog = el('div', 'prog'), pf = el('i'), lab = el('span', 'plab');
-  prog.append(pf); bar.append(x, prog, lab);
+  const bar = el('div', 'bar'), x = el('button', 'x', '✕'), pv = el('button', 'prevb', '◀ 이전'), prog = el('div', 'prog'), pf = el('i'), lab = el('span', 'plab');
+  prog.append(pf); bar.append(x, pv, prog, lab);
+  /* 한 단계 돌아가기 (12/26 와이프분: 잘못 쓰거나 넘어갔을 때). 다시 푼 문제는 별 · 맞힘 기록 · 검사함에 두 번 세지 않는다 (st.bk) */
+  pv.onclick = () => { if (ended || i <= 0) return; clearTimeout(timer); SFX.tap(); i--; Sess.put(k, { d, t: Date.now(), i, steps, f: firsts, c: counted, sec: spent(), redo }); save(); show(); };
   const host = el('div', 'host'), tip = el('div', 'tip'), secEl = el('div', 'sn-sec');
   r.append(bar); if (isE) r.append(secEl); r.append(host, tip);
   guard = mkGuard(host, k);
   const cleanup = () => { ended = true; helpBoost = 0; clearTimeout(timer); guard.end(); if (leave) { leave(); leave = null; } TTS.stop(); if (isE) { try { EN.stop(); } catch (e) {} } };
   leaveSession = cleanup;
   x.onclick = () => { if (confirm('그만하고 나갈까요?\n다음에 들어오면 하던 곳부터 이어서 할 수 있어요.')) Home(); };
-  const bare = st => { const o = Object.assign({}, st); delete o.re; return o; };
+  const bare = st => { const o = Object.assign({}, st); delete o.re; delete o.bk; return o; };
   const redoOf = (st, row) => row && st.rows && st.rows.length > 1 ? { row, q: st.q, bank: st.bank } : { st: bare(st) };
-  const wrong = (st, row) => { const it = redoOf(st, row); if (st.re || redo.length >= 8) carryRedo(k, it); else redo.push(it); };
+  const wrong = (st, row) => { if (st.bk) return; const it = redoOf(st, row); if (st.re || redo.length >= 8) carryRedo(k, it); else redo.push(it); };
 
   function praise(first) {
     const p = el('div', 'praise', (first === false ? pick(['맞았어요!', '해냈어요!', '끝까지 잘했어요!']) : pick(['딩동댕!', '멋져요!', '잘했어요!', '최고예요!', '대단해요!'])) + ' ⭐');
@@ -12527,24 +12793,25 @@ function runSession(d, k, mode) {
     const st = steps[i];
     host.innerHTML = ''; host.className = 'host k-' + st.k;
     pf.style.width = (i / steps.length * 100) + '%'; lab.textContent = (i + 1) + ' / ' + steps.length;
+    pv.style.display = i > 0 && S.prevBtn !== 0 ? '' : 'none';
     const tally = (first, tag) => {
-      if (st.re) return; counted++; if (first) firsts++; const s = S.stats[tag] || [0, 0]; s[0]++; if (first) s[1]++; S.stats[tag] = s;
+      if (st.re || st.bk) return; counted++; if (first) firsts++; const s = S.stats[tag] || [0, 0]; s[0]++; if (first) s[1]++; S.stats[tag] = s;
       if (first) bad = 0; else { bad++; Course.noteMiss(k, tag); if (bad >= 3 && !helpBoost && helpOf() > 0) { helpBoost = 1; const p = el('div', 'praise help', '도움을 조금 더 줄게요 🤝'); document.body.append(p); setTimeout(() => p.remove(), 1500); } }   // 연달아 틀리면 이 과목이 끝날 때까지 도움을 한 칸 늘린다
     };
     const ctx = {
       locked: false,
       done(first) {
-        if (ctx.locked || ended) return; ctx.locked = true;
+        if (ctx.locked || ended) return; ctx.locked = true; const again = st.bk; st.bk = 1;
         if (first !== null) {
           SFX.ok(); praise(first);
-          if (first !== 'free') { tally(first, st.tag); if (first === false) wrong(st); }
+          if (first !== 'free' && !again) { st.bk = 0; tally(first, st.tag); if (first === false) wrong(st); st.bk = 1; }
           if (st.after) setTimeout(() => { if (!ended) TTS.say(st.after); }, 350);
         }
         timer = setTimeout(next, first === null ? 120 : st.k === 'num' ? 650 : 1100);
       },
       count(first, tag, row) { tally(first, tag); if (!first && row) wrong(st, row); },
       result(first) { if (first !== 'free') { tally(first, st.tag); if (first === false) wrong(st); } SFX.ok(); praise(first); },   // 까닭을 보여 주는 문제: 채점만 하고, "다음"은 아이가 누른다
-      ink(list) { Ink.add(list.filter(o => o.img).map(o => o.free ? { t: today(), k, q: o.q, a: '', ok: true, free: 1, img: o.img, tag: 'diary' } : { t: today(), k, q: o.q, a: o.a, ok: o.ok, img: o.img, tag: o.tag || st.tag, redo: redoOf(st, o.row) })); },
+      ink(list) { if (st.bk) return; Ink.add(list.filter(o => o.img).map(o => o.free ? { t: today(), k, q: o.q, a: '', ok: true, free: 1, img: o.img, tag: 'diary' } : { t: today(), k, q: o.q, a: o.a, ok: o.ok, img: o.img, tag: o.tag || st.tag, redo: redoOf(st, o.row) })); },
       miss() { SFX.no(); guard.miss(); },
       onLeave(fn) { leave = fn; }
     };
